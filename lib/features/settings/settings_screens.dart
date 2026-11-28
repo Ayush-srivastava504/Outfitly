@@ -13,7 +13,7 @@ import '../../domain/wardrobe_enums.dart';
 import '../../shared/widgets.dart';
 
 const _supportEmail = String.fromEnvironment('SUPPORT_EMAIL');
-const _privacyUrl = String.fromEnvironment('PRIVACY_POLICY_URL');
+const _privacyUrl = String.fromEnvironment('PRIVACY_POLICY_URL', defaultValue: 'https://ayush-srivastava504.github.io/Outfitly/privacy-policy.html');
 
 final packageInfoProvider = FutureProvider((ref) => PackageInfo.fromPlatform());
 
@@ -216,14 +216,11 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => launchUrl(Uri(scheme: 'mailto', path: _supportEmail, queryParameters: {'subject': 'Outfitly feedback (v${info?.version ?? ''})'})),
             ),
           ListTile(
-            leading: const Icon(Icons.description_outlined),
-            title: const Text('Open-source licences'),
-            onTap: () => showLicensePage(context: context, applicationName: 'Outfitly', applicationVersion: info?.version),
-          ),
-          ListTile(
             leading: const Icon(Icons.info_outline),
-            title: const Text('Version'),
-            subtitle: Text(info == null ? '…' : '${info.version} (${info.buildNumber})'),
+            title: const Text('About Outfitly'),
+            subtitle: Text(info == null ? '…' : 'Version ${info.version}'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/profile/about'),
           ),
         ],
       ),

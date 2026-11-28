@@ -13,6 +13,7 @@ import '../../features/outfit_creator/outfit_detail_screen.dart';
 import '../../features/premium/premium_screen.dart';
 import '../../features/recommendations/suggestions.dart';
 import '../../features/settings/settings_screens.dart';
+import '../../features/settings/about_screen.dart';
 import '../../features/try_on/try_on_screen.dart';
 import '../../features/wardrobe/item_detail_screen.dart';
 import '../../features/wardrobe/item_form_screen.dart';
@@ -121,6 +122,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(path: 'backup', parentNavigatorKey: _rootKey, builder: (_, _) => const BackupScreen()),
                   GoRoute(path: 'premium', parentNavigatorKey: _rootKey, builder: (_, _) => const PremiumScreen()),
                   GoRoute(path: 'privacy', parentNavigatorKey: _rootKey, builder: (_, _) => const PrivacyScreen()),
+                  GoRoute(path: 'about', parentNavigatorKey: _rootKey, builder: (_, _) => const AboutScreen()),
                 ],
               ),
             ],
