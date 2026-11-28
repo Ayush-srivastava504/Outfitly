@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outfitly account</title>
+<style>
+  :root { --bg:#faf7f5; --card:#fff; --text:#1f1b1a; --muted:#6b6462; --accent:#7a4cff; --err:#b3261e; --ok:#1b7f4b; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141213; --card:#1f1c1d; --text:#f2eeec; --muted:#a8a1a0; --accent:#a98bff; --err:#ff8a80; --ok:#6fd39b; } }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px;
+         background:var(--bg); color:var(--text); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .card { background:var(--card); max-width:420px; width:100%; padding:28px 24px; border-radius:20px; box-shadow:0 4px 24px rgba(0,0,0,.08); text-align:center; }
+  h1 { font-size:1.4rem; margin:.2em 0 .4em; }
+  p { color:var(--muted); margin:.4em 0 1em; }
+  input { width:100%; padding:12px 14px; margin:6px 0; border-radius:12px; border:1px solid #8885; background:transparent; color:var(--text); font-size:1rem; }
+  button { width:100%; padding:12px; margin-top:10px; border:0; border-radius:12px; background:var(--accent); color:#fff; font-size:1rem; font-weight:600; }
+  button:disabled { opacity:.6; }
+  .err { color:var(--err); } .ok { color:var(--ok); }
+  .icon { font-size:2.4rem; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div id="view-loading"><p>One moment…</p></div>
+
+  <div id="view-confirmed" class="hidden">
+    <div class="icon">✅</div>
+    <h1>Email confirmed</h1>
+    <p>Your Outfitly account is ready. Go back to the Outfitly app and sign in with your email and password.</p>
+  </div>
+
+  <form id="view-reset" class="hidden">
+    <div class="icon">🔑</div>
+    <h1>Set a new password</h1>
+    <p>Choose a new password for your Outfitly account.</p>
+    <input id="pw1" type="password" placeholder="New password (min 8 characters)" minlength="8" autocomplete="new-password" required>
+    <input id="pw2" type="password" placeholder="Repeat new password" minlength="8" autocomplete="new-password" required>
+    <button id="save" type="submit">Save password</button>
+    <p id="reset-msg"></p>
+  </form>
+
+  <div id="view-error" class="hidden">
+    <div class="icon">⚠️</div>
+    <h1>This link didn't work</h1>
+    <p id="error-text">The link may have expired or already been used. Open Outfitly and request a new one.</p>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+  // Public values only: the publishable key is meant to ship in clients; RLS protects the data.
+  const SUPABASE_URL = "https://hvebjndsvsoabnnhufnt.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_HwMT9LFCzHdbvDicApyoqQ_NaBRgZCe";
+
+  const show = (id) => {
+    for (const v of ["loading", "confirmed", "reset", "error"])
+      document.getElementById("view-" + v).classList.toggle("hidden", v !== id);
+  };
+
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const query = new URLSearchParams(location.search);
+  const err = hash.get("error_description") || query.get("error_description");
+  const type = hash.get("type") || query.get("type");
+
+  if (err) {
+    document.getElementById("error-text").textContent = err.replace(/\+/g, " ") + ". Open Outfitly and request a new link.";
+    show("error");
+  } else if (type === "recovery") {
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, detectSessionInUrl: true } });
+    show("reset");
+    const form = document.getElementById("view-reset");
+    const msg = document.getElementById("reset-msg");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const a = document.getElementById("pw1").value, b = document.getElementById("pw2").value;
+      if (a !== b) { msg.className = "err"; msg.textContent = "Passwords don't match."; return; }
+      const btn = document.getElementById("save"); btn.disabled = true; msg.textContent = "";
+      const { data } = await sb.auth.getSession();
+      if (!data.session) { msg.className = "err"; msg.textContent = "This reset link has expired. Request a new one in the app."; btn.disabled = false; return; }
+      const { error } = await sb.auth.updateUser({ password: a });
+      if (error) { msg.className = "err"; msg.textContent = error.message; btn.disabled = false; return; }
+      await sb.auth.signOut();
+      msg.className = "ok"; msg.textContent = "Password updated. Go back to Outfitly and sign in with your new password.";
+      form.querySelectorAll("input").forEach((i) => (i.disabled = true));
+    });
+  } else {
+    // signup / email change / magic link: Supabase has already verified the email before redirecting here.
+    show("confirmed");
+    history.replaceState(null, "", location.pathname); // drop tokens from the address bar
+  }
+</script>
+</body>
+</html>
