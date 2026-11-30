@@ -1,4 +1,15 @@
-# Outfitly — session handoff (updated 28 Nov 2026, ~22:05 IST)
+# Outfitly — session handoff (updated 1 Dec 2026)
+
+## Session 30 Nov–1 Dec: design + motion pass (commit 74e0145, not pushed)
+- Tokens `lib/core/theme/tokens.dart`; bundled Fraunces + Manrope (`assets/fonts`, OFL registered in main.dart).
+- Motion kit `lib/shared/motion.dart` (Pressable, Reveal, AsyncButton, Skeleton, showSuccess, AnimatedCount, Floating).
+- Redesigned Home, outfit-builder slots, onboarding; friendly errors; Hero via `?h=` on item route.
+- Screenshot review: `flutter test tool/screens/screens_test.dart --update-goldens` → `tool/screens/out/` (git-ignored).
+- 69/69 tests pass. Never call `db.close()` inside `runAsync` in tests (deadlocks) — use addTearDown.
+- Next: per-screen pass on wardrobe detail, try-on, calendar, analytics, community; device check of 60 fps with `flutter run --profile`.
+
+---
+# Outfitly — session handoff (28 Nov 2026, ~22:05 IST)
 
 ## Session 28 Nov
 - Local release builds stall on this 7.7 GB PC (swap thrash). **Build in the cloud instead:** GitHub Actions `.github/workflows/build-android.yml` (Actions → Build Android → Run workflow; tick "aab" for the Play bundle). Secrets set: KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_PASSWORD, KEY_ALIAS, SUPABASE_ANON_KEY.
