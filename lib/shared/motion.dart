@@ -419,7 +419,7 @@ class AnimatedCount extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-    tween: Tween(end: value.toDouble()),
+    tween: Tween(begin: 0, end: value.toDouble()),
     duration: reduceMotion(context) ? Duration.zero : Motion.long,
     curve: Motion.enter,
     builder: (_, v, _) => Text('${v.round()}', style: style),
