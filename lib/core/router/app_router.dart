@@ -18,6 +18,7 @@ import '../../features/try_on/try_on_screen.dart';
 import '../../features/wardrobe/item_detail_screen.dart';
 import '../../features/wardrobe/item_form_screen.dart';
 import '../../features/wardrobe/wardrobe_screen.dart';
+import '../../shared/motion.dart';
 import '../prefs/app_prefs.dart';
 
 final _rootKey = GlobalKey<NavigatorState>();
@@ -66,7 +67,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'item/:id',
                     parentNavigatorKey: _rootKey,
-                    builder: (_, s) => ItemDetailScreen(id: s.pathParameters['id']!),
+                    builder: (_, s) => ItemDetailScreen(id: s.pathParameters['id']!, heroPrefix: s.uri.queryParameters['h'] ?? 'item'),
                     routes: [
                       GoRoute(
                         path: 'edit',
@@ -166,13 +167,16 @@ class AppShell extends StatelessWidget {
       body: shell,
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        onDestinationSelected: (i) {
+          Haptics.tap();
+          shell.goBranch(i, initialLocation: i == shell.currentIndex);
+        },
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.checkroom_outlined), selectedIcon: Icon(Icons.checkroom), label: 'Wardrobe'),
-          NavigationDestination(icon: Icon(Icons.add_circle_outline), selectedIcon: Icon(Icons.add_circle), label: 'Create'),
-          NavigationDestination(icon: Icon(Icons.people_alt_outlined), selectedIcon: Icon(Icons.people_alt), label: 'Community'),
-          NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
+          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home_rounded), label: 'Home'),
+          NavigationDestination(icon: Icon(Icons.checkroom_outlined), selectedIcon: Icon(Icons.checkroom_rounded), label: 'Wardrobe'),
+          NavigationDestination(icon: Icon(Icons.add_circle_outline), selectedIcon: Icon(Icons.add_circle_rounded), label: 'Create'),
+          NavigationDestination(icon: Icon(Icons.people_alt_outlined), selectedIcon: Icon(Icons.people_alt_rounded), label: 'Community'),
+          NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person_rounded), label: 'Profile'),
         ],
       ),
     ),

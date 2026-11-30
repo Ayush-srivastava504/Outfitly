@@ -107,7 +107,9 @@ void main() {
     expect(prefs.getInt('tryOnSkin'), 3);
 
     await tester.pumpWidget(const SizedBox());
-    await tester.runAsync(() async {
+    await tester.pump(const Duration(seconds: 1));
+    // Close outside runAsync: drift's close inside runAsync can deadlock the test zone.
+    addTearDown(() async {
       await db.close();
       dir.deleteSync(recursive: true);
     });

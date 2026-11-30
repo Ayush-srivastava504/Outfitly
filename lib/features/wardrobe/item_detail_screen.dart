@@ -11,8 +11,11 @@ import '../../shared/widgets.dart';
 import '../community/community_screens.dart';
 
 class ItemDetailScreen extends ConsumerStatefulWidget {
-  const ItemDetailScreen({super.key, required this.id});
+  const ItemDetailScreen({super.key, required this.id, this.heroPrefix = 'item'});
   final String id;
+
+  /// Prefix of the Hero tag on the tile that opened this screen, for the shared-element flight.
+  final String heroPrefix;
   @override
   ConsumerState<ItemDetailScreen> createState() => _ItemDetailScreenState();
 }
@@ -74,7 +77,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
                   IconButton(tooltip: 'Delete', icon: const Icon(Icons.delete_outline), onPressed: () => _delete(it)),
                 ],
                 flexibleSpace: FlexibleSpaceBar(
-                  background: Hero(tag: 'item-${it.id}', child: ItemImage(it, full: true)),
+                  background: Hero(tag: '${widget.heroPrefix}-${it.id}', child: ItemImage(it, full: true)),
                 ),
               ),
               SliverToBoxAdapter(

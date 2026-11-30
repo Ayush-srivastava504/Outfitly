@@ -7,6 +7,8 @@ import '../../core/providers.dart';
 import '../../data/db/app_database.dart';
 import '../../data/repositories/repositories.dart';
 import '../../domain/wardrobe_enums.dart';
+import '../../core/theme/tokens.dart';
+import '../../shared/motion.dart';
 import '../../shared/widgets.dart';
 import '../premium/premium_screen.dart';
 import '../try_on/try_on_screen.dart';
@@ -148,7 +150,10 @@ class _OutfitBuilderState extends ConsumerState<OutfitBuilder> with AutomaticKee
         ),
       ),
     );
-    if (picked != null) setState(() => _slots[slot] = picked);
+    if (picked != null) {
+      Haptics.light();
+      setState(() => _slots[slot] = picked);
+    }
   }
 
   Future<void> _save() async {
@@ -186,7 +191,7 @@ class _OutfitBuilderState extends ConsumerState<OutfitBuilder> with AutomaticKee
           _slots.clear();
           _saving = false;
         });
-        showSnack(context, 'Outfit saved');
+        showSuccess(context, 'Outfit saved');
         context.push('/outfit/$id');
         // Natural break: after the save has completed and the user has moved on.
         ref.read(adServiceProvider).maybeShowInterstitial(AdTrigger.outfitSaved);
@@ -194,7 +199,7 @@ class _OutfitBuilderState extends ConsumerState<OutfitBuilder> with AutomaticKee
     } catch (e) {
       if (mounted) {
         setState(() => _saving = false);
-        showSnack(context, 'Couldn\'t save: $e');
+        showSnack(context, friendlyError(e));
       }
     }
   }
@@ -250,10 +255,27 @@ class _OutfitBuilderState extends ConsumerState<OutfitBuilder> with AutomaticKee
                     ),
                   ),
                 Expanded(
-                  child: FilledButton.icon(
+                  child: FilledButton(
                     onPressed: _slots.isEmpty || _saving ? null : _save,
-                    icon: const Icon(Icons.check),
-                    label: Text(widget.existing != null ? 'Save changes' : 'Save outfit (${_slots.length})'),
+                    child: AnimatedSwitcher(
+                      duration: Motion.short,
+                      child: _saving
+                          ? const SizedBox(key: ValueKey('busy'), width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.4))
+                          : Row(
+                              key: ValueKey(_slots.length),
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.check_rounded, size: 20),
+                                const SizedBox(width: Space.xs),
+                                Flexible(
+                                  child: Text(
+                                    widget.existing != null ? 'Save changes' : 'Save outfit (${_slots.length})',
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ],
+                            ),
+                    ),
                   ),
                 ),
               ],
@@ -266,21 +288,36 @@ class _OutfitBuilderState extends ConsumerState<OutfitBuilder> with AutomaticKee
 
   Widget _slotTile(ThemeData t, OutfitSlot s) {
     final it = _slots[s];
-    return Card(
-      child: InkWell(
-        onTap: () => _pick(s),
+    return Pressable(
+      onTap: () => _pick(s),
+      semanticLabel: it == null ? 'Pick ${s.label}' : '${s.label}: ${it.name}',
+      child: AnimatedSwitcher(
+        duration: Motion.medium,
+        switchInCurve: Motion.spring,
+        layoutBuilder: (current, previous) => Stack(fit: StackFit.expand, children: [...previous, ?current]),
+        transitionBuilder: (c, a) => FadeTransition(opacity: a, child: ScaleTransition(scale: Tween(begin: 0.9, end: 1.0).animate(a), child: c)),
         child: it == null
-            ? Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(s.icon, size: 32, color: t.colorScheme.onSurfaceVariant),
-                  const SizedBox(height: 8),
-                  Text(s.label, style: t.textTheme.labelLarge?.copyWith(color: t.colorScheme.onSurfaceVariant)),
-                  const SizedBox(height: 2),
-                  Icon(Icons.add_circle_outline, size: 18, color: t.colorScheme.primary),
-                ],
+            ? DashedSlot(
+                key: ValueKey('empty-${s.name}'),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(s.icon, size: 30, color: t.colorScheme.onSurfaceVariant.withValues(alpha: 0.7)),
+                    const SizedBox(height: Space.xs),
+                    Text(s.label, style: t.textTheme.labelLarge?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+                    const SizedBox(height: Space.xs),
+                    Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(color: t.colorScheme.primary.withValues(alpha: 0.12), shape: BoxShape.circle),
+                      child: Icon(Icons.add_rounded, size: 16, color: t.colorScheme.primary),
+                    ),
+                  ],
+                ),
               )
-            : Stack(
+            : ClipRRect(
+                key: ValueKey('item-${it.id}'),
+                borderRadius: Radii.lgAll,
+                child: Stack(
                 fit: StackFit.expand,
                 children: [
                   ItemImage(it),
@@ -307,13 +344,17 @@ class _OutfitBuilderState extends ConsumerState<OutfitBuilder> with AutomaticKee
                             tooltip: 'Remove ${s.label}',
                             visualDensity: VisualDensity.compact,
                             icon: const Icon(Icons.close, color: Colors.white, size: 18),
-                            onPressed: () => setState(() => _slots.remove(s)),
+                            onPressed: () {
+                              Haptics.tap();
+                              setState(() => _slots.remove(s));
+                            },
                           ),
                         ],
                       ),
                     ),
                   ),
                 ],
+              ),
               ),
       ),
     );

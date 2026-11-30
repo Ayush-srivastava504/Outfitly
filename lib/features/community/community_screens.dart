@@ -102,7 +102,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
         await api.signIn(_email.text, _password.text);
       }
     } catch (e) {
-      if (mounted) setState(() => _message = '$e');
+      if (mounted) setState(() => _message = friendlyError(e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -117,7 +117,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
       await ref.read(communityApiProvider).sendPasswordReset(_email.text);
       if (mounted) setState(() => _message = 'If that email has an account, a reset link is on its way.');
     } catch (e) {
-      if (mounted) setState(() => _message = '$e');
+      if (mounted) setState(() => _message = friendlyError(e));
     }
   }
 
@@ -250,7 +250,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
       ref.invalidate(myProfileProvider);
       if (!widget.isSetup && mounted) context.pop();
     } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = friendlyError(e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -349,7 +349,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
         onRefresh: () => ref.read(feedProvider.notifier).refresh(),
         child: Builder(
           builder: (context) {
-            if (feed.posts.isEmpty && feed.loading) return const LoadingView();
+            if (feed.posts.isEmpty && feed.loading) return const GridSkeleton(count: 4, crossAxisCount: 1);
             if (feed.posts.isEmpty && feed.error != null) {
               return ListView(
                 children: [SizedBox(height: 420, child: ErrorView(feed.error!, onRetry: () => ref.read(feedProvider.notifier).refresh()))],
@@ -439,7 +439,7 @@ class PostCard extends ConsumerWidget {
                           try {
                             await ref.read(feedProvider.notifier).toggleLike(post);
                           } catch (e) {
-                            if (context.mounted) showSnack(context, '$e');
+                            if (context.mounted) showSnack(context, friendlyError(e));
                           }
                         },
                 ),
@@ -557,7 +557,7 @@ class _PostMenu extends ConsumerWidget {
             if (context.mounted) showSnack(context, 'Blocked @${post.ownerUsername}');
         }
       } catch (e) {
-        if (context.mounted) showSnack(context, '$e');
+        if (context.mounted) showSnack(context, friendlyError(e));
       }
     },
     itemBuilder: (_) => mine
@@ -667,7 +667,7 @@ class MyCommunityScreen extends ConsumerWidget {
           children: [
             stats.when(
               loading: () => const SizedBox(height: 110, child: LoadingView()),
-              error: (e, _) => Text('$e'),
+              error: (e, _) => InlineError(e, onRetry: () => ref.invalidate(myStatsProvider)),
               data: (s) => Wrap(
                 spacing: 10,
                 runSpacing: 10,
@@ -685,7 +685,7 @@ class MyCommunityScreen extends ConsumerWidget {
             const SizedBox(height: 8),
             posts.when(
               loading: () => const Padding(padding: EdgeInsets.all(24), child: LoadingView()),
-              error: (e, _) => Text('$e'),
+              error: (e, _) => InlineError(e, onRetry: me == null ? null : () => ref.invalidate(userPostsProvider(me))),
               data: (list) => list.isEmpty
                   ? const Padding(padding: EdgeInsets.symmetric(vertical: 24), child: Text('Share an item or outfit from its detail page to see stats here.'))
                   : Column(
@@ -768,7 +768,7 @@ class CommunityAccountScreen extends ConsumerWidget {
           ListTile(title: Text('Blocked users', style: t.textTheme.titleSmall)),
           ...blocked.when(
             loading: () => [const LinearProgressIndicator()],
-            error: (e, _) => [ListTile(title: Text('$e'))],
+            error: (e, _) => [InlineError(e)],
             data: (list) => list.isEmpty
                 ? [const ListTile(dense: true, title: Text('Nobody blocked'))]
                 : [
@@ -816,7 +816,7 @@ class CommunityAccountScreen extends ConsumerWidget {
                   showSnack(context, 'Your community account was deleted.');
                 }
               } catch (e) {
-                if (context.mounted) showSnack(context, '$e');
+                if (context.mounted) showSnack(context, friendlyError(e));
               }
             },
           ),
@@ -884,7 +884,7 @@ Future<void> showShareToCommunity(BuildContext context, WidgetRef ref, {Clothing
     ref.read(feedProvider.notifier).refresh();
     if (context.mounted) showSnack(context, 'Shared! 🎉', actionLabel: 'View', onAction: () => context.go('/community'));
   } catch (e) {
-    if (context.mounted) showSnack(context, '$e'.contains('already exists') ? 'You\'ve already shared this.' : '$e');
+    if (context.mounted) showSnack(context, '$e'.contains('already exists') ? 'You\'ve already shared this.' : friendlyError(e));
   }
 }
 

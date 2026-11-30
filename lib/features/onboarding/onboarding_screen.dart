@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/prefs/app_prefs.dart';
 import '../../domain/wardrobe_enums.dart';
+import '../../core/theme/tokens.dart';
+import '../../shared/motion.dart';
 import '../../shared/widgets.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
@@ -19,6 +21,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _colors = <String>{};
   final _categories = <ClothingCategory>{...ClothingCategory.values};
   Units _units = Units.metric;
+
+  /// Icons for the three floating tiles in each page's illustration.
+  static const _art = [
+    [Icons.dry_cleaning_outlined, Icons.checkroom_rounded, Icons.ice_skating_outlined],
+    [Icons.wb_sunny_outlined, Icons.auto_awesome, Icons.palette_outlined],
+    [Icons.event_available_outlined, Icons.calendar_month_rounded, Icons.insights_outlined],
+  ];
 
   static const _intro = [
     (
@@ -74,9 +83,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             Expanded(
               child: PageView(
                 controller: _page,
-                onPageChanged: (i) => setState(() => _index = i),
+                onPageChanged: (i) {
+                  Haptics.tap();
+                  setState(() => _index = i);
+                },
                 children: [
-                  for (final (icon, title, body) in _intro)
+                  for (final (pageIndex, (_, title, body)) in _intro.indexed)
                     LayoutBuilder(
                       builder: (context, c) {
                         final art = (c.maxHeight * 0.38).clamp(72.0, 180.0);
@@ -91,23 +103,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Container(
-                                      width: art,
-                                      height: art,
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        gradient: LinearGradient(
-                                          colors: [t.colorScheme.primary.withValues(alpha: 0.25), t.colorScheme.primary.withValues(alpha: 0.05)],
-                                        ),
-                                      ),
-                                      child: Icon(icon, size: art * 0.47, color: t.colorScheme.primary),
-                                    ),
-                                    SizedBox(height: art < 120 ? 16 : 40),
-                                    Text(title, style: t.textTheme.headlineMedium, textAlign: TextAlign.center),
-                                    const SizedBox(height: 16),
+                                    _ParallaxArt(controller: _page, page: pageIndex, size: art, icons: _art[pageIndex]),
+                                    SizedBox(height: art < 120 ? Space.md : Space.xxl),
+                                    Text(title, style: t.textTheme.headlineLarge, textAlign: TextAlign.center),
+                                    const SizedBox(height: Space.md),
                                     Text(
                                       body,
-                                      style: t.textTheme.bodyLarge?.copyWith(color: t.colorScheme.onSurfaceVariant),
+                                      style: t.textTheme.bodyLarge?.copyWith(color: t.colorScheme.onSurfaceVariant, height: 1.5),
                                       textAlign: TextAlign.center,
                                     ),
                                   ],
@@ -128,7 +130,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 children: [
                   for (var i = 0; i <= _intro.length; i++)
                     AnimatedContainer(
-                      duration: const Duration(milliseconds: 250),
+                      duration: Motion.medium,
+                      curve: Motion.standard,
                       margin: const EdgeInsets.only(right: 6),
                       width: i == _index ? 22 : 8,
                       height: 8,
@@ -143,8 +146,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   Flexible(
                     flex: 6,
                     child: FilledButton(
-                      onPressed: last ? _finish : () => _page.nextPage(duration: const Duration(milliseconds: 350), curve: Curves.easeOutCubic),
-                      child: FittedBox(fit: BoxFit.scaleDown, child: Text(last ? 'Get started' : 'Next', maxLines: 1)),
+                      onPressed: last ? _finish : () => _page.nextPage(duration: Motion.long, curve: Motion.standard),
+                      child: AnimatedSwitcher(
+                        duration: Motion.short,
+                        child: FittedBox(key: ValueKey(last), fit: BoxFit.scaleDown, child: Text(last ? 'Get started' : 'Next', maxLines: 1)),
+                      ),
                     ),
                   ),
                 ],
@@ -214,4 +220,70 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       const SizedBox(height: 24),
     ],
   );
+}
+
+/// Three tilted tiles over a soft disc. Tiles drift at different speeds as the page is swiped.
+class _ParallaxArt extends StatelessWidget {
+  const _ParallaxArt({required this.controller, required this.page, required this.size, required this.icons});
+  final PageController controller;
+  final int page;
+  final double size;
+  final List<IconData> icons;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final tile = size * 0.42;
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, _) {
+        final current = controller.hasClients && controller.position.haveDimensions ? controller.page ?? page.toDouble() : page.toDouble();
+        final d = (current - page).clamp(-1.0, 1.0);
+        Widget card(int i, Alignment at, double angle, double depth, {bool hero = false}) => Align(
+          alignment: at,
+          child: Transform.translate(
+            offset: Offset(-d * size * depth, 0),
+            child: Transform.rotate(
+              angle: angle + d * 0.15,
+              child: Container(
+                width: hero ? tile * 1.25 : tile,
+                height: hero ? tile * 1.25 : tile,
+                decoration: BoxDecoration(
+                  color: hero ? cs.primary : cs.surface,
+                  borderRadius: BorderRadius.circular(tile * 0.28),
+                  border: hero ? null : Border.all(color: cs.outlineVariant.withValues(alpha: 0.6)),
+                  boxShadow: [BoxShadow(color: cs.primary.withValues(alpha: 0.16), blurRadius: 24, offset: const Offset(0, 10))],
+                ),
+                child: Icon(icons[i], size: tile * (hero ? 0.5 : 0.44), color: hero ? cs.onPrimary : cs.primary),
+              ),
+            ),
+          ),
+        );
+        return SizedBox(
+          width: size * 1.5,
+          height: size,
+          child: Stack(
+            children: [
+              Center(
+                child: Transform.scale(
+                  scale: 1 - d.abs() * 0.15,
+                  child: Container(
+                    width: size,
+                    height: size,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(colors: [cs.primary.withValues(alpha: 0.18), cs.primary.withValues(alpha: 0.02)]),
+                    ),
+                  ),
+                ),
+              ),
+              card(0, const Alignment(-0.95, 0.55), -0.18, 0.55),
+              card(2, const Alignment(0.95, -0.55), 0.16, 0.75),
+              card(1, Alignment.center, -0.05, 0.3, hero: true),
+            ],
+          ),
+        );
+      },
+    );
+  }
 }

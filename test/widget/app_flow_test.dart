@@ -47,7 +47,7 @@ void main() {
     expect(find.text('Your wardrobe, in your pocket'), findsOneWidget);
     await tester.tap(find.text('Skip'));
     await settle(tester);
-    expect(find.text('What to wear'), findsOneWidget);
+    expect(find.text('Start your wardrobe'), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('onboardingDone'), isTrue);
     await unmount(tester);
@@ -71,7 +71,7 @@ void main() {
 
   testWidgets('bottom navigation reaches every tab with proper empty states', (tester) async {
     await pumpApp(tester, onboarded: true);
-    expect(find.text('Almost ready for suggestions'), findsOneWidget);
+    expect(find.text('Start your wardrobe'), findsOneWidget);
 
     await tester.tap(find.text('Wardrobe'));
     await settle(tester);
@@ -154,7 +154,7 @@ void main() {
     expect(find.text('My wardrobe'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await settle(tester);
-    expect(find.text('What to wear'), findsOneWidget);
+    expect(find.text('Start your wardrobe'), findsOneWidget);
     await unmount(tester);
   });
 
@@ -168,7 +168,7 @@ void main() {
       ),
     );
     await settle(tester);
-    final ctx = tester.element(find.text('What to wear'));
+    final ctx = tester.element(find.text('Start your wardrobe'));
     expect(Theme.of(ctx).brightness, Brightness.dark);
     await unmount(tester);
   });

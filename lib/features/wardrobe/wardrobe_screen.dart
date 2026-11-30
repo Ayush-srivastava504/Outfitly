@@ -197,7 +197,7 @@ class _WardrobeScreenState extends ConsumerState<WardrobeScreen> {
                   ),
                 ),
                 ...items.when(
-                  loading: () => [const SliverFillRemaining(child: LoadingView())],
+                  loading: () => [const SliverFillRemaining(child: GridSkeleton())],
                   error: (e, _) => [SliverFillRemaining(child: ErrorView(e))],
                   data: (list) {
                     if (list.isEmpty) {

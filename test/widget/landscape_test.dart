@@ -14,6 +14,7 @@ import 'package:outfitly/data/storage/image_store.dart';
 import 'package:outfitly/domain/wardrobe_enums.dart';
 import 'package:outfitly/features/outfit_creator/outfit_detail_screen.dart';
 import 'package:outfitly/main.dart';
+import 'package:outfitly/shared/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Renders every main screen in landscape (Galaxy A36: 2340x1080 @ 2.625 dpr) and at large text sizes.
@@ -119,7 +120,7 @@ void main() {
         // Wardrobe grid + item detail.
         await tab(tester, 'Wardrobe');
         expect(find.text('Beige chinos'), findsOneWidget);
-        await tester.tap(find.ancestor(of: find.text('Beige chinos'), matching: find.byType(Card)).first);
+        await tester.tap(find.ancestor(of: find.text('Beige chinos'), matching: find.byType(ItemCard)).first);
         await settle(tester);
         expect(find.text('Times worn'), findsOneWidget);
         router().pop();

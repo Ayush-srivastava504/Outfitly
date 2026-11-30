@@ -49,3 +49,4 @@ app.*.map.json
 
 # Local build logs
 build_aab.log
+tool/screens/out/

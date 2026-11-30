@@ -4,8 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/providers.dart';
+import '../data/community/community_api.dart';
 import '../data/db/app_database.dart';
+import '../core/theme/tokens.dart';
 import '../domain/services/color_analyzer.dart';
+import 'motion.dart';
 
 Color hexColor(String hex) => Color(int.parse('FF${hex.replaceFirst('#', '')}', radix: 16));
 
@@ -40,8 +43,9 @@ class ItemImage extends ConsumerWidget {
 }
 
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, required this.icon, required this.title, required this.message, this.action});
+  const EmptyState({super.key, required this.icon, required this.title, required this.message, this.action, this.tone});
   final IconData icon;
+  final Color? tone;
   final String title;
   final String message;
   final Widget? action;
@@ -59,27 +63,26 @@ class EmptyState extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (!tight) ...[
-                Container(
-                  padding: const EdgeInsets.all(22),
-                  decoration: BoxDecoration(color: t.colorScheme.primary.withValues(alpha: 0.1), shape: BoxShape.circle),
-                  child: Icon(icon, size: 40, color: t.colorScheme.primary),
-                ),
-                const SizedBox(height: 20),
+                Floating(child: _EmptyIllustration(icon: icon, color: tone ?? t.colorScheme.primary)),
+                const SizedBox(height: Space.xl),
               ] else ...[
-                Icon(icon, size: 32, color: t.colorScheme.primary),
+                Icon(icon, size: 32, color: tone ?? t.colorScheme.primary),
                 const SizedBox(height: 8),
               ],
-              Text(title, style: t.textTheme.titleLarge, textAlign: TextAlign.center),
-              const SizedBox(height: 8),
+              Reveal(index: 1, child: Text(title, style: t.textTheme.headlineSmall, textAlign: TextAlign.center)),
+              const SizedBox(height: Space.xs),
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 420),
-                child: Text(
-                  message,
-                  style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
-                  textAlign: TextAlign.center,
+                child: Reveal(
+                  index: 2,
+                  child: Text(
+                    message,
+                    style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant, height: 1.45),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
-              if (action != null) ...[SizedBox(height: tight ? 12 : 20), action!],
+              if (action != null) ...[SizedBox(height: tight ? Space.sm : Space.xl), Reveal(index: 3, child: action!)],
             ],
           ),
         );
@@ -95,24 +98,130 @@ class EmptyState extends StatelessWidget {
   }
 }
 
+/// Layered circle illustration used by [EmptyState].
+class _EmptyIllustration extends StatelessWidget {
+  const _EmptyIllustration({required this.icon, required this.color});
+  final IconData icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 112,
+    height: 112,
+    child: Stack(
+      alignment: Alignment.center,
+      children: [
+        Container(decoration: BoxDecoration(shape: BoxShape.circle, color: color.withValues(alpha: 0.07))),
+        Container(
+          width: 80,
+          height: 80,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: color.withValues(alpha: 0.13)),
+        ),
+        Positioned(top: 10, right: 14, child: _Dot(color: color, size: 10)),
+        Positioned(bottom: 16, left: 10, child: _Dot(color: color, size: 6)),
+        Icon(icon, size: 38, color: color),
+      ],
+    ),
+  );
+}
+
+class _Dot extends StatelessWidget {
+  const _Dot({required this.color, required this.size});
+  final Color color;
+  final double size;
+  @override
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    decoration: BoxDecoration(shape: BoxShape.circle, color: color.withValues(alpha: 0.45)),
+  );
+}
+
+/// Turns an exception into a sentence a user can act on. Never shows raw exception text.
+String friendlyError(Object error) {
+  final s = error.toString().toLowerCase();
+  if (s.contains('socketexception') || s.contains('failed host lookup') || s.contains('clientexception') || s.contains('network')) {
+    return 'You seem to be offline. Check your connection and try again.';
+  }
+  if (s.contains('timeout') || s.contains('timed out')) return 'That took too long. Please try again.';
+  if (s.contains('invalid login') || s.contains('invalid credentials')) return "That email and password don't match.";
+  if (s.contains('email not confirmed')) return 'Please confirm your email first. Check your inbox.';
+  if (s.contains('rate limit') || s.contains('too many')) return 'Too many attempts. Wait a minute and try again.';
+  if (s.contains('permission') || s.contains('denied')) return "Outfitly doesn't have permission to do that.";
+  // Messages the app wrote itself are already user-facing; pass them through unless they look technical.
+  if (error is CommunityException && error.message.length < 120 && !RegExp(r'exception|null|[{}]|sql|code', caseSensitive: false).hasMatch(error.message)) {
+    return error.message;
+  }
+  if (error is String && error.length < 120 && !RegExp(r'exception|null|[{}]', caseSensitive: false).hasMatch(error)) return error;
+  return "Something didn't work as expected. Please try again.";
+}
+
 class ErrorView extends StatelessWidget {
   const ErrorView(this.error, {super.key, this.onRetry});
   final Object error;
   final VoidCallback? onRetry;
 
   @override
-  Widget build(BuildContext context) => EmptyState(
-    icon: Icons.error_outline,
-    title: 'Something went wrong',
-    message: '$error',
-    action: onRetry == null ? null : OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
-  );
+  Widget build(BuildContext context) {
+    debugPrint('ErrorView: $error');
+    return EmptyState(
+      icon: Icons.cloud_off_rounded,
+      tone: Theme.of(context).colorScheme.error,
+      title: 'Something went wrong',
+      message: friendlyError(error),
+      action: onRetry == null
+          ? null
+          : OutlinedButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh_rounded), label: const Text('Try again')),
+    );
+  }
+}
+
+/// Compact inline error row for small sections (lists inside a screen).
+class InlineError extends StatelessWidget {
+  const InlineError(this.error, {super.key, this.onRetry});
+  final Object error;
+  final VoidCallback? onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: Space.sm),
+      child: Row(
+        children: [
+          Icon(Icons.error_outline_rounded, color: t.colorScheme.error, size: 20),
+          const SizedBox(width: Space.sm),
+          Expanded(child: Text(friendlyError(error), style: t.textTheme.bodySmall)),
+          if (onRetry != null) TextButton(onPressed: onRetry, child: const Text('Retry')),
+        ],
+      ),
+    );
+  }
 }
 
 class LoadingView extends StatelessWidget {
   const LoadingView({super.key});
   @override
-  Widget build(BuildContext context) => const Center(child: CircularProgressIndicator());
+  Widget build(BuildContext context) =>
+      const Center(child: SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 3)));
+}
+
+/// Placeholder grid shown while wardrobe-style grids load.
+class GridSkeleton extends StatelessWidget {
+  const GridSkeleton({super.key, this.count = 6, this.crossAxisCount = 2});
+  final int count;
+  final int crossAxisCount;
+
+  @override
+  Widget build(BuildContext context) => GridView.count(
+    crossAxisCount: crossAxisCount,
+    padding: const EdgeInsets.all(Space.md),
+    mainAxisSpacing: Space.sm,
+    crossAxisSpacing: Space.sm,
+    childAspectRatio: 0.78,
+    physics: const NeverScrollableScrollPhysics(),
+    children: [for (var i = 0; i < count; i++) const Skeleton(radius: Radii.lg)],
+  );
 }
 
 /// Renders AsyncValue with consistent loading/error states.
@@ -141,6 +250,7 @@ Future<bool> confirm(BuildContext context, {required String title, required Stri
       ],
     ),
   );
+  if (r == true && destructive) Haptics.heavy();
   return r ?? false;
 }
 
@@ -200,13 +310,21 @@ class ItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: selected ? t.colorScheme.primary : t.colorScheme.outlineVariant.withValues(alpha: 0.5), width: selected ? 2.5 : 1),
-      ),
-      child: InkWell(
-        onTap: onTap,
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: item.name,
+      child: AnimatedContainer(
+        duration: Motion.short,
+        curve: Motion.enter,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: t.colorScheme.surface,
+          borderRadius: Radii.lgAll,
+          border: Border.all(
+            color: selected ? t.colorScheme.primary : t.colorScheme.outlineVariant.withValues(alpha: 0.5),
+            width: selected ? 2.5 : 1,
+          ),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -221,12 +339,16 @@ class ItemCard extends StatelessWidget {
                       right: 8,
                       child: _Badge(icon: Icons.favorite, color: Colors.redAccent),
                     ),
-                  if (selected)
-                    Positioned(
-                      top: 8,
-                      left: 8,
+                  Positioned(
+                    top: 8,
+                    left: 8,
+                    child: AnimatedScale(
+                      scale: selected ? 1 : 0,
+                      duration: Motion.short,
+                      curve: Motion.spring,
                       child: _Badge(icon: Icons.check, color: t.colorScheme.primary),
                     ),
+                  ),
                 ],
               ),
             ),
@@ -355,4 +477,46 @@ class ColorPickerChips extends StatelessWidget {
       ],
     );
   }
+}
+
+/// An empty "drop zone": sunken fill with a dashed rounded outline.
+class DashedSlot extends StatelessWidget {
+  const DashedSlot({super.key, required this.child, this.radius = Radii.lg});
+  final Widget child;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return CustomPaint(
+      painter: _DashedBorderPainter(color: cs.outline.withValues(alpha: 0.45), radius: radius),
+      child: Container(
+        decoration: BoxDecoration(color: cs.surfaceContainerHighest.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(radius)),
+        child: child,
+      ),
+    );
+  }
+}
+
+class _DashedBorderPainter extends CustomPainter {
+  _DashedBorderPainter({required this.color, required this.radius});
+  final Color color;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4;
+    final path = Path()..addRRect(RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius)).deflate(0.7));
+    for (final m in path.computeMetrics()) {
+      for (double d = 0; d < m.length; d += 10) {
+        canvas.drawPath(m.extractPath(d, d + 5), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedBorderPainter old) => old.color != color || old.radius != radius;
 }

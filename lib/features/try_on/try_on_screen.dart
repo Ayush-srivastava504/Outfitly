@@ -425,7 +425,7 @@ class _TryOnViewState extends ConsumerState<TryOnView> with AutomaticKeepAliveCl
             height: 112,
             child: items.when(
               loading: () => const LoadingView(),
-              error: (e, _) => Center(child: Text('$e')),
+              error: (e, _) => Center(child: InlineError(e)),
               data: (list) => list.isEmpty
                   ? Center(
                       child: Padding(
