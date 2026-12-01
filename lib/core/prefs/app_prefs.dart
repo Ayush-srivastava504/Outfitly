@@ -17,6 +17,10 @@ class AppPrefs {
     this.units = Units.metric,
     this.lastWeather = Weather.mild,
     this.backupNudgeDismissed = false,
+    this.authStepDone = false,
+    this.analyticsConsent = false,
+    this.recentStores = const [],
+    this.wheelHintSeen = false,
   });
 
   final bool onboardingDone;
@@ -28,6 +32,12 @@ class AppPrefs {
   final Weather lastWeather;
   final bool backupNudgeDismissed;
 
+  /// The user signed in or chose "Continue as guest" (only asked when the backend is configured).
+  final bool authStepDone;
+  final bool analyticsConsent;
+  final List<String> recentStores;
+  final bool wheelHintSeen;
+
   AppPrefs copyWith({
     bool? onboardingDone,
     ThemeMode? themeMode,
@@ -37,6 +47,10 @@ class AppPrefs {
     Units? units,
     Weather? lastWeather,
     bool? backupNudgeDismissed,
+    bool? authStepDone,
+    bool? analyticsConsent,
+    List<String>? recentStores,
+    bool? wheelHintSeen,
   }) => AppPrefs(
     onboardingDone: onboardingDone ?? this.onboardingDone,
     themeMode: themeMode ?? this.themeMode,
@@ -46,6 +60,10 @@ class AppPrefs {
     units: units ?? this.units,
     lastWeather: lastWeather ?? this.lastWeather,
     backupNudgeDismissed: backupNudgeDismissed ?? this.backupNudgeDismissed,
+    authStepDone: authStepDone ?? this.authStepDone,
+    analyticsConsent: analyticsConsent ?? this.analyticsConsent,
+    recentStores: recentStores ?? this.recentStores,
+    wheelHintSeen: wheelHintSeen ?? this.wheelHintSeen,
   );
 
   static AppPrefs read(SharedPreferences sp) => AppPrefs(
@@ -60,6 +78,10 @@ class AppPrefs {
     units: sp.getString('units') == 'imperial' ? Units.imperial : Units.metric,
     lastWeather: Weather.values.firstWhere((w) => w.name == sp.getString('lastWeather'), orElse: () => Weather.mild),
     backupNudgeDismissed: sp.getBool('backupNudgeDismissed') ?? false,
+    authStepDone: sp.getBool('authStepDone') ?? false,
+    analyticsConsent: sp.getBool('analyticsConsent') ?? false,
+    recentStores: sp.getStringList('recentStores') ?? const [],
+    wheelHintSeen: sp.getBool('wheelHintSeen') ?? false,
   );
 
   Future<void> write(SharedPreferences sp) async {
@@ -71,6 +93,10 @@ class AppPrefs {
     await sp.setString('units', units.name);
     await sp.setString('lastWeather', lastWeather.name);
     await sp.setBool('backupNudgeDismissed', backupNudgeDismissed);
+    await sp.setBool('authStepDone', authStepDone);
+    await sp.setBool('analyticsConsent', analyticsConsent);
+    await sp.setStringList('recentStores', recentStores);
+    await sp.setBool('wheelHintSeen', wheelHintSeen);
   }
 }
 

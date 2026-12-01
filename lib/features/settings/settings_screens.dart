@@ -6,7 +6,10 @@ import 'package:intl/intl.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/analytics/analytics.dart';
 import '../../core/prefs/app_prefs.dart';
+import '../../shared/motion.dart';
+import '../community/community_providers.dart';
 import '../../core/providers.dart';
 import '../../data/backup/backup_service.dart';
 import '../../domain/wardrobe_enums.dart';
@@ -59,6 +62,14 @@ class ProfileScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 16),
+          if (ref.watch(communityApiProvider).isConfigured)
+            _tile(
+              context,
+              Icons.account_circle_outlined,
+              'Account',
+              (ref.watch(authInfoProvider).value?.isGuest ?? true) ? 'Guest · create an account' : 'Signed in · sign out, delete account',
+              '/profile/account',
+            ),
           _tile(context, Icons.insights_outlined, 'Wardrobe insights', 'Usage, colours and combinations', '/profile/analytics'),
           _tile(context, Icons.calendar_month_outlined, 'Outfit calendar', 'Planned and worn outfits', '/calendar'),
           _tile(context, Icons.tune, 'Style preferences', 'Colours and styles for suggestions', '/profile/preferences'),
@@ -199,9 +210,20 @@ class SettingsScreen extends ConsumerWidget {
           ListTile(
             leading: const Icon(Icons.privacy_tip_outlined),
             title: const Text('Privacy'),
-            subtitle: const Text('Your photos never leave this device'),
+            subtitle: const Text('Your wardrobe photos stay on this device'),
             onTap: () => context.push('/profile/privacy'),
           ),
+          if (ref.watch(communityApiProvider).isConfigured)
+            SwitchListTile(
+              secondary: const Icon(Icons.query_stats_rounded),
+              value: ref.watch(appPrefsProvider.select((p) => p.analyticsConsent)),
+              onChanged: (v) {
+                Haptics.tap();
+                setAnalyticsConsent(ref, v);
+              },
+              title: const Text('Help improve Outfitly'),
+              subtitle: const Text('Anonymous usage only — never photos, names or links'),
+            ),
           FutureBuilder<bool>(
             future: ads.privacyOptionsRequired,
             builder: (_, s) => s.data == true

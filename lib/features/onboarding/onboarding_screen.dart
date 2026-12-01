@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/analytics/analytics.dart';
 import '../../core/prefs/app_prefs.dart';
+import '../community/community_providers.dart';
 import '../../domain/wardrobe_enums.dart';
 import '../../core/theme/tokens.dart';
 import '../../shared/motion.dart';
@@ -21,6 +23,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _colors = <String>{};
   final _categories = <ClothingCategory>{...ClothingCategory.values};
   Units _units = Units.metric;
+  bool _consent = false;
 
   /// Icons for the three floating tiles in each page's illustration.
   static const _art = [
@@ -43,7 +46,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     (
       Icons.calendar_month,
       'Plan and track',
-      'Schedule outfits on a calendar and discover what you really wear. Everything stays on your device — no account needed.',
+      'Schedule outfits on a calendar and discover what you really wear. Your photos stay on your device.',
     ),
   ];
 
@@ -59,6 +62,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             units: skipped ? p.units : _units,
           ),
         );
+    if (!skipped && _consent) await setAnalyticsConsent(ref, true);
     if (mounted) context.go('/home');
   }
 
@@ -217,6 +221,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         selected: {_units},
         onSelectionChanged: (s) => setState(() => _units = s.first),
       ),
+      if (ref.watch(communityApiProvider).isConfigured) ...[
+        const SizedBox(height: 20),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: _consent,
+          onChanged: (v) {
+            Haptics.tap();
+            setState(() => _consent = v);
+          },
+          title: const Text('Help improve Outfitly'),
+          subtitle: const Text('Share anonymous usage, like which features are used. Never photos, names or links. You can change this in Settings.'),
+        ),
+      ],
       const SizedBox(height: 24),
     ],
   );

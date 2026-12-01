@@ -3,6 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/analytics/analytics_screen.dart';
+import '../../features/auth/auth_screens.dart';
+import '../../features/store_import/store_import_screens.dart';
+import '../../features/wheel/outfit_wheel.dart';
+import '../../features/community/community_providers.dart';
 import '../../data/community/community_api.dart';
 import '../../features/calendar/calendar_screen.dart';
 import '../../features/community/community_screens.dart';
@@ -27,19 +31,36 @@ final routerProvider = Provider<GoRouter>((ref) {
   final onboarded = ValueNotifier(ref.read(appPrefsProvider).onboardingDone);
   ref.listen(appPrefsProvider.select((p) => p.onboardingDone), (_, v) => onboarded.value = v);
   ref.onDispose(onboarded.dispose);
+  // The sign-in step only exists when the backend is configured; offline builds go straight in as a local guest.
+  final needsAuth = ref.read(communityApiProvider).isConfigured;
+  final authDone = ValueNotifier(ref.read(appPrefsProvider).authStepDone);
+  ref.listen(appPrefsProvider.select((p) => p.authStepDone), (_, v) => authDone.value = v);
+  ref.onDispose(authDone.dispose);
 
   return GoRouter(
     navigatorKey: _rootKey,
     initialLocation: '/home',
-    refreshListenable: onboarded,
+    refreshListenable: Listenable.merge([onboarded, authDone]),
     redirect: (context, state) {
-      final atOnboarding = state.matchedLocation == '/onboarding';
+      final loc = state.matchedLocation;
+      final atOnboarding = loc == '/onboarding';
+      final atAuth = loc.startsWith('/auth');
       if (!onboarded.value && !atOnboarding) return '/onboarding';
-      if (onboarded.value && atOnboarding) return '/home';
+      if (onboarded.value && atOnboarding) return needsAuth && !authDone.value ? '/auth' : '/home';
+      if (onboarded.value && needsAuth && !authDone.value && !atAuth) return '/auth';
+      if (authDone.value && loc == '/auth') return '/home';
       return null;
     },
     routes: [
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+      GoRoute(
+        path: '/auth',
+        builder: (_, _) => const AuthScreen(),
+        routes: [
+          GoRoute(path: 'email', builder: (_, s) => EmailAuthScreen(linkMode: s.uri.queryParameters['link'] == '1')),
+          GoRoute(path: 'link', builder: (_, _) => const AuthScreen(linkMode: true)),
+        ],
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
@@ -48,7 +69,10 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/home',
                 builder: (_, _) => const HomeScreen(),
-                routes: [GoRoute(path: 'suggestions', parentNavigatorKey: _rootKey, builder: (_, _) => const SuggestionsScreen())],
+                routes: [
+                  GoRoute(path: 'suggestions', parentNavigatorKey: _rootKey, builder: (_, _) => const SuggestionsScreen()),
+                  GoRoute(path: 'wheel', parentNavigatorKey: _rootKey, builder: (_, _) => const OutfitWheelScreen()),
+                ],
               ),
             ],
           ),
@@ -61,8 +85,22 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'add',
                     parentNavigatorKey: _rootKey,
-                    builder: (_, s) => ItemFormScreen(sourcePaths: (s.extra as List?)?.cast<String>() ?? const []),
-                    redirect: (_, s) => (s.extra is List && (s.extra as List).isNotEmpty) ? null : '/wardrobe',
+                    builder: (_, s) => s.extra is AddItemsArgs
+                        ? ItemFormScreen(sourcePaths: (s.extra! as AddItemsArgs).paths, prefills: (s.extra! as AddItemsArgs).prefills)
+                        : ItemFormScreen(sourcePaths: (s.extra as List?)?.cast<String>() ?? const []),
+                    redirect: (_, s) => (s.extra is AddItemsArgs || (s.extra is List && (s.extra as List).isNotEmpty)) ? null : '/wardrobe',
+                  ),
+                  GoRoute(
+                    path: 'import',
+                    parentNavigatorKey: _rootKey,
+                    builder: (_, _) => const StorePickerScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':store',
+                        parentNavigatorKey: _rootKey,
+                        builder: (_, s) => ImportLinkScreen(storeId: s.pathParameters['store']!, initialText: s.extra as String?),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'item/:id',
@@ -124,6 +162,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(path: 'premium', parentNavigatorKey: _rootKey, builder: (_, _) => const PremiumScreen()),
                   GoRoute(path: 'privacy', parentNavigatorKey: _rootKey, builder: (_, _) => const PrivacyScreen()),
                   GoRoute(path: 'about', parentNavigatorKey: _rootKey, builder: (_, _) => const AboutScreen()),
+                  GoRoute(path: 'account', parentNavigatorKey: _rootKey, builder: (_, _) => const AccountScreen()),
                 ],
               ),
             ],

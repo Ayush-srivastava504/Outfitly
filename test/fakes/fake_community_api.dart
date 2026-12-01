@@ -16,12 +16,71 @@ class FakeCommunityApi implements CommunityApi {
   final reports = <(String post, String user)>{};
   final blocks = <(String blocker, String blocked)>{};
   final _auth = StreamController<String?>.broadcast();
+  final _authInfo = StreamController<AuthInfo?>.broadcast();
   String? _me;
+  final _guests = <String>{};
+  final _emails = <String, String>{}; // uid → email
+  final events = <Map<String, dynamic>>[];
+  final consent = <String, bool>{};
+  List<StoreRow> serverStores = const [];
+
+  /// Set to make the next Google sign-in behave as if the user closed the picker.
+  bool cancelGoogle = false;
   int _seq = 0;
 
   void loginAs(String uid) {
     _me = uid;
     _auth.add(uid);
+    _authInfo.add(currentAuth);
+  }
+
+  @override
+  AuthInfo? get currentAuth => _me == null ? null : AuthInfo(uid: _me!, isGuest: _guests.contains(_me), email: _emails[_me], provider: _guests.contains(_me) ? null : 'email');
+  @override
+  Stream<AuthInfo?> get authChanges => _authInfo.stream;
+
+  @override
+  Future<void> signInWithGoogle() async {
+    if (cancelGoogle) throw const SignInCancelled();
+    if (_me != null && _guests.remove(_me)) {
+      _emails[_me!] = 'google@test.dev';
+      loginAs(_me!);
+      return;
+    }
+    _emails['google-user'] = 'google@test.dev';
+    loginAs('google-user');
+  }
+
+  @override
+  Future<void> continueAsGuest() async {
+    if (_me != null) return;
+    final id = 'guest-${_guests.length + 1}';
+    _guests.add(id);
+    loginAs(id);
+  }
+
+  @override
+  Future<void> upgradeGuestWithEmail(String email, String password) async {
+    final me = _require();
+    _users[email] = password;
+    _ids[email] = me;
+    _emails[me] = email;
+    _guests.remove(me);
+    loginAs(me);
+  }
+
+  @override
+  Future<List<StoreRow>> stores() async => serverStores;
+  @override
+  Future<void> setAnalyticsConsent(bool c) async {
+    if (_me != null) consent[_me!] = c;
+  }
+
+  @override
+  Future<void> sendEvents(List<Map<String, dynamic>> e) async {
+    // Mirrors RLS: inserts are rejected unless the caller has consented.
+    if (_me == null || consent[_me] != true) throw CommunityException('analytics_events: consent required');
+    events.addAll(e);
   }
 
   /// Seeds another user with a public profile and a post.
@@ -59,6 +118,7 @@ class FakeCommunityApi implements CommunityApi {
     if (_users.containsKey(email)) throw CommunityException('User already registered');
     _users[email] = password;
     _ids[email] = 'user-${_ids.length + 1}';
+    _emails[_ids[email]!] = email;
     if (requireEmailConfirm) return SignUpResult.confirmEmail;
     loginAs(_ids[email]!);
     return SignUpResult.signedIn;
@@ -77,6 +137,7 @@ class FakeCommunityApi implements CommunityApi {
   Future<void> signOut() async {
     _me = null;
     _auth.add(null);
+    _authInfo.add(null);
   }
 
   @override
@@ -87,6 +148,7 @@ class FakeCommunityApi implements CommunityApi {
   @override
   Future<void> saveProfile({required String username, required String displayName, String? bio, required bool isPublic}) async {
     final me = _require();
+    if (_guests.contains(me)) throw CommunityException('Create an account to join the community.');
     if (profiles.values.any((p) => p.username == username && p.id != me)) throw CommunityException('That already exists — try a different name.');
     profiles[me] = CommunityProfile(id: me, username: username, displayName: displayName, bio: bio, isPublic: isPublic);
   }

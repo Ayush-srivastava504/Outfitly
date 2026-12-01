@@ -104,6 +104,44 @@ class _PressableState extends State<Pressable> with SingleTickerProviderStateMix
   }
 }
 
+/// Adds the press-scale feel to any existing button (FilledButton, IconButton, ListTile…) without
+/// taking over its tap handling: it only listens to raw pointer events.
+class PressScale extends StatefulWidget {
+  const PressScale({super.key, required this.child, this.scale = 0.96, this.enabled = true});
+  final Widget child;
+  final double scale;
+  final bool enabled;
+
+  @override
+  State<PressScale> createState() => _PressScaleState();
+}
+
+class _PressScaleState extends State<PressScale> with SingleTickerProviderStateMixin {
+  late final _c = AnimationController(vsync: this, duration: Motion.fast, reverseDuration: Motion.medium);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.enabled || reduceMotion(context)) return widget.child;
+    final anim = CurvedAnimation(parent: _c, curve: Curves.easeOut, reverseCurve: Motion.spring);
+    return Listener(
+      onPointerDown: (_) => _c.forward(),
+      onPointerUp: (_) => _c.reverse(),
+      onPointerCancel: (_) => _c.reverse(),
+      child: AnimatedBuilder(
+        animation: anim,
+        builder: (_, child) => Transform.scale(scale: 1 - (1 - widget.scale) * anim.value, child: child),
+        child: widget.child,
+      ),
+    );
+  }
+}
+
 // ───────────────────────── Entrances ─────────────────────────
 
 /// Fades and slides its child in once, after [delay]. Use [index] for staggered lists.
@@ -246,6 +284,7 @@ class _AsyncButtonState extends State<AsyncButton> with SingleTickerProviderStat
         ? FilledButton.tonal(onPressed: onPressed, style: style, child: child)
         : FilledButton(onPressed: onPressed, style: style, child: child);
     if (widget.expand) btn = SizedBox(width: double.infinity, child: btn);
+    btn = PressScale(enabled: widget.onPressed != null && _state == _BtnState.idle, child: btn);
     return AnimatedBuilder(
       animation: _shake,
       builder: (_, c) {

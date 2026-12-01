@@ -59,6 +59,9 @@ dependencies:
   supabase_flutter: ^2.18.3
   cached_network_image: ^4.0.7
   animations: ^2.0.11
+  google_sign_in: ^7.2.0
+  http: ^1.6.0
+  html: ^0.15.7
 
 dev_dependencies:
   flutter_test:
