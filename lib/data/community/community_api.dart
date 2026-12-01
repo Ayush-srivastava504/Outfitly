@@ -10,7 +10,7 @@ abstract final class CommunityConfig {
   /// Google "Web application" OAuth client id (public). Used as serverClientId for native Google sign-in.
   static const googleWebClientId = String.fromEnvironment(
     'GOOGLE_WEB_CLIENT_ID',
-    defaultValue: '189437557075-0oqj1jt851e169n9p4805b42khfds38l.apps.googleusercontent.com',
+    defaultValue: '189437557075-jo60v2vv1qdgmqepeqlt7qb1bjajr816.apps.googleusercontent.com',
   );
 }
 

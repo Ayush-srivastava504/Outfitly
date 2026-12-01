@@ -76,4 +76,24 @@ void main() {
     expect(storeForUri(stores, Uri.parse('https://notmyntra.com/x')), isNull);
     expect(stores.last.isOther, isTrue);
   });
+
+  test('Amazon-style page without og:image: main image, inline price, rupees', () {
+    const html = """
+<html><head><title>Buy JVX Men Bomber Jacket : Amazon.in: Fashion</title></head><body>
+<span id="productTitle"> JVX Men Bomber Jacket </span>
+<img alt="JVX jacket" src="https://m.media-amazon.com/images/I/71vO._AC_UY1100_.jpg" data-fling-refmarker="detail_main_image_block">
+<script>var x = {"priceAmount":499.00,"currencySymbol":"₹"};</script>
+</body></html>""";
+    final p = parser.parse(html, Uri.parse('https://www.amazon.in/dp/B0DH3FQFW1'));
+    expect(p.imageUrl, 'https://m.media-amazon.com/images/I/71vO._AC_UY1100_.jpg');
+    expect(p.price, 499);
+    expect(p.currency, 'INR');
+    expect(p.title, 'JVX Men Bomber Jacket');
+    expect(p.category, ClothingCategory.outerwear);
+  });
+
+  test('inline "hiRes" JSON is used when there is no image tag', () {
+    const html = '<html><body><h1>Linen shirt</h1><script>{"hiRes":"https://cdn.shop/x.jpg","thumb":"t.jpg"}</script></body></html>';
+    expect(parser.parse(html, Uri.parse('https://shop.example/p/1')).imageUrl, 'https://cdn.shop/x.jpg');
+  });
 }

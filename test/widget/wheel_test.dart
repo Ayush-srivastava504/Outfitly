@@ -126,4 +126,21 @@ void main() {
     expect(find.text('Your outfit'), findsOneWidget);
     await unmount(tester);
   });
+
+  testWidgets('one top + one bottom is enough: the wheel unlocks and lands', (tester) async {
+    final repo = WardrobeRepository(db, ImageStore(dir.path));
+    await tester.runAsync(() async {
+      for (final (n, c) in [('Navy shirt', ClothingCategory.tops), ('Black jeans', ClothingCategory.bottoms)]) {
+        await repo.addItem(ItemDraft(name: n, category: c, colorHex: '#192350', colorName: 'Navy'),
+            StoredImage(imagePath: 'images/$n.jpg', thumbPath: 'thumbs/$n.jpg', colorHex: '#192350', colorName: 'Navy', phash: '0'));
+      }
+    });
+    await openWheel(tester);
+    expect(find.text('Unlock the outfit wheel'), findsNothing);
+    expect(find.byType(OutfitWheel), findsOneWidget);
+    await tapVisible(tester, find.text('Pick for me'));
+    await settle(tester);
+    expect(find.text('Your outfit'), findsOneWidget);
+    await unmount(tester);
+  });
 }

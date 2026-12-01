@@ -128,7 +128,7 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('home explains how to unlock the wheel; suggestions list still works', (tester) async {
+  testWidgets('one outfit unlocks the wheel on Home; suggestions list still works', (tester) async {
     final repo = WardrobeRepository(db, ImageStore(dir.path));
     await tester.runAsync(() async {
       for (final (n, c, color, hex) in [
@@ -142,9 +142,9 @@ void main() {
       }
     });
     await pumpApp(tester, onboarded: true);
-    // Two pieces make one outfit: not enough to fill the wheel, so Home explains what to add.
-    await tester.scrollUntilVisible(find.text('Unlock the outfit wheel'), 200, scrollable: find.byType(Scrollable).first);
-    expect(find.text('Import from store'), findsOneWidget);
+    // Two pieces make one outfit: enough to spin; Home nudges for more variety.
+    await tester.scrollUntilVisible(find.text('Add more clothes for more outfit ideas'), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Unlock the outfit wheel'), findsNothing);
     // The full suggestion list still works with one outfit.
     GoRouter.of(tester.element(find.byType(NavigationBar))).push('/home/suggestions');
     await settle(tester);

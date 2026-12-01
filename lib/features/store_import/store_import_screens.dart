@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/analytics/analytics.dart';
 import '../../core/prefs/app_prefs.dart';
 import '../../core/providers.dart';
 import '../../core/theme/tokens.dart';
+import '../../data/store_import/product_parser.dart';
 import '../../data/store_import/store_import_service.dart';
 import '../../data/store_import/stores.dart';
 import '../../shared/motion.dart';
@@ -316,6 +318,23 @@ class _ImportLinkScreenState extends ConsumerState<ImportLinkScreen> {
     );
   }
 
+  /// Blocked page: pick a screenshot and keep what the link tells us (name from the shared text / URL, store, link).
+  Future<void> _screenshotFallback(_LinkRow row) async {
+    final f = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (f == null || !mounted) return;
+    final name = guessNameFromLink(row.url, widget.initialText);
+    final guess = guessCategory('${name ?? ''} ${row.url.path.replaceAll(RegExp(r'[-_/]'), ' ')}');
+    final prefill = ImportPrefill(
+      name: name,
+      category: guess?.$1,
+      subcategory: guess?.$2,
+      storeId: row.store.isOther ? null : row.store.id,
+      storeName: row.store.isOther ? row.url.host.replaceFirst('www.', '') : row.store.name,
+      url: row.url.toString(),
+    );
+    context.pushReplacement('/wardrobe/add', extra: AddItemsArgs([f.path], [prefill]));
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
@@ -407,6 +426,17 @@ class _ImportLinkScreenState extends ConsumerState<ImportLinkScreen> {
             ],
             if (!_running && done == 0 && failed > 0) ...[
               const SizedBox(height: Space.md),
+              Text(
+                'Some stores block apps from reading their pages. Take a screenshot of the product in the store app, then pick it here and we will keep the name and link.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: Space.sm),
+              FilledButton.icon(
+                onPressed: () => _screenshotFallback(_rows.first),
+                icon: const Icon(Icons.screenshot_outlined),
+                label: const Text('Use a screenshot'),
+              ),
+              const SizedBox(height: Space.xs),
               OutlinedButton.icon(
                 onPressed: () => startAddItems(context, ref),
                 icon: const Icon(Icons.add_a_photo_outlined),
@@ -453,4 +483,23 @@ class _RowTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Best-effort item name when the page itself can't be read: the shared text minus links and
+/// store boilerplate, else the product slug from the URL ("/netplay-men-slim-fit-shirt/p/…").
+String? guessNameFromLink(Uri url, String? sharedText) {
+  if (sharedText != null) {
+    RegExp ci(String p) => RegExp(p, caseSensitive: false);
+    var t = sharedText.replaceAll(RegExp(r'https?://\S+'), ' ');
+    t = t.replaceAll(ci(r'\b(hey|check out|check this out|look at|this|on|at|from|i found|found|shop now|buy now)\b'), ' ');
+    t = t.replaceAll(ci(r'\b(myntra|ajio|amazon(\.in)?|flipkart|nykaa( fashion)?|zara|uniqlo)\b|h&m'), ' ');
+    t = t.replaceAll(RegExp(r'[!,:|\n]+'), ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (t.length >= 4) return t.length > 80 ? t.substring(0, 80) : t;
+  }
+  final segs = url.pathSegments.where((s) => s.contains('-') && RegExp('[a-z]').hasMatch(s)).toList();
+  if (segs.isEmpty) return null;
+  final slug = segs.reduce((a, b) => a.length >= b.length ? a : b).replaceAll(RegExp(r'[-_]+'), ' ').trim();
+  if (slug.isEmpty) return null;
+  final name = slug[0].toUpperCase() + slug.substring(1);
+  return name.length > 80 ? name.substring(0, 80) : name;
 }

@@ -41,13 +41,50 @@ class ProductParser {
       return (v == null || v.isEmpty) ? null : v;
     }
 
-    var title = _str(ld?['name']) ?? rule('title') ?? meta(['og:title', 'twitter:title']) ?? doc.querySelector('title')?.text.trim();
+    String? sel(List<String> selectors, {String? attr}) {
+      for (final q in selectors) {
+        final el = doc.querySelector(q);
+        if (el == null) continue;
+        final v = attr == null
+            ? el.text.trim()
+            : (el.attributes[attr] ?? el.attributes['data-old-hires'] ?? el.attributes['data-src'] ?? el.attributes['src'] ?? el.attributes['href'])?.trim();
+        if (v != null && v.isNotEmpty && !v.startsWith('data:') && !v.endsWith('.gif')) return v;
+      }
+      return null;
+    }
+
+    String? re(String pattern) => RegExp(pattern).firstMatch(body)?.group(1);
+
+    var title = _str(ld?['name']) ??
+        rule('title') ??
+        meta(['og:title', 'twitter:title']) ??
+        sel(['#productTitle', '#title', 'h1']) ??
+        doc.querySelector('title')?.text.trim();
     title = _cleanTitle(title);
     final brand = _brandOf(ld?['brand']) ?? rule('brand') ?? meta(['product:brand', 'og:brand', 'brand']);
-    final image = _imageOf(ld?['image']) ?? rule('image', attr: 'src') ?? meta(['og:image:secure_url', 'og:image', 'twitter:image', 'image']);
+    // Pages without og:image (Amazon and others) keep the main photo in a known <img> or in inline JSON.
+    final image = _imageOf(ld?['image']) ??
+        rule('image', attr: 'src') ??
+        meta(['og:image:secure_url', 'og:image', 'twitter:image', 'twitter:image:src', 'image']) ??
+        sel(['link[rel="image_src"]'], attr: 'href') ??
+        sel([
+          'img#landingImage',
+          'img[data-fling-refmarker="detail_main_image_block"]',
+          'img#main-image',
+          '#imgTagWrapperId img',
+          '#main-image-container img',
+          'img[itemprop="image"]',
+        ], attr: 'data-old-hires') ??
+        re(r'"hiRes":"(https:[^"]+)"') ??
+        re(r'"large":"(https:[^"]+\.(?:jpg|jpeg|png|webp))"');
     final offer = _offer(ld?['offers']);
-    final price = offer.$1 ?? _num(rule('price')) ?? _num(meta(['product:price:amount', 'og:price:amount', 'price']));
-    final currency = offer.$2 ?? meta(['product:price:currency', 'og:price:currency', 'priceCurrency']);
+    final price = offer.$1 ??
+        _num(rule('price')) ??
+        _num(meta(['product:price:amount', 'og:price:amount', 'price'])) ??
+        _num(re(r'"priceAmount":([0-9.]+)')) ??
+        _num(sel(['#corePrice_feature_div .a-offscreen', '.priceToPay .a-offscreen', '#priceblock_ourprice']));
+    final rupee = body.contains('"currencySymbol":"₹"') || pageUrl.host.endsWith('.in');
+    final currency = offer.$2 ?? meta(['product:price:currency', 'og:price:currency', 'priceCurrency']) ?? (price != null && rupee ? 'INR' : null);
     final color = _str(ld?['color']) ?? meta(['product:color']);
     final text = [title, _str(ld?['category']), meta(['product:category']), pageUrl.path.replaceAll(RegExp(r'[-_/]'), ' ')].whereType<String>().join(' ');
     final guess = guessCategory(text);

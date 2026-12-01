@@ -560,11 +560,13 @@ class _WheelPanelState extends ConsumerState<WheelPanel> {
           Suggestions(:final list) => list,
           InsufficientWardrobe() => const <Suggestion>[],
         };
-        if (list.length < 3) {
+        if (list.isEmpty) {
           final missing = r is InsufficientWardrobe ? r.missing : const ['a few more pieces for this weather and occasion'];
-          return _LockedWheel(size: wheelSize, missing: missing);
+          return _LockedWheel(size: wheelSize, missing: missing, items: all);
         }
-        final segs = _layout(list, all);
+        // One outfit is enough to play: repeat outfits so the wheel always has at least 6 slices.
+        final few = list.length < 3;
+        final segs = _layout([for (var i = 0; i < math.max(6, list.length); i++) list[i % list.length]], all);
         return Column(
           children: [
             Center(
@@ -585,6 +587,11 @@ class _WheelPanelState extends ConsumerState<WheelPanel> {
                       key: const ValueKey('hint'),
                       children: [
                         Text(hintSeen ? 'Flick the wheel or tap Spin' : 'New: flick the wheel to spin it, or tap Spin', style: t.textTheme.bodySmall),
+                        if (few)
+                          Padding(
+                            padding: const EdgeInsets.only(top: Space.xxs),
+                            child: Text('Add more clothes for more outfit ideas', style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+                          ),
                         TextButton(onPressed: () => _wheelKey.currentState?.spin(method: 'pick', instant: true), child: const Text('Pick for me')),
                       ],
                     )
@@ -648,9 +655,10 @@ class _WheelPanelState extends ConsumerState<WheelPanel> {
 }
 
 class _LockedWheel extends ConsumerWidget {
-  const _LockedWheel({required this.size, required this.missing});
+  const _LockedWheel({required this.size, required this.missing, required this.items});
   final double size;
   final List<String> missing;
+  final List<ClothingItem> items;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -669,7 +677,31 @@ class _LockedWheel extends ConsumerWidget {
           const SizedBox(height: Space.md),
           Text('Unlock the outfit wheel', style: t.textTheme.titleLarge),
           const SizedBox(height: Space.xxs),
-          Text('Add ${missing.join(', ')} to fill the wheel.', textAlign: TextAlign.center, style: t.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+          Text('Add ${missing.join(', ')} to spin the wheel.', textAlign: TextAlign.center, style: t.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+          const SizedBox(height: Space.sm),
+          Wrap(
+            spacing: Space.xs,
+            runSpacing: Space.xs,
+            alignment: WrapAlignment.center,
+            children: [
+              for (final (label, cats) in const [
+                ('Top', [ClothingCategory.tops, ClothingCategory.dresses]),
+                ('Bottom', [ClothingCategory.bottoms, ClothingCategory.dresses]),
+                ('Shoes (optional)', [ClothingCategory.shoes]),
+              ])
+                () {
+                  final has = items.any((i) => cats.contains(i.categoryEnum));
+                  return Chip(
+                    avatar: Icon(has ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, size: 18, color: has ? cs.primary : cs.onSurfaceVariant),
+                    label: Text(label),
+                    visualDensity: VisualDensity.compact,
+                  );
+                }(),
+            ],
+          ),
+          const SizedBox(height: Space.sm),
+          Text('Tip: in Myntra, Ajio or Amazon tap Share, then Outfitly, to add a piece in one tap.',
+              textAlign: TextAlign.center, style: t.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
           const SizedBox(height: Space.md),
           Wrap(
             spacing: Space.sm,

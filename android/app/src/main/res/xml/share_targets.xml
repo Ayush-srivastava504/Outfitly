@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Direct Share: lets Android show "Outfitly · Add to wardrobe" in the top row of the share sheet. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <share-target android:targetClass="com.outfitly.outfitly.MainActivity">
+        <data android:mimeType="text/plain" />
+        <category android:name="com.outfitly.outfitly.category.PRODUCT_LINK" />
+    </share-target>
+</shortcuts>
