@@ -11,7 +11,7 @@ class SupabaseCommunityApi implements CommunityApi {
   final SupabaseClient client;
   static const bucket = 'wardrobe';
   static const _uuid = Uuid();
-  static const _postSelect = '*, profiles!inner(username, display_name)';
+  static const _postSelect = '*, profiles!posts_owner_fkey!inner(username, display_name)';
 
   static Future<SupabaseCommunityApi> initialize() async {
     await Supabase.initialize(url: CommunityConfig.url, publishableKey: CommunityConfig.anonKey);
