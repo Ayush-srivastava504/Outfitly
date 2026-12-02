@@ -6,6 +6,44 @@ abstract final class CommunityConfig {
   static const url = String.fromEnvironment('SUPABASE_URL', defaultValue: 'https://hvebjndsvsoabnnhufnt.supabase.co');
   static const anonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
   static bool get enabled => url.isNotEmpty && anonKey.isNotEmpty;
+
+  /// Google "Web application" OAuth client id (public). Used as serverClientId for native Google sign-in.
+  static const googleWebClientId = String.fromEnvironment(
+    'GOOGLE_WEB_CLIENT_ID',
+    defaultValue: '189437557075-jo60v2vv1qdgmqepeqlt7qb1bjajr816.apps.googleusercontent.com',
+  );
+}
+
+/// Who is signed in. Guests are anonymous Supabase users: same id after they upgrade.
+class AuthInfo {
+  const AuthInfo({required this.uid, this.isGuest = false, this.email, this.name, this.provider});
+  final String uid;
+  final bool isGuest;
+  final String? email;
+  final String? name;
+
+  /// 'google', 'email' or null for guests.
+  final String? provider;
+}
+
+/// A store row from the server catalogue (see supabase/migrations/002).
+class StoreRow {
+  const StoreRow({required this.id, required this.name, required this.domains, this.url, this.color, this.sortOrder = 100, this.parseRules});
+  final String id, name;
+  final List<String> domains;
+  final String? url, color;
+  final int sortOrder;
+  final Map<String, dynamic>? parseRules;
+
+  factory StoreRow.fromJson(Map<String, dynamic> j) => StoreRow(
+    id: j['id'] as String,
+    name: j['name'] as String,
+    domains: [for (final d in (j['domains'] as List? ?? const [])) d as String],
+    url: j['url'] as String?,
+    color: j['color'] as String?,
+    sortOrder: (j['sort_order'] as int?) ?? 100,
+    parseRules: j['parse_rules'] as Map<String, dynamic>?,
+  );
 }
 
 class CommunityProfile {
@@ -18,8 +56,8 @@ class CommunityProfile {
 
   factory CommunityProfile.fromJson(Map<String, dynamic> j) => CommunityProfile(
     id: j['id'] as String,
-    username: j['username'] as String,
-    displayName: j['display_name'] as String,
+    username: (j['username'] as String?) ?? '',
+    displayName: (j['display_name'] as String?) ?? '',
     bio: j['bio'] as String?,
     isPublic: (j['is_public'] as bool?) ?? true,
   );
@@ -104,6 +142,11 @@ class CommunityException implements Exception {
 
 enum SignUpResult { signedIn, confirmEmail }
 
+/// The user closed the Google account picker — not an error worth showing.
+class SignInCancelled implements Exception {
+  const SignInCancelled();
+}
+
 /// Everything the app needs from the backend. Implemented by Supabase in production and by a fake in tests.
 abstract class CommunityApi {
   bool get isConfigured;
@@ -114,6 +157,26 @@ abstract class CommunityApi {
   Future<void> signIn(String email, String password);
   Future<void> sendPasswordReset(String email);
   Future<void> signOut();
+
+  // ── Account (whole app) ──
+  AuthInfo? get currentAuth;
+
+  /// Emits on every sign-in, sign-out, upgrade or profile change.
+  Stream<AuthInfo?> get authChanges;
+
+  /// Native Google account picker → Supabase session. When a guest is signed in, links Google to the same user.
+  Future<void> signInWithGoogle();
+
+  /// Anonymous session so guests can use analytics and upgrade later without losing their id.
+  Future<void> continueAsGuest();
+
+  /// Guest → email account (same user id). Sends a confirmation email.
+  Future<void> upgradeGuestWithEmail(String email, String password);
+
+  // ── Store import + analytics ──
+  Future<List<StoreRow>> stores();
+  Future<void> setAnalyticsConsent(bool consent);
+  Future<void> sendEvents(List<Map<String, dynamic>> events);
 
   Future<CommunityProfile?> myProfile();
   Future<CommunityProfile?> profile(String userId);
@@ -167,6 +230,22 @@ class DisabledCommunityApi implements CommunityApi {
   Future<void> sendPasswordReset(String email) async => _no();
   @override
   Future<void> signOut() async {}
+  @override
+  AuthInfo? get currentAuth => null;
+  @override
+  Stream<AuthInfo?> get authChanges => Stream.value(null);
+  @override
+  Future<void> signInWithGoogle() async => _no();
+  @override
+  Future<void> continueAsGuest() async {}
+  @override
+  Future<void> upgradeGuestWithEmail(String email, String password) async => _no();
+  @override
+  Future<List<StoreRow>> stores() async => const [];
+  @override
+  Future<void> setAnalyticsConsent(bool consent) async {}
+  @override
+  Future<void> sendEvents(List<Map<String, dynamic>> events) async {}
   @override
   Future<CommunityProfile?> myProfile() async => null;
   @override

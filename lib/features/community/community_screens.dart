@@ -35,7 +35,8 @@ class CommunityTab extends ConsumerWidget {
       loading: () => const Scaffold(body: LoadingView()),
       error: (e, _) => Scaffold(body: ErrorView(e)),
       data: (uid) {
-        if (uid == null) return const AuthScreen();
+        final auth = ref.watch(authInfoProvider).value ?? api.currentAuth;
+        if (uid == null || (auth?.isGuest ?? false)) return const _JoinPrompt();
         final profile = ref.watch(myProfileProvider);
         return profile.when(
           loading: () => const Scaffold(body: LoadingView()),
@@ -50,158 +51,30 @@ class CommunityTab extends ConsumerWidget {
   }
 }
 
-// ───────────────────────────── Auth ─────────────────────────────
+// ───────────────────────────── Join prompt ─────────────────────────────
+
+/// Guests (and anyone without a session) see why an account is needed, with one button.
+class _JoinPrompt extends StatelessWidget {
+  const _JoinPrompt();
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Community')),
+    body: EmptyState(
+      icon: Icons.people_alt_outlined,
+      title: 'Join the Outfitly community',
+      message: 'Share pieces and outfits you choose, discover other wardrobes and collect likes. Create an account to join; your private wardrobe stays on your phone.',
+      action: FilledButton.icon(
+        onPressed: () => context.push('/auth/link'),
+        icon: const Icon(Icons.person_add_alt_1_outlined),
+        label: const Text('Create account'),
+      ),
+    ),
+  );
+}
 
 const _guidelines =
     'Share only photos of clothes you own. No nudity, harassment, hate or spam. '
     'Posts reported by several people are hidden automatically, and you can report or block anyone.';
-
-class AuthScreen extends ConsumerStatefulWidget {
-  const AuthScreen({super.key});
-  @override
-  ConsumerState<AuthScreen> createState() => _AuthScreenState();
-}
-
-class _AuthScreenState extends ConsumerState<AuthScreen> {
-  final _form = GlobalKey<FormState>();
-  final _email = TextEditingController();
-  final _password = TextEditingController();
-  bool _signUp = true;
-  bool _agreed = false;
-  bool _busy = false;
-  String? _message;
-
-  @override
-  void dispose() {
-    _email.dispose();
-    _password.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    if (!_form.currentState!.validate()) return;
-    if (_signUp && !_agreed) {
-      setState(() => _message = 'Please accept the community guidelines.');
-      return;
-    }
-    setState(() {
-      _busy = true;
-      _message = null;
-    });
-    final api = ref.read(communityApiProvider);
-    try {
-      if (_signUp) {
-        final r = await api.signUp(_email.text, _password.text);
-        if (r == SignUpResult.confirmEmail && mounted) {
-          setState(() {
-            _signUp = false;
-            _message = 'Check your inbox and tap the confirmation link, then sign in here.';
-          });
-        }
-      } else {
-        await api.signIn(_email.text, _password.text);
-      }
-    } catch (e) {
-      if (mounted) setState(() => _message = friendlyError(e));
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  Future<void> _forgot() async {
-    if (_email.text.trim().isEmpty || !_email.text.contains('@')) {
-      setState(() => _message = 'Enter your email above first.');
-      return;
-    }
-    try {
-      await ref.read(communityApiProvider).sendPasswordReset(_email.text);
-      if (mounted) setState(() => _message = 'If that email has an account, a reset link is on its way.');
-    } catch (e) {
-      if (mounted) setState(() => _message = friendlyError(e));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(title: const Text('Community')),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: Form(
-            key: _form,
-            child: ListView(
-              padding: const EdgeInsets.all(24),
-              shrinkWrap: true,
-              children: [
-                Icon(Icons.people_alt_outlined, size: 48, color: t.colorScheme.primary),
-                const SizedBox(height: 12),
-                Text(_signUp ? 'Join the Outfitly community' : 'Welcome back', textAlign: TextAlign.center, style: t.textTheme.headlineSmall),
-                const SizedBox(height: 8),
-                Text(
-                  'Share pieces and outfits you choose, discover other wardrobes and collect likes. Your private wardrobe stays on your phone.',
-                  textAlign: TextAlign.center,
-                  style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
-                ),
-                const SizedBox(height: 24),
-                TextFormField(
-                  controller: _email,
-                  keyboardType: TextInputType.emailAddress,
-                  autofillHints: const [AutofillHints.email],
-                  decoration: const InputDecoration(labelText: 'Email'),
-                  validator: (v) => (v == null || !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v.trim())) ? 'Enter a valid email' : null,
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: _password,
-                  obscureText: true,
-                  autofillHints: [_signUp ? AutofillHints.newPassword : AutofillHints.password],
-                  decoration: const InputDecoration(labelText: 'Password'),
-                  validator: (v) => (v == null || v.length < 8) ? 'At least 8 characters' : null,
-                ),
-                if (_signUp) ...[
-                  const SizedBox(height: 12),
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    controlAffinity: ListTileControlAffinity.leading,
-                    value: _agreed,
-                    onChanged: (v) => setState(() => _agreed = v ?? false),
-                    title: const Text('I agree to the community guidelines'),
-                    subtitle: const Text(_guidelines),
-                  ),
-                ],
-                if (_message != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(_message!, style: TextStyle(color: t.colorScheme.tertiary)),
-                  ),
-                const SizedBox(height: 16),
-                FilledButton(
-                  onPressed: _busy ? null : _submit,
-                  child: _busy
-                      ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
-                      : Text(_signUp ? 'Create account' : 'Sign in'),
-                ),
-                const SizedBox(height: 8),
-                TextButton(
-                  onPressed: () => setState(() {
-                    _signUp = !_signUp;
-                    _message = null;
-                  }),
-                  child: Text(_signUp ? 'I already have an account' : 'Create a new account'),
-                ),
-                if (!_signUp) TextButton(onPressed: _forgot, child: const Text('Forgot password?')),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ───────────────────────────── Profile setup / edit ─────────────────────────────
 
 class ProfileEditScreen extends ConsumerStatefulWidget {
   const ProfileEditScreen({super.key, this.isSetup = false});
@@ -217,12 +90,15 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
   final _bio = TextEditingController();
   bool _public = true;
   bool _busy = false;
+  bool _agreed = false;
   String? _error;
 
   @override
   void initState() {
     super.initState();
     final p = ref.read(myProfileProvider).value;
+    final auth = ref.read(communityApiProvider).currentAuth;
+    if (p == null && auth?.name != null) _name.text = auth!.name!;
     if (p != null) {
       _username.text = p.username;
       _name.text = p.displayName;
@@ -241,6 +117,10 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
 
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
+    if (widget.isSetup && !_agreed) {
+      setState(() => _error = 'Please accept the community guidelines.');
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
@@ -262,7 +142,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.isSetup ? 'Create your profile' : 'Edit profile'),
-        actions: [if (widget.isSetup) TextButton(onPressed: () => ref.read(communityApiProvider).signOut(), child: const Text('Sign out'))],
+        actions: const [],
       ),
       body: Form(
         key: _form,
@@ -295,6 +175,15 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
               value: _public,
               onChanged: (v) => setState(() => _public = v),
             ),
+            if (widget.isSetup)
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: _agreed,
+                onChanged: (v) => setState(() => _agreed = v ?? false),
+                title: const Text('I agree to the community guidelines'),
+                subtitle: const Text(_guidelines),
+              ),
             if (_error != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),

@@ -115,7 +115,7 @@ void main() {
         await tester.scrollUntilVisible(find.text('More ideas'), 200, scrollable: homeList);
         await tester.drag(homeList, const Offset(0, -250));
         await settle(tester);
-        expect(find.text('Why this works'), findsWidgets);
+        expect(find.text('Spin').evaluate().isNotEmpty || find.text('Unlock the outfit wheel').evaluate().isNotEmpty, isTrue, reason: 'Home shows the outfit wheel');
 
         // Wardrobe grid + item detail.
         await tab(tester, 'Wardrobe');

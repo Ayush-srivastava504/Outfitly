@@ -15,6 +15,13 @@ final authUserProvider = StreamProvider<String?>((ref) async* {
   yield* api.userChanges;
 });
 
+/// The signed-in account (or guest), refreshed on every auth event.
+final authInfoProvider = StreamProvider<AuthInfo?>((ref) async* {
+  final api = ref.watch(communityApiProvider);
+  yield api.currentAuth;
+  yield* api.authChanges;
+});
+
 final myProfileProvider = FutureProvider<CommunityProfile?>((ref) async {
   final uid = await ref.watch(authUserProvider.future);
   if (uid == null) return null;

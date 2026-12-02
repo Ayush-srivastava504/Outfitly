@@ -54,12 +54,22 @@ Future<void> startAddItems(BuildContext context, WidgetRef ref) async {
             subtitle: const Text('Up to 10 at once'),
             onTap: () => Navigator.pop(c, 'multi'),
           ),
+          ListTile(
+            leading: const Icon(Icons.storefront_outlined),
+            title: const Text('Import from a store'),
+            subtitle: const Text('Myntra, Amazon, H&M… paste a product link'),
+            onTap: () => Navigator.pop(c, 'store'),
+          ),
           const SizedBox(height: 8),
         ],
       ),
     ),
   );
-  if (source == null) return;
+  if (source == null || !context.mounted) return;
+  if (source == 'store') {
+    context.push('/wardrobe/import');
+    return;
+  }
   final picker = ImagePicker();
   try {
     final remaining = ent.maxItems - count;

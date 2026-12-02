@@ -1,3 +1,21 @@
+# Outfitly — session handoff (1 Dec 2026, evening)
+
+## Built this session (docs in docs/01–05)
+- **Accounts**: `/auth` after onboarding (Google native sign-in, email, guest = Supabase anonymous). Guest → account keeps the same uid (`linkIdentityWithIdToken` / `updateUser`). Account screen `/profile/account` (consent, sign out, delete). Offline builds (no SUPABASE_ANON_KEY) skip auth.
+- **Store import**: add sheet → Import from a store → `/wardrobe/import` (monogram store grid, server list merged with bundled) → `/wardrobe/import/:store` (paste/clipboard/share-intent links) → item form prefilled. Parser `lib/data/store_import/` (JSON-LD → OG → rules). Share intent via MethodChannel `outfitly/share` in MainActivity.kt. DB schema v3 (`source_store`, `source_url`, `price`, `currency`).
+- **Outfit wheel** `lib/features/wheel/outfit_wheel.dart`: on Home + `/home/wheel`; flick/tap spin, ticks + haptics, weighted slices, result card, slot reels with locks, Pick for me.
+- **Analytics** `lib/core/analytics/analytics.dart`: consent-gated, queue in prefs, `analytics_events` table.
+- **Ads off** unless `--dart-define=ENABLE_ADS=true`; AD_ID removed from manifest.
+- **Buttons**: theme `foregroundBuilder` press-scale on every Material button + `PressScale` wrapper.
+- Supabase: `supabase/migrations/002_auth_import_analytics.sql` + `supabase/tests/rls_test_002.sql` — **NOT yet applied** to the live project.
+- Google Web client id baked as default of `GOOGLE_WEB_CLIENT_ID` (public value).
+
+## Owner to-do
+1. Run migration 002 in Supabase SQL Editor (then rls_test.sql and rls_test_002.sql).
+2. Supabase Auth: enable Google (web client id + secret, Android client ids in "Client IDs"), enable anonymous sign-ins, enable manual identity linking, SMTP = Resend (smtp.resend.com, port 465, user `resend`, password = Resend API key, sender on a verified domain).
+3. Rotate Supabase secret key + DB password (still pending from Nov).
+
+---
 # Outfitly — session handoff (updated 1 Dec 2026)
 
 ## Session 30 Nov–1 Dec: design + motion pass (commit 74e0145, not pushed)

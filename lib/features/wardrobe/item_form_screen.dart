@@ -23,11 +23,27 @@ const _subcategories = <ClothingCategory, List<String>>{
   ClothingCategory.bags: ['Backpack', 'Tote', 'Handbag', 'Crossbody', 'Clutch'],
 };
 
+/// Details read from a store product page, applied when the matching photo is shown.
+class ImportPrefill {
+  const ImportPrefill({this.name, this.brand, this.category, this.subcategory, this.price, this.currency, this.storeId, this.storeName, this.url});
+  final String? name, brand, subcategory, currency, storeId, storeName, url;
+  final ClothingCategory? category;
+  final double? price;
+}
+
+/// Route extra for /wardrobe/add when some photos come with prefilled details.
+class AddItemsArgs {
+  const AddItemsArgs(this.paths, this.prefills);
+  final List<String> paths;
+  final List<ImportPrefill?> prefills;
+}
+
 /// Add (from one or more picked photos) or edit an item.
 class ItemFormScreen extends ConsumerStatefulWidget {
-  const ItemFormScreen({super.key, this.sourcePaths = const [], this.editId});
+  const ItemFormScreen({super.key, this.sourcePaths = const [], this.editId, this.prefills = const []});
   final List<String> sourcePaths;
   final String? editId;
+  final List<ImportPrefill?> prefills;
 
   @override
   ConsumerState<ItemFormScreen> createState() => _ItemFormScreenState();
@@ -42,6 +58,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
   int _queueIndex = 0;
   StoredImage? _image; // newly imported, not yet saved
   ClothingItem? _existing;
+  ImportPrefill? _prefill;
   bool _busy = true;
   bool _saving = false;
   String? _error;
@@ -112,11 +129,24 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
       final stored = await ref.read(imageStoreProvider).importImage(widget.sourcePaths[_queueIndex]);
       final similar = await ref.read(wardrobeRepoProvider).findSimilar(stored.phash);
       if (!mounted) return;
+      final pre = _queueIndex < widget.prefills.length ? widget.prefills[_queueIndex] : null;
       setState(() {
         _image = stored;
         _similar = similar;
         _colorHex = stored.colorHex;
         _colorName = stored.colorName;
+        _prefill = pre;
+        if (pre != null) {
+          if (pre.category != null) _category = pre.category!;
+          if (pre.subcategory != null && (_subcategories[_category]?.contains(pre.subcategory) ?? false)) _subcategory = pre.subcategory;
+          _brand.text = pre.brand ?? '';
+          if (pre.name != null && pre.name!.trim().isNotEmpty) {
+            _name.text = pre.name!.trim().length > 80 ? pre.name!.trim().substring(0, 80) : pre.name!.trim();
+            _nameTouched = true;
+          } else {
+            _nameTouched = false;
+          }
+        }
         if (!_nameTouched) _name.text = _suggestName();
         _busy = false;
       });
@@ -163,6 +193,10 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
     isFavorite: _favorite,
     purchaseDate: _purchase,
     notes: _notes.text,
+    sourceStore: _prefill?.storeId ?? _existing?.sourceStore,
+    sourceUrl: _prefill?.url ?? _existing?.sourceUrl,
+    price: _prefill?.price ?? _existing?.price,
+    currency: _prefill?.currency ?? _existing?.currency,
   );
 
   Future<void> _save() async {
@@ -259,6 +293,22 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
                 children: [
                   _preview(t),
+                  if (_prefill?.storeName != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: Row(
+                        children: [
+                          Icon(Icons.storefront_outlined, size: 18, color: t.colorScheme.primary),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              'Imported from ${_prefill!.storeName}${_prefill!.price != null ? ' · ${_formatPrice(_prefill!.price!, _prefill!.currency)}' : ''}. Check the details, then save.',
+                              style: t.textTheme.bodySmall,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   if (_similar.isNotEmpty) _duplicateWarning(t),
                   const SizedBox(height: 20),
                   TextFormField(
@@ -468,4 +518,15 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
       ],
     ),
   );
+}
+
+String _formatPrice(double v, String? currency) {
+  final sym = switch (currency?.toUpperCase()) {
+    'INR' => '₹',
+    'USD' => r'$',
+    'EUR' => '€',
+    'GBP' => '£',
+    _ => currency == null ? '' : '$currency ',
+  };
+  return '$sym${v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(2)}';
 }

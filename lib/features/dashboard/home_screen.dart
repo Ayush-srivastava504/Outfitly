@@ -13,6 +13,7 @@ import '../../shared/motion.dart';
 import '../../shared/widgets.dart';
 import '../recommendations/suggestions.dart';
 import '../wardrobe/wardrobe_screen.dart';
+import '../wheel/outfit_wheel.dart';
 
 final todayEntriesProvider = StreamProvider<List<CalendarItem>>((ref) {
   final today = dayOnly(DateTime.now());
@@ -115,11 +116,21 @@ class HomeScreen extends ConsumerWidget {
               if (itemList.isNotEmpty || items.isLoading) ...[
                 SectionHeader(
                   'What to wear',
-                  trailing: TextButton(onPressed: () => context.push('/home/suggestions'), child: const Text('More ideas')),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TextButton(onPressed: () => context.push('/home/suggestions'), child: const Text('More ideas')),
+                      IconButton(
+                        tooltip: 'Open the wheel full screen',
+                        icon: const Icon(Icons.open_in_full_rounded, size: 20),
+                        onPressed: () => context.push('/home/wheel'),
+                      ),
+                    ],
+                  ),
                 ),
                 const SuggestionControls(),
-                const SizedBox(height: Space.sm),
-                const _SuggestionCarousel(),
+                const SizedBox(height: Space.md),
+                const WheelPanel(compact: true),
               ],
               if (itemList.isNotEmpty) ...[
                 SectionHeader(

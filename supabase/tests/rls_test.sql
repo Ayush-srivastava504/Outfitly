@@ -23,7 +23,8 @@ end $$;
 
 -- Alice creates profile + post.
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000a1');
-insert into profiles (id, username, display_name) values (auth.uid(), 'alice', 'Alice');
+insert into profiles (id, username, display_name) values (auth.uid(), 'alice', 'Alice')
+  on conflict (id) do update set username = excluded.username, display_name = excluded.display_name;
 insert into posts (owner, kind, local_ref, title, image_paths)
   values (auth.uid(), 'item', 'local-1', 'Navy shirt', array['00000000-0000-0000-0000-0000000000a1/p1.jpg']);
 
@@ -43,7 +44,8 @@ select pg_temp.check(true, 'cannot impersonate or fake counters');
 -- Bob sees Alice's post, likes it once, views it.
 reset role;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000b2');
-insert into profiles (id, username, display_name) values (auth.uid(), 'bob', 'Bob');
+insert into profiles (id, username, display_name) values (auth.uid(), 'bob', 'Bob')
+  on conflict (id) do update set username = excluded.username, display_name = excluded.display_name;
 select pg_temp.check((select count(*) from posts) = 1, 'bob sees alice''s public post');
 insert into likes (post_id, user_id) select id, auth.uid() from posts;
 select record_view(id) from posts;
@@ -80,11 +82,13 @@ delete from blocks where blocker = auth.uid();
 insert into reports (post_id, reporter, reason) select id, auth.uid(), 'spam' from posts;
 reset role;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000c3');
-insert into profiles (id, username, display_name) values (auth.uid(), 'carol', 'Carol');
+insert into profiles (id, username, display_name) values (auth.uid(), 'carol', 'Carol')
+  on conflict (id) do update set username = excluded.username, display_name = excluded.display_name;
 insert into reports (post_id, reporter, reason) select id, auth.uid(), 'spam' from posts;
 reset role;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000d4');
-insert into profiles (id, username, display_name) values (auth.uid(), 'dave', 'Dave');
+insert into profiles (id, username, display_name) values (auth.uid(), 'dave', 'Dave')
+  on conflict (id) do update set username = excluded.username, display_name = excluded.display_name;
 select pg_temp.check((select count(*) from posts) = 1, 'post visible after 2 reports');
 insert into reports (post_id, reporter, reason) select id, auth.uid(), 'nudity' from posts;
 select pg_temp.check((select count(*) from posts) = 0, 'post auto-hidden after 3 reports');

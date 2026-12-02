@@ -17,6 +17,14 @@ abstract final class AppColors {
   static const inkSoft = Color(0xFF6E665E);
 }
 
+/// Every Material button's label/icon dips and springs back when pressed — the app-wide "it reacted" cue.
+Widget _pressedContent(BuildContext context, Set<WidgetState> states, Widget? child) => AnimatedScale(
+  scale: states.contains(WidgetState.pressed) ? 0.92 : 1,
+  duration: states.contains(WidgetState.pressed) ? Motion.fast : Motion.medium,
+  curve: states.contains(WidgetState.pressed) ? Curves.easeOut : Motion.spring,
+  child: child,
+);
+
 abstract final class AppTheme {
   static ThemeData light() => _build(Brightness.light);
   static ThemeData dark() => _build(Brightness.dark);
@@ -109,7 +117,7 @@ abstract final class AppTheme {
           minimumSize: const Size(48, 52),
           shape: RoundedRectangleBorder(borderRadius: Radii.mdAll),
           textStyle: text.labelLarge?.copyWith(fontSize: 15),
-        ),
+        ).copyWith(foregroundBuilder: _pressedContent, animationDuration: Motion.fast),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
@@ -117,9 +125,12 @@ abstract final class AppTheme {
           shape: RoundedRectangleBorder(borderRadius: Radii.mdAll),
           side: BorderSide(color: scheme.outlineVariant),
           textStyle: text.labelLarge,
-        ),
+        ).copyWith(foregroundBuilder: _pressedContent),
       ),
-      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(textStyle: text.labelLarge)),
+      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(textStyle: text.labelLarge).copyWith(foregroundBuilder: _pressedContent)),
+      iconButtonTheme: IconButtonThemeData(style: const ButtonStyle(foregroundBuilder: _pressedContent)),
+      segmentedButtonTheme: const SegmentedButtonThemeData(style: ButtonStyle(foregroundBuilder: _pressedContent)),
+      splashFactory: InkSparkle.splashFactory,
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         elevation: 2,
         highlightElevation: 4,

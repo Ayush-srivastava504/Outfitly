@@ -3,28 +3,48 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
-class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTable, ClothingItem> {
+class $ClothingItemsTable extends ClothingItems
+    with TableInfo<$ClothingItemsTable, ClothingItem> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $ClothingItemsTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
-  late final GeneratedColumn<String> id = GeneratedColumn<String>('id', aliasedName, false, type: DriftSqlType.string, requiredDuringInsert: true);
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
   @override
   late final GeneratedColumn<String> name = GeneratedColumn<String>(
     'name',
     aliasedName,
     false,
-    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 80),
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 80,
+    ),
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _categoryMeta = const VerificationMeta('category');
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
   @override
-  late final GeneratedColumn<String> category = GeneratedColumn<String>('category', aliasedName, false, type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _subcategoryMeta = const VerificationMeta('subcategory');
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _subcategoryMeta = const VerificationMeta(
+    'subcategory',
+  );
   @override
   late final GeneratedColumn<String> subcategory = GeneratedColumn<String>(
     'subcategory',
@@ -33,10 +53,20 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _colorHexMeta = const VerificationMeta('colorHex');
+  static const VerificationMeta _colorHexMeta = const VerificationMeta(
+    'colorHex',
+  );
   @override
-  late final GeneratedColumn<String> colorHex = GeneratedColumn<String>('color_hex', aliasedName, false, type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _colorNameMeta = const VerificationMeta('colorName');
+  late final GeneratedColumn<String> colorHex = GeneratedColumn<String>(
+    'color_hex',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _colorNameMeta = const VerificationMeta(
+    'colorName',
+  );
   @override
   late final GeneratedColumn<String> colorName = GeneratedColumn<String>(
     'color_name',
@@ -47,8 +77,16 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
   );
   static const VerificationMeta _brandMeta = const VerificationMeta('brand');
   @override
-  late final GeneratedColumn<String> brand = GeneratedColumn<String>('brand', aliasedName, true, type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _seasonsMeta = const VerificationMeta('seasons');
+  late final GeneratedColumn<String> brand = GeneratedColumn<String>(
+    'brand',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _seasonsMeta = const VerificationMeta(
+    'seasons',
+  );
   @override
   late final GeneratedColumn<int> seasons = GeneratedColumn<int>(
     'seasons',
@@ -58,7 +96,9 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
-  static const VerificationMeta _occasionsMeta = const VerificationMeta('occasions');
+  static const VerificationMeta _occasionsMeta = const VerificationMeta(
+    'occasions',
+  );
   @override
   late final GeneratedColumn<int> occasions = GeneratedColumn<int>(
     'occasions',
@@ -70,8 +110,16 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
   );
   static const VerificationMeta _styleMeta = const VerificationMeta('style');
   @override
-  late final GeneratedColumn<String> style = GeneratedColumn<String>('style', aliasedName, true, type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _isFavoriteMeta = const VerificationMeta('isFavorite');
+  late final GeneratedColumn<String> style = GeneratedColumn<String>(
+    'style',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isFavoriteMeta = const VerificationMeta(
+    'isFavorite',
+  );
   @override
   late final GeneratedColumn<bool> isFavorite = GeneratedColumn<bool>(
     'is_favorite',
@@ -79,10 +127,14 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("is_favorite" IN (0, 1))'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_favorite" IN (0, 1))',
+    ),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _purchaseDateMeta = const VerificationMeta('purchaseDate');
+  static const VerificationMeta _purchaseDateMeta = const VerificationMeta(
+    'purchaseDate',
+  );
   @override
   late final GeneratedColumn<DateTime> purchaseDate = GeneratedColumn<DateTime>(
     'purchase_date',
@@ -93,8 +145,16 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
   );
   static const VerificationMeta _notesMeta = const VerificationMeta('notes');
   @override
-  late final GeneratedColumn<String> notes = GeneratedColumn<String>('notes', aliasedName, true, type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _imagePathMeta = const VerificationMeta('imagePath');
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _imagePathMeta = const VerificationMeta(
+    'imagePath',
+  );
   @override
   late final GeneratedColumn<String> imagePath = GeneratedColumn<String>(
     'image_path',
@@ -103,7 +163,9 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _thumbPathMeta = const VerificationMeta('thumbPath');
+  static const VerificationMeta _thumbPathMeta = const VerificationMeta(
+    'thumbPath',
+  );
   @override
   late final GeneratedColumn<String> thumbPath = GeneratedColumn<String>(
     'thumb_path',
@@ -114,8 +176,16 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
   );
   static const VerificationMeta _phashMeta = const VerificationMeta('phash');
   @override
-  late final GeneratedColumn<String> phash = GeneratedColumn<String>('phash', aliasedName, true, type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _cutoutPathMeta = const VerificationMeta('cutoutPath');
+  late final GeneratedColumn<String> phash = GeneratedColumn<String>(
+    'phash',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cutoutPathMeta = const VerificationMeta(
+    'cutoutPath',
+  );
   @override
   late final GeneratedColumn<String> cutoutPath = GeneratedColumn<String>(
     'cutout_path',
@@ -124,7 +194,51 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _wearCountMeta = const VerificationMeta('wearCount');
+  static const VerificationMeta _sourceStoreMeta = const VerificationMeta(
+    'sourceStore',
+  );
+  @override
+  late final GeneratedColumn<String> sourceStore = GeneratedColumn<String>(
+    'source_store',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceUrlMeta = const VerificationMeta(
+    'sourceUrl',
+  );
+  @override
+  late final GeneratedColumn<String> sourceUrl = GeneratedColumn<String>(
+    'source_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _priceMeta = const VerificationMeta('price');
+  @override
+  late final GeneratedColumn<double> price = GeneratedColumn<double>(
+    'price',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _wearCountMeta = const VerificationMeta(
+    'wearCount',
+  );
   @override
   late final GeneratedColumn<int> wearCount = GeneratedColumn<int>(
     'wear_count',
@@ -134,7 +248,9 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
-  static const VerificationMeta _lastWornMeta = const VerificationMeta('lastWorn');
+  static const VerificationMeta _lastWornMeta = const VerificationMeta(
+    'lastWorn',
+  );
   @override
   late final GeneratedColumn<DateTime> lastWorn = GeneratedColumn<DateTime>(
     'last_worn',
@@ -143,7 +259,9 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -152,7 +270,9 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
     'updated_at',
@@ -161,7 +281,9 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _deletedAtMeta = const VerificationMeta('deletedAt');
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
   @override
   late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
     'deleted_at',
@@ -189,6 +311,10 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
     thumbPath,
     phash,
     cutoutPath,
+    sourceStore,
+    sourceUrl,
+    price,
+    currency,
     wearCount,
     lastWorn,
     createdAt,
@@ -201,7 +327,10 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
   String get actualTableName => $name;
   static const String $name = 'clothing_items';
   @override
-  VerificationContext validateIntegrity(Insertable<ClothingItem> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<ClothingItem> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -210,83 +339,179 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
       context.missing(_idMeta);
     }
     if (data.containsKey('name')) {
-      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('category')) {
-      context.handle(_categoryMeta, category.isAcceptableOrUnknown(data['category']!, _categoryMeta));
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
     } else if (isInserting) {
       context.missing(_categoryMeta);
     }
     if (data.containsKey('subcategory')) {
-      context.handle(_subcategoryMeta, subcategory.isAcceptableOrUnknown(data['subcategory']!, _subcategoryMeta));
+      context.handle(
+        _subcategoryMeta,
+        subcategory.isAcceptableOrUnknown(
+          data['subcategory']!,
+          _subcategoryMeta,
+        ),
+      );
     }
     if (data.containsKey('color_hex')) {
-      context.handle(_colorHexMeta, colorHex.isAcceptableOrUnknown(data['color_hex']!, _colorHexMeta));
+      context.handle(
+        _colorHexMeta,
+        colorHex.isAcceptableOrUnknown(data['color_hex']!, _colorHexMeta),
+      );
     } else if (isInserting) {
       context.missing(_colorHexMeta);
     }
     if (data.containsKey('color_name')) {
-      context.handle(_colorNameMeta, colorName.isAcceptableOrUnknown(data['color_name']!, _colorNameMeta));
+      context.handle(
+        _colorNameMeta,
+        colorName.isAcceptableOrUnknown(data['color_name']!, _colorNameMeta),
+      );
     } else if (isInserting) {
       context.missing(_colorNameMeta);
     }
     if (data.containsKey('brand')) {
-      context.handle(_brandMeta, brand.isAcceptableOrUnknown(data['brand']!, _brandMeta));
+      context.handle(
+        _brandMeta,
+        brand.isAcceptableOrUnknown(data['brand']!, _brandMeta),
+      );
     }
     if (data.containsKey('seasons')) {
-      context.handle(_seasonsMeta, seasons.isAcceptableOrUnknown(data['seasons']!, _seasonsMeta));
+      context.handle(
+        _seasonsMeta,
+        seasons.isAcceptableOrUnknown(data['seasons']!, _seasonsMeta),
+      );
     }
     if (data.containsKey('occasions')) {
-      context.handle(_occasionsMeta, occasions.isAcceptableOrUnknown(data['occasions']!, _occasionsMeta));
+      context.handle(
+        _occasionsMeta,
+        occasions.isAcceptableOrUnknown(data['occasions']!, _occasionsMeta),
+      );
     }
     if (data.containsKey('style')) {
-      context.handle(_styleMeta, style.isAcceptableOrUnknown(data['style']!, _styleMeta));
+      context.handle(
+        _styleMeta,
+        style.isAcceptableOrUnknown(data['style']!, _styleMeta),
+      );
     }
     if (data.containsKey('is_favorite')) {
-      context.handle(_isFavoriteMeta, isFavorite.isAcceptableOrUnknown(data['is_favorite']!, _isFavoriteMeta));
+      context.handle(
+        _isFavoriteMeta,
+        isFavorite.isAcceptableOrUnknown(data['is_favorite']!, _isFavoriteMeta),
+      );
     }
     if (data.containsKey('purchase_date')) {
-      context.handle(_purchaseDateMeta, purchaseDate.isAcceptableOrUnknown(data['purchase_date']!, _purchaseDateMeta));
+      context.handle(
+        _purchaseDateMeta,
+        purchaseDate.isAcceptableOrUnknown(
+          data['purchase_date']!,
+          _purchaseDateMeta,
+        ),
+      );
     }
     if (data.containsKey('notes')) {
-      context.handle(_notesMeta, notes.isAcceptableOrUnknown(data['notes']!, _notesMeta));
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
     }
     if (data.containsKey('image_path')) {
-      context.handle(_imagePathMeta, imagePath.isAcceptableOrUnknown(data['image_path']!, _imagePathMeta));
+      context.handle(
+        _imagePathMeta,
+        imagePath.isAcceptableOrUnknown(data['image_path']!, _imagePathMeta),
+      );
     } else if (isInserting) {
       context.missing(_imagePathMeta);
     }
     if (data.containsKey('thumb_path')) {
-      context.handle(_thumbPathMeta, thumbPath.isAcceptableOrUnknown(data['thumb_path']!, _thumbPathMeta));
+      context.handle(
+        _thumbPathMeta,
+        thumbPath.isAcceptableOrUnknown(data['thumb_path']!, _thumbPathMeta),
+      );
     } else if (isInserting) {
       context.missing(_thumbPathMeta);
     }
     if (data.containsKey('phash')) {
-      context.handle(_phashMeta, phash.isAcceptableOrUnknown(data['phash']!, _phashMeta));
+      context.handle(
+        _phashMeta,
+        phash.isAcceptableOrUnknown(data['phash']!, _phashMeta),
+      );
     }
     if (data.containsKey('cutout_path')) {
-      context.handle(_cutoutPathMeta, cutoutPath.isAcceptableOrUnknown(data['cutout_path']!, _cutoutPathMeta));
+      context.handle(
+        _cutoutPathMeta,
+        cutoutPath.isAcceptableOrUnknown(data['cutout_path']!, _cutoutPathMeta),
+      );
+    }
+    if (data.containsKey('source_store')) {
+      context.handle(
+        _sourceStoreMeta,
+        sourceStore.isAcceptableOrUnknown(
+          data['source_store']!,
+          _sourceStoreMeta,
+        ),
+      );
+    }
+    if (data.containsKey('source_url')) {
+      context.handle(
+        _sourceUrlMeta,
+        sourceUrl.isAcceptableOrUnknown(data['source_url']!, _sourceUrlMeta),
+      );
+    }
+    if (data.containsKey('price')) {
+      context.handle(
+        _priceMeta,
+        price.isAcceptableOrUnknown(data['price']!, _priceMeta),
+      );
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
     }
     if (data.containsKey('wear_count')) {
-      context.handle(_wearCountMeta, wearCount.isAcceptableOrUnknown(data['wear_count']!, _wearCountMeta));
+      context.handle(
+        _wearCountMeta,
+        wearCount.isAcceptableOrUnknown(data['wear_count']!, _wearCountMeta),
+      );
     }
     if (data.containsKey('last_worn')) {
-      context.handle(_lastWornMeta, lastWorn.isAcceptableOrUnknown(data['last_worn']!, _lastWornMeta));
+      context.handle(
+        _lastWornMeta,
+        lastWorn.isAcceptableOrUnknown(data['last_worn']!, _lastWornMeta),
+      );
     }
     if (data.containsKey('created_at')) {
-      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
     if (data.containsKey('updated_at')) {
-      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
     if (data.containsKey('deleted_at')) {
-      context.handle(_deletedAtMeta, deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
     }
     return context;
   }
@@ -297,28 +522,110 @@ class $ClothingItemsTable extends ClothingItems with TableInfo<$ClothingItemsTab
   ClothingItem map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return ClothingItem(
-      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
-      category: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}category'])!,
-      subcategory: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}subcategory']),
-      colorHex: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}color_hex'])!,
-      colorName: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}color_name'])!,
-      brand: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}brand']),
-      seasons: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}seasons'])!,
-      occasions: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}occasions'])!,
-      style: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}style']),
-      isFavorite: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}is_favorite'])!,
-      purchaseDate: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}purchase_date']),
-      notes: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}notes']),
-      imagePath: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}image_path'])!,
-      thumbPath: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}thumb_path'])!,
-      phash: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}phash']),
-      cutoutPath: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}cutout_path']),
-      wearCount: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}wear_count'])!,
-      lastWorn: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}last_worn']),
-      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
-      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
-      deletedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      subcategory: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}subcategory'],
+      ),
+      colorHex: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}color_hex'],
+      )!,
+      colorName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}color_name'],
+      )!,
+      brand: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}brand'],
+      ),
+      seasons: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seasons'],
+      )!,
+      occasions: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}occasions'],
+      )!,
+      style: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}style'],
+      ),
+      isFavorite: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_favorite'],
+      )!,
+      purchaseDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}purchase_date'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      imagePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}image_path'],
+      )!,
+      thumbPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}thumb_path'],
+      )!,
+      phash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}phash'],
+      ),
+      cutoutPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cutout_path'],
+      ),
+      sourceStore: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_store'],
+      ),
+      sourceUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_url'],
+      ),
+      price: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}price'],
+      ),
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      ),
+      wearCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}wear_count'],
+      )!,
+      lastWorn: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_worn'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
     );
   }
 
@@ -350,6 +657,12 @@ class ClothingItem extends DataClass implements Insertable<ClothingItem> {
 
   /// Background-removed PNG used by the try-on avatar (schema v2). Relative path.
   final String? cutoutPath;
+
+  /// Store import (schema v3): where the item came from and what it cost.
+  final String? sourceStore;
+  final String? sourceUrl;
+  final double? price;
+  final String? currency;
   final int wearCount;
   final DateTime? lastWorn;
   final DateTime createdAt;
@@ -373,6 +686,10 @@ class ClothingItem extends DataClass implements Insertable<ClothingItem> {
     required this.thumbPath,
     this.phash,
     this.cutoutPath,
+    this.sourceStore,
+    this.sourceUrl,
+    this.price,
+    this.currency,
     required this.wearCount,
     this.lastWorn,
     required this.createdAt,
@@ -413,6 +730,18 @@ class ClothingItem extends DataClass implements Insertable<ClothingItem> {
     if (!nullToAbsent || cutoutPath != null) {
       map['cutout_path'] = Variable<String>(cutoutPath);
     }
+    if (!nullToAbsent || sourceStore != null) {
+      map['source_store'] = Variable<String>(sourceStore);
+    }
+    if (!nullToAbsent || sourceUrl != null) {
+      map['source_url'] = Variable<String>(sourceUrl);
+    }
+    if (!nullToAbsent || price != null) {
+      map['price'] = Variable<double>(price);
+    }
+    if (!nullToAbsent || currency != null) {
+      map['currency'] = Variable<String>(currency);
+    }
     map['wear_count'] = Variable<int>(wearCount);
     if (!nullToAbsent || lastWorn != null) {
       map['last_worn'] = Variable<DateTime>(lastWorn);
@@ -430,29 +759,62 @@ class ClothingItem extends DataClass implements Insertable<ClothingItem> {
       id: Value(id),
       name: Value(name),
       category: Value(category),
-      subcategory: subcategory == null && nullToAbsent ? const Value.absent() : Value(subcategory),
+      subcategory: subcategory == null && nullToAbsent
+          ? const Value.absent()
+          : Value(subcategory),
       colorHex: Value(colorHex),
       colorName: Value(colorName),
-      brand: brand == null && nullToAbsent ? const Value.absent() : Value(brand),
+      brand: brand == null && nullToAbsent
+          ? const Value.absent()
+          : Value(brand),
       seasons: Value(seasons),
       occasions: Value(occasions),
-      style: style == null && nullToAbsent ? const Value.absent() : Value(style),
+      style: style == null && nullToAbsent
+          ? const Value.absent()
+          : Value(style),
       isFavorite: Value(isFavorite),
-      purchaseDate: purchaseDate == null && nullToAbsent ? const Value.absent() : Value(purchaseDate),
-      notes: notes == null && nullToAbsent ? const Value.absent() : Value(notes),
+      purchaseDate: purchaseDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(purchaseDate),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
       imagePath: Value(imagePath),
       thumbPath: Value(thumbPath),
-      phash: phash == null && nullToAbsent ? const Value.absent() : Value(phash),
-      cutoutPath: cutoutPath == null && nullToAbsent ? const Value.absent() : Value(cutoutPath),
+      phash: phash == null && nullToAbsent
+          ? const Value.absent()
+          : Value(phash),
+      cutoutPath: cutoutPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cutoutPath),
+      sourceStore: sourceStore == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceStore),
+      sourceUrl: sourceUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceUrl),
+      price: price == null && nullToAbsent
+          ? const Value.absent()
+          : Value(price),
+      currency: currency == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currency),
       wearCount: Value(wearCount),
-      lastWorn: lastWorn == null && nullToAbsent ? const Value.absent() : Value(lastWorn),
+      lastWorn: lastWorn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastWorn),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
-      deletedAt: deletedAt == null && nullToAbsent ? const Value.absent() : Value(deletedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
     );
   }
 
-  factory ClothingItem.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory ClothingItem.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return ClothingItem(
       id: serializer.fromJson<String>(json['id']),
@@ -472,6 +834,10 @@ class ClothingItem extends DataClass implements Insertable<ClothingItem> {
       thumbPath: serializer.fromJson<String>(json['thumbPath']),
       phash: serializer.fromJson<String?>(json['phash']),
       cutoutPath: serializer.fromJson<String?>(json['cutoutPath']),
+      sourceStore: serializer.fromJson<String?>(json['sourceStore']),
+      sourceUrl: serializer.fromJson<String?>(json['sourceUrl']),
+      price: serializer.fromJson<double?>(json['price']),
+      currency: serializer.fromJson<String?>(json['currency']),
       wearCount: serializer.fromJson<int>(json['wearCount']),
       lastWorn: serializer.fromJson<DateTime?>(json['lastWorn']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -500,6 +866,10 @@ class ClothingItem extends DataClass implements Insertable<ClothingItem> {
       'thumbPath': serializer.toJson<String>(thumbPath),
       'phash': serializer.toJson<String?>(phash),
       'cutoutPath': serializer.toJson<String?>(cutoutPath),
+      'sourceStore': serializer.toJson<String?>(sourceStore),
+      'sourceUrl': serializer.toJson<String?>(sourceUrl),
+      'price': serializer.toJson<double?>(price),
+      'currency': serializer.toJson<String?>(currency),
       'wearCount': serializer.toJson<int>(wearCount),
       'lastWorn': serializer.toJson<DateTime?>(lastWorn),
       'createdAt': serializer.toJson<DateTime>(createdAt),
@@ -526,6 +896,10 @@ class ClothingItem extends DataClass implements Insertable<ClothingItem> {
     String? thumbPath,
     Value<String?> phash = const Value.absent(),
     Value<String?> cutoutPath = const Value.absent(),
+    Value<String?> sourceStore = const Value.absent(),
+    Value<String?> sourceUrl = const Value.absent(),
+    Value<double?> price = const Value.absent(),
+    Value<String?> currency = const Value.absent(),
     int? wearCount,
     Value<DateTime?> lastWorn = const Value.absent(),
     DateTime? createdAt,
@@ -549,6 +923,10 @@ class ClothingItem extends DataClass implements Insertable<ClothingItem> {
     thumbPath: thumbPath ?? this.thumbPath,
     phash: phash.present ? phash.value : this.phash,
     cutoutPath: cutoutPath.present ? cutoutPath.value : this.cutoutPath,
+    sourceStore: sourceStore.present ? sourceStore.value : this.sourceStore,
+    sourceUrl: sourceUrl.present ? sourceUrl.value : this.sourceUrl,
+    price: price.present ? price.value : this.price,
+    currency: currency.present ? currency.value : this.currency,
     wearCount: wearCount ?? this.wearCount,
     lastWorn: lastWorn.present ? lastWorn.value : this.lastWorn,
     createdAt: createdAt ?? this.createdAt,
@@ -560,20 +938,34 @@ class ClothingItem extends DataClass implements Insertable<ClothingItem> {
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       category: data.category.present ? data.category.value : this.category,
-      subcategory: data.subcategory.present ? data.subcategory.value : this.subcategory,
+      subcategory: data.subcategory.present
+          ? data.subcategory.value
+          : this.subcategory,
       colorHex: data.colorHex.present ? data.colorHex.value : this.colorHex,
       colorName: data.colorName.present ? data.colorName.value : this.colorName,
       brand: data.brand.present ? data.brand.value : this.brand,
       seasons: data.seasons.present ? data.seasons.value : this.seasons,
       occasions: data.occasions.present ? data.occasions.value : this.occasions,
       style: data.style.present ? data.style.value : this.style,
-      isFavorite: data.isFavorite.present ? data.isFavorite.value : this.isFavorite,
-      purchaseDate: data.purchaseDate.present ? data.purchaseDate.value : this.purchaseDate,
+      isFavorite: data.isFavorite.present
+          ? data.isFavorite.value
+          : this.isFavorite,
+      purchaseDate: data.purchaseDate.present
+          ? data.purchaseDate.value
+          : this.purchaseDate,
       notes: data.notes.present ? data.notes.value : this.notes,
       imagePath: data.imagePath.present ? data.imagePath.value : this.imagePath,
       thumbPath: data.thumbPath.present ? data.thumbPath.value : this.thumbPath,
       phash: data.phash.present ? data.phash.value : this.phash,
-      cutoutPath: data.cutoutPath.present ? data.cutoutPath.value : this.cutoutPath,
+      cutoutPath: data.cutoutPath.present
+          ? data.cutoutPath.value
+          : this.cutoutPath,
+      sourceStore: data.sourceStore.present
+          ? data.sourceStore.value
+          : this.sourceStore,
+      sourceUrl: data.sourceUrl.present ? data.sourceUrl.value : this.sourceUrl,
+      price: data.price.present ? data.price.value : this.price,
+      currency: data.currency.present ? data.currency.value : this.currency,
       wearCount: data.wearCount.present ? data.wearCount.value : this.wearCount,
       lastWorn: data.lastWorn.present ? data.lastWorn.value : this.lastWorn,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
@@ -602,6 +994,10 @@ class ClothingItem extends DataClass implements Insertable<ClothingItem> {
           ..write('thumbPath: $thumbPath, ')
           ..write('phash: $phash, ')
           ..write('cutoutPath: $cutoutPath, ')
+          ..write('sourceStore: $sourceStore, ')
+          ..write('sourceUrl: $sourceUrl, ')
+          ..write('price: $price, ')
+          ..write('currency: $currency, ')
           ..write('wearCount: $wearCount, ')
           ..write('lastWorn: $lastWorn, ')
           ..write('createdAt: $createdAt, ')
@@ -630,6 +1026,10 @@ class ClothingItem extends DataClass implements Insertable<ClothingItem> {
     thumbPath,
     phash,
     cutoutPath,
+    sourceStore,
+    sourceUrl,
+    price,
+    currency,
     wearCount,
     lastWorn,
     createdAt,
@@ -657,6 +1057,10 @@ class ClothingItem extends DataClass implements Insertable<ClothingItem> {
           other.thumbPath == this.thumbPath &&
           other.phash == this.phash &&
           other.cutoutPath == this.cutoutPath &&
+          other.sourceStore == this.sourceStore &&
+          other.sourceUrl == this.sourceUrl &&
+          other.price == this.price &&
+          other.currency == this.currency &&
           other.wearCount == this.wearCount &&
           other.lastWorn == this.lastWorn &&
           other.createdAt == this.createdAt &&
@@ -682,6 +1086,10 @@ class ClothingItemsCompanion extends UpdateCompanion<ClothingItem> {
   final Value<String> thumbPath;
   final Value<String?> phash;
   final Value<String?> cutoutPath;
+  final Value<String?> sourceStore;
+  final Value<String?> sourceUrl;
+  final Value<double?> price;
+  final Value<String?> currency;
   final Value<int> wearCount;
   final Value<DateTime?> lastWorn;
   final Value<DateTime> createdAt;
@@ -706,6 +1114,10 @@ class ClothingItemsCompanion extends UpdateCompanion<ClothingItem> {
     this.thumbPath = const Value.absent(),
     this.phash = const Value.absent(),
     this.cutoutPath = const Value.absent(),
+    this.sourceStore = const Value.absent(),
+    this.sourceUrl = const Value.absent(),
+    this.price = const Value.absent(),
+    this.currency = const Value.absent(),
     this.wearCount = const Value.absent(),
     this.lastWorn = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -731,6 +1143,10 @@ class ClothingItemsCompanion extends UpdateCompanion<ClothingItem> {
     required String thumbPath,
     this.phash = const Value.absent(),
     this.cutoutPath = const Value.absent(),
+    this.sourceStore = const Value.absent(),
+    this.sourceUrl = const Value.absent(),
+    this.price = const Value.absent(),
+    this.currency = const Value.absent(),
     this.wearCount = const Value.absent(),
     this.lastWorn = const Value.absent(),
     required DateTime createdAt,
@@ -764,6 +1180,10 @@ class ClothingItemsCompanion extends UpdateCompanion<ClothingItem> {
     Expression<String>? thumbPath,
     Expression<String>? phash,
     Expression<String>? cutoutPath,
+    Expression<String>? sourceStore,
+    Expression<String>? sourceUrl,
+    Expression<double>? price,
+    Expression<String>? currency,
     Expression<int>? wearCount,
     Expression<DateTime>? lastWorn,
     Expression<DateTime>? createdAt,
@@ -789,6 +1209,10 @@ class ClothingItemsCompanion extends UpdateCompanion<ClothingItem> {
       if (thumbPath != null) 'thumb_path': thumbPath,
       if (phash != null) 'phash': phash,
       if (cutoutPath != null) 'cutout_path': cutoutPath,
+      if (sourceStore != null) 'source_store': sourceStore,
+      if (sourceUrl != null) 'source_url': sourceUrl,
+      if (price != null) 'price': price,
+      if (currency != null) 'currency': currency,
       if (wearCount != null) 'wear_count': wearCount,
       if (lastWorn != null) 'last_worn': lastWorn,
       if (createdAt != null) 'created_at': createdAt,
@@ -816,6 +1240,10 @@ class ClothingItemsCompanion extends UpdateCompanion<ClothingItem> {
     Value<String>? thumbPath,
     Value<String?>? phash,
     Value<String?>? cutoutPath,
+    Value<String?>? sourceStore,
+    Value<String?>? sourceUrl,
+    Value<double?>? price,
+    Value<String?>? currency,
     Value<int>? wearCount,
     Value<DateTime?>? lastWorn,
     Value<DateTime>? createdAt,
@@ -841,6 +1269,10 @@ class ClothingItemsCompanion extends UpdateCompanion<ClothingItem> {
       thumbPath: thumbPath ?? this.thumbPath,
       phash: phash ?? this.phash,
       cutoutPath: cutoutPath ?? this.cutoutPath,
+      sourceStore: sourceStore ?? this.sourceStore,
+      sourceUrl: sourceUrl ?? this.sourceUrl,
+      price: price ?? this.price,
+      currency: currency ?? this.currency,
       wearCount: wearCount ?? this.wearCount,
       lastWorn: lastWorn ?? this.lastWorn,
       createdAt: createdAt ?? this.createdAt,
@@ -904,6 +1336,18 @@ class ClothingItemsCompanion extends UpdateCompanion<ClothingItem> {
     if (cutoutPath.present) {
       map['cutout_path'] = Variable<String>(cutoutPath.value);
     }
+    if (sourceStore.present) {
+      map['source_store'] = Variable<String>(sourceStore.value);
+    }
+    if (sourceUrl.present) {
+      map['source_url'] = Variable<String>(sourceUrl.value);
+    }
+    if (price.present) {
+      map['price'] = Variable<double>(price.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
     if (wearCount.present) {
       map['wear_count'] = Variable<int>(wearCount.value);
     }
@@ -945,6 +1389,10 @@ class ClothingItemsCompanion extends UpdateCompanion<ClothingItem> {
           ..write('thumbPath: $thumbPath, ')
           ..write('phash: $phash, ')
           ..write('cutoutPath: $cutoutPath, ')
+          ..write('sourceStore: $sourceStore, ')
+          ..write('sourceUrl: $sourceUrl, ')
+          ..write('price: $price, ')
+          ..write('currency: $currency, ')
           ..write('wearCount: $wearCount, ')
           ..write('lastWorn: $lastWorn, ')
           ..write('createdAt: $createdAt, ')
@@ -963,18 +1411,29 @@ class $OutfitsTable extends Outfits with TableInfo<$OutfitsTable, Outfit> {
   $OutfitsTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
-  late final GeneratedColumn<String> id = GeneratedColumn<String>('id', aliasedName, false, type: DriftSqlType.string, requiredDuringInsert: true);
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
   @override
   late final GeneratedColumn<String> name = GeneratedColumn<String>(
     'name',
     aliasedName,
     false,
-    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 80),
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 80,
+    ),
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _descriptionMeta = const VerificationMeta('description');
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
   @override
   late final GeneratedColumn<String> description = GeneratedColumn<String>(
     'description',
@@ -983,7 +1442,9 @@ class $OutfitsTable extends Outfits with TableInfo<$OutfitsTable, Outfit> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _occasionsMeta = const VerificationMeta('occasions');
+  static const VerificationMeta _occasionsMeta = const VerificationMeta(
+    'occasions',
+  );
   @override
   late final GeneratedColumn<int> occasions = GeneratedColumn<int>(
     'occasions',
@@ -993,7 +1454,9 @@ class $OutfitsTable extends Outfits with TableInfo<$OutfitsTable, Outfit> {
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
-  static const VerificationMeta _seasonsMeta = const VerificationMeta('seasons');
+  static const VerificationMeta _seasonsMeta = const VerificationMeta(
+    'seasons',
+  );
   @override
   late final GeneratedColumn<int> seasons = GeneratedColumn<int>(
     'seasons',
@@ -1005,8 +1468,16 @@ class $OutfitsTable extends Outfits with TableInfo<$OutfitsTable, Outfit> {
   );
   static const VerificationMeta _styleMeta = const VerificationMeta('style');
   @override
-  late final GeneratedColumn<String> style = GeneratedColumn<String>('style', aliasedName, true, type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _isFavoriteMeta = const VerificationMeta('isFavorite');
+  late final GeneratedColumn<String> style = GeneratedColumn<String>(
+    'style',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isFavoriteMeta = const VerificationMeta(
+    'isFavorite',
+  );
   @override
   late final GeneratedColumn<bool> isFavorite = GeneratedColumn<bool>(
     'is_favorite',
@@ -1014,10 +1485,14 @@ class $OutfitsTable extends Outfits with TableInfo<$OutfitsTable, Outfit> {
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("is_favorite" IN (0, 1))'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_favorite" IN (0, 1))',
+    ),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -1026,7 +1501,9 @@ class $OutfitsTable extends Outfits with TableInfo<$OutfitsTable, Outfit> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
     'updated_at',
@@ -1035,7 +1512,9 @@ class $OutfitsTable extends Outfits with TableInfo<$OutfitsTable, Outfit> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _deletedAtMeta = const VerificationMeta('deletedAt');
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
   @override
   late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
     'deleted_at',
@@ -1045,14 +1524,28 @@ class $OutfitsTable extends Outfits with TableInfo<$OutfitsTable, Outfit> {
     requiredDuringInsert: false,
   );
   @override
-  List<GeneratedColumn> get $columns => [id, name, description, occasions, seasons, style, isFavorite, createdAt, updatedAt, deletedAt];
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    description,
+    occasions,
+    seasons,
+    style,
+    isFavorite,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'outfits';
   @override
-  VerificationContext validateIntegrity(Insertable<Outfit> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<Outfit> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -1061,37 +1554,67 @@ class $OutfitsTable extends Outfits with TableInfo<$OutfitsTable, Outfit> {
       context.missing(_idMeta);
     }
     if (data.containsKey('name')) {
-      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('description')) {
-      context.handle(_descriptionMeta, description.isAcceptableOrUnknown(data['description']!, _descriptionMeta));
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
     }
     if (data.containsKey('occasions')) {
-      context.handle(_occasionsMeta, occasions.isAcceptableOrUnknown(data['occasions']!, _occasionsMeta));
+      context.handle(
+        _occasionsMeta,
+        occasions.isAcceptableOrUnknown(data['occasions']!, _occasionsMeta),
+      );
     }
     if (data.containsKey('seasons')) {
-      context.handle(_seasonsMeta, seasons.isAcceptableOrUnknown(data['seasons']!, _seasonsMeta));
+      context.handle(
+        _seasonsMeta,
+        seasons.isAcceptableOrUnknown(data['seasons']!, _seasonsMeta),
+      );
     }
     if (data.containsKey('style')) {
-      context.handle(_styleMeta, style.isAcceptableOrUnknown(data['style']!, _styleMeta));
+      context.handle(
+        _styleMeta,
+        style.isAcceptableOrUnknown(data['style']!, _styleMeta),
+      );
     }
     if (data.containsKey('is_favorite')) {
-      context.handle(_isFavoriteMeta, isFavorite.isAcceptableOrUnknown(data['is_favorite']!, _isFavoriteMeta));
+      context.handle(
+        _isFavoriteMeta,
+        isFavorite.isAcceptableOrUnknown(data['is_favorite']!, _isFavoriteMeta),
+      );
     }
     if (data.containsKey('created_at')) {
-      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
     if (data.containsKey('updated_at')) {
-      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
     if (data.containsKey('deleted_at')) {
-      context.handle(_deletedAtMeta, deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
     }
     return context;
   }
@@ -1102,16 +1625,46 @@ class $OutfitsTable extends Outfits with TableInfo<$OutfitsTable, Outfit> {
   Outfit map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Outfit(
-      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
-      description: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}description']),
-      occasions: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}occasions'])!,
-      seasons: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}seasons'])!,
-      style: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}style']),
-      isFavorite: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}is_favorite'])!,
-      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
-      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
-      deletedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      ),
+      occasions: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}occasions'],
+      )!,
+      seasons: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seasons'],
+      )!,
+      style: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}style'],
+      ),
+      isFavorite: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_favorite'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
     );
   }
 
@@ -1170,18 +1723,27 @@ class Outfit extends DataClass implements Insertable<Outfit> {
     return OutfitsCompanion(
       id: Value(id),
       name: Value(name),
-      description: description == null && nullToAbsent ? const Value.absent() : Value(description),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
       occasions: Value(occasions),
       seasons: Value(seasons),
-      style: style == null && nullToAbsent ? const Value.absent() : Value(style),
+      style: style == null && nullToAbsent
+          ? const Value.absent()
+          : Value(style),
       isFavorite: Value(isFavorite),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
-      deletedAt: deletedAt == null && nullToAbsent ? const Value.absent() : Value(deletedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
     );
   }
 
-  factory Outfit.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory Outfit.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Outfit(
       id: serializer.fromJson<String>(json['id']),
@@ -1240,11 +1802,15 @@ class Outfit extends DataClass implements Insertable<Outfit> {
     return Outfit(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
-      description: data.description.present ? data.description.value : this.description,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
       occasions: data.occasions.present ? data.occasions.value : this.occasions,
       seasons: data.seasons.present ? data.seasons.value : this.seasons,
       style: data.style.present ? data.style.value : this.style,
-      isFavorite: data.isFavorite.present ? data.isFavorite.value : this.isFavorite,
+      isFavorite: data.isFavorite.present
+          ? data.isFavorite.value
+          : this.isFavorite,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
@@ -1269,7 +1835,18 @@ class Outfit extends DataClass implements Insertable<Outfit> {
   }
 
   @override
-  int get hashCode => Object.hash(id, name, description, occasions, seasons, style, isFavorite, createdAt, updatedAt, deletedAt);
+  int get hashCode => Object.hash(
+    id,
+    name,
+    description,
+    occasions,
+    seasons,
+    style,
+    isFavorite,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1441,12 +2018,15 @@ class OutfitsCompanion extends UpdateCompanion<Outfit> {
   }
 }
 
-class $OutfitItemsTable extends OutfitItems with TableInfo<$OutfitItemsTable, OutfitItem> {
+class $OutfitItemsTable extends OutfitItems
+    with TableInfo<$OutfitItemsTable, OutfitItem> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $OutfitItemsTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _outfitIdMeta = const VerificationMeta('outfitId');
+  static const VerificationMeta _outfitIdMeta = const VerificationMeta(
+    'outfitId',
+  );
   @override
   late final GeneratedColumn<String> outfitId = GeneratedColumn<String>(
     'outfit_id',
@@ -1454,7 +2034,9 @@ class $OutfitItemsTable extends OutfitItems with TableInfo<$OutfitItemsTable, Ou
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES outfits (id) ON DELETE CASCADE'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES outfits (id) ON DELETE CASCADE',
+    ),
   );
   static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
   @override
@@ -1464,9 +2046,13 @@ class $OutfitItemsTable extends OutfitItems with TableInfo<$OutfitItemsTable, Ou
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES clothing_items (id) ON DELETE CASCADE'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES clothing_items (id) ON DELETE CASCADE',
+    ),
   );
-  static const VerificationMeta _positionMeta = const VerificationMeta('position');
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
   @override
   late final GeneratedColumn<int> position = GeneratedColumn<int>(
     'position',
@@ -1484,21 +2070,33 @@ class $OutfitItemsTable extends OutfitItems with TableInfo<$OutfitItemsTable, Ou
   String get actualTableName => $name;
   static const String $name = 'outfit_items';
   @override
-  VerificationContext validateIntegrity(Insertable<OutfitItem> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<OutfitItem> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('outfit_id')) {
-      context.handle(_outfitIdMeta, outfitId.isAcceptableOrUnknown(data['outfit_id']!, _outfitIdMeta));
+      context.handle(
+        _outfitIdMeta,
+        outfitId.isAcceptableOrUnknown(data['outfit_id']!, _outfitIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_outfitIdMeta);
     }
     if (data.containsKey('item_id')) {
-      context.handle(_itemIdMeta, itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta));
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_itemIdMeta);
     }
     if (data.containsKey('position')) {
-      context.handle(_positionMeta, position.isAcceptableOrUnknown(data['position']!, _positionMeta));
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
     }
     return context;
   }
@@ -1509,9 +2107,18 @@ class $OutfitItemsTable extends OutfitItems with TableInfo<$OutfitItemsTable, Ou
   OutfitItem map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return OutfitItem(
-      outfitId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}outfit_id'])!,
-      itemId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}item_id'])!,
-      position: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}position'])!,
+      outfitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}outfit_id'],
+      )!,
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
     );
   }
 
@@ -1525,7 +2132,11 @@ class OutfitItem extends DataClass implements Insertable<OutfitItem> {
   final String outfitId;
   final String itemId;
   final int position;
-  const OutfitItem({required this.outfitId, required this.itemId, required this.position});
+  const OutfitItem({
+    required this.outfitId,
+    required this.itemId,
+    required this.position,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1536,10 +2147,17 @@ class OutfitItem extends DataClass implements Insertable<OutfitItem> {
   }
 
   OutfitItemsCompanion toCompanion(bool nullToAbsent) {
-    return OutfitItemsCompanion(outfitId: Value(outfitId), itemId: Value(itemId), position: Value(position));
+    return OutfitItemsCompanion(
+      outfitId: Value(outfitId),
+      itemId: Value(itemId),
+      position: Value(position),
+    );
   }
 
-  factory OutfitItem.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory OutfitItem.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return OutfitItem(
       outfitId: serializer.fromJson<String>(json['outfitId']),
@@ -1558,7 +2176,11 @@ class OutfitItem extends DataClass implements Insertable<OutfitItem> {
   }
 
   OutfitItem copyWith({String? outfitId, String? itemId, int? position}) =>
-      OutfitItem(outfitId: outfitId ?? this.outfitId, itemId: itemId ?? this.itemId, position: position ?? this.position);
+      OutfitItem(
+        outfitId: outfitId ?? this.outfitId,
+        itemId: itemId ?? this.itemId,
+        position: position ?? this.position,
+      );
   OutfitItem copyWithCompanion(OutfitItemsCompanion data) {
     return OutfitItem(
       outfitId: data.outfitId.present ? data.outfitId.value : this.outfitId,
@@ -1581,7 +2203,11 @@ class OutfitItem extends DataClass implements Insertable<OutfitItem> {
   int get hashCode => Object.hash(outfitId, itemId, position);
   @override
   bool operator ==(Object other) =>
-      identical(this, other) || (other is OutfitItem && other.outfitId == this.outfitId && other.itemId == this.itemId && other.position == this.position);
+      identical(this, other) ||
+      (other is OutfitItem &&
+          other.outfitId == this.outfitId &&
+          other.itemId == this.itemId &&
+          other.position == this.position);
 }
 
 class OutfitItemsCompanion extends UpdateCompanion<OutfitItem> {
@@ -1595,10 +2221,19 @@ class OutfitItemsCompanion extends UpdateCompanion<OutfitItem> {
     this.position = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  OutfitItemsCompanion.insert({required String outfitId, required String itemId, this.position = const Value.absent(), this.rowid = const Value.absent()})
-    : outfitId = Value(outfitId),
-      itemId = Value(itemId);
-  static Insertable<OutfitItem> custom({Expression<String>? outfitId, Expression<String>? itemId, Expression<int>? position, Expression<int>? rowid}) {
+  OutfitItemsCompanion.insert({
+    required String outfitId,
+    required String itemId,
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : outfitId = Value(outfitId),
+       itemId = Value(itemId);
+  static Insertable<OutfitItem> custom({
+    Expression<String>? outfitId,
+    Expression<String>? itemId,
+    Expression<int>? position,
+    Expression<int>? rowid,
+  }) {
     return RawValuesInsertable({
       if (outfitId != null) 'outfit_id': outfitId,
       if (itemId != null) 'item_id': itemId,
@@ -1607,7 +2242,12 @@ class OutfitItemsCompanion extends UpdateCompanion<OutfitItem> {
     });
   }
 
-  OutfitItemsCompanion copyWith({Value<String>? outfitId, Value<String>? itemId, Value<int>? position, Value<int>? rowid}) {
+  OutfitItemsCompanion copyWith({
+    Value<String>? outfitId,
+    Value<String>? itemId,
+    Value<int>? position,
+    Value<int>? rowid,
+  }) {
     return OutfitItemsCompanion(
       outfitId: outfitId ?? this.outfitId,
       itemId: itemId ?? this.itemId,
@@ -1646,18 +2286,33 @@ class OutfitItemsCompanion extends UpdateCompanion<OutfitItem> {
   }
 }
 
-class $CalendarEntriesTable extends CalendarEntries with TableInfo<$CalendarEntriesTable, CalendarEntry> {
+class $CalendarEntriesTable extends CalendarEntries
+    with TableInfo<$CalendarEntriesTable, CalendarEntry> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $CalendarEntriesTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
-  late final GeneratedColumn<String> id = GeneratedColumn<String>('id', aliasedName, false, type: DriftSqlType.string, requiredDuringInsert: true);
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _dateMeta = const VerificationMeta('date');
   @override
-  late final GeneratedColumn<DateTime> date = GeneratedColumn<DateTime>('date', aliasedName, false, type: DriftSqlType.dateTime, requiredDuringInsert: true);
-  static const VerificationMeta _outfitIdMeta = const VerificationMeta('outfitId');
+  late final GeneratedColumn<DateTime> date = GeneratedColumn<DateTime>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _outfitIdMeta = const VerificationMeta(
+    'outfitId',
+  );
   @override
   late final GeneratedColumn<String> outfitId = GeneratedColumn<String>(
     'outfit_id',
@@ -1665,7 +2320,9 @@ class $CalendarEntriesTable extends CalendarEntries with TableInfo<$CalendarEntr
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES outfits (id) ON DELETE CASCADE'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES outfits (id) ON DELETE CASCADE',
+    ),
   );
   static const VerificationMeta _wornMeta = const VerificationMeta('worn');
   @override
@@ -1675,7 +2332,9 @@ class $CalendarEntriesTable extends CalendarEntries with TableInfo<$CalendarEntr
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("worn" IN (0, 1))'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("worn" IN (0, 1))',
+    ),
     defaultValue: const Constant(false),
   );
   @override
@@ -1686,7 +2345,10 @@ class $CalendarEntriesTable extends CalendarEntries with TableInfo<$CalendarEntr
   String get actualTableName => $name;
   static const String $name = 'calendar_entries';
   @override
-  VerificationContext validateIntegrity(Insertable<CalendarEntry> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<CalendarEntry> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -1695,17 +2357,26 @@ class $CalendarEntriesTable extends CalendarEntries with TableInfo<$CalendarEntr
       context.missing(_idMeta);
     }
     if (data.containsKey('date')) {
-      context.handle(_dateMeta, date.isAcceptableOrUnknown(data['date']!, _dateMeta));
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
     } else if (isInserting) {
       context.missing(_dateMeta);
     }
     if (data.containsKey('outfit_id')) {
-      context.handle(_outfitIdMeta, outfitId.isAcceptableOrUnknown(data['outfit_id']!, _outfitIdMeta));
+      context.handle(
+        _outfitIdMeta,
+        outfitId.isAcceptableOrUnknown(data['outfit_id']!, _outfitIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_outfitIdMeta);
     }
     if (data.containsKey('worn')) {
-      context.handle(_wornMeta, worn.isAcceptableOrUnknown(data['worn']!, _wornMeta));
+      context.handle(
+        _wornMeta,
+        worn.isAcceptableOrUnknown(data['worn']!, _wornMeta),
+      );
     }
     return context;
   }
@@ -1720,10 +2391,22 @@ class $CalendarEntriesTable extends CalendarEntries with TableInfo<$CalendarEntr
   CalendarEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return CalendarEntry(
-      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      date: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}date'])!,
-      outfitId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}outfit_id'])!,
-      worn: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}worn'])!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}date'],
+      )!,
+      outfitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}outfit_id'],
+      )!,
+      worn: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}worn'],
+      )!,
     );
   }
 
@@ -1740,7 +2423,12 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
   final DateTime date;
   final String outfitId;
   final bool worn;
-  const CalendarEntry({required this.id, required this.date, required this.outfitId, required this.worn});
+  const CalendarEntry({
+    required this.id,
+    required this.date,
+    required this.outfitId,
+    required this.worn,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1752,10 +2440,18 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
   }
 
   CalendarEntriesCompanion toCompanion(bool nullToAbsent) {
-    return CalendarEntriesCompanion(id: Value(id), date: Value(date), outfitId: Value(outfitId), worn: Value(worn));
+    return CalendarEntriesCompanion(
+      id: Value(id),
+      date: Value(date),
+      outfitId: Value(outfitId),
+      worn: Value(worn),
+    );
   }
 
-  factory CalendarEntry.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory CalendarEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return CalendarEntry(
       id: serializer.fromJson<String>(json['id']),
@@ -1775,8 +2471,17 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
     };
   }
 
-  CalendarEntry copyWith({String? id, DateTime? date, String? outfitId, bool? worn}) =>
-      CalendarEntry(id: id ?? this.id, date: date ?? this.date, outfitId: outfitId ?? this.outfitId, worn: worn ?? this.worn);
+  CalendarEntry copyWith({
+    String? id,
+    DateTime? date,
+    String? outfitId,
+    bool? worn,
+  }) => CalendarEntry(
+    id: id ?? this.id,
+    date: date ?? this.date,
+    outfitId: outfitId ?? this.outfitId,
+    worn: worn ?? this.worn,
+  );
   CalendarEntry copyWithCompanion(CalendarEntriesCompanion data) {
     return CalendarEntry(
       id: data.id.present ? data.id.value : this.id,
@@ -1802,7 +2507,11 @@ class CalendarEntry extends DataClass implements Insertable<CalendarEntry> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is CalendarEntry && other.id == this.id && other.date == this.date && other.outfitId == this.outfitId && other.worn == this.worn);
+      (other is CalendarEntry &&
+          other.id == this.id &&
+          other.date == this.date &&
+          other.outfitId == this.outfitId &&
+          other.worn == this.worn);
 }
 
 class CalendarEntriesCompanion extends UpdateCompanion<CalendarEntry> {
@@ -1843,7 +2552,13 @@ class CalendarEntriesCompanion extends UpdateCompanion<CalendarEntry> {
     });
   }
 
-  CalendarEntriesCompanion copyWith({Value<String>? id, Value<DateTime>? date, Value<String>? outfitId, Value<bool>? worn, Value<int>? rowid}) {
+  CalendarEntriesCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? date,
+    Value<String>? outfitId,
+    Value<bool>? worn,
+    Value<int>? rowid,
+  }) {
     return CalendarEntriesCompanion(
       id: id ?? this.id,
       date: date ?? this.date,
@@ -1901,7 +2616,9 @@ class $WearLogsTable extends WearLogs with TableInfo<$WearLogsTable, WearLog> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
   );
   static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
   @override
@@ -1911,12 +2628,24 @@ class $WearLogsTable extends WearLogs with TableInfo<$WearLogsTable, WearLog> {
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES clothing_items (id) ON DELETE CASCADE'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES clothing_items (id) ON DELETE CASCADE',
+    ),
   );
-  static const VerificationMeta _outfitIdMeta = const VerificationMeta('outfitId');
+  static const VerificationMeta _outfitIdMeta = const VerificationMeta(
+    'outfitId',
+  );
   @override
-  late final GeneratedColumn<String> outfitId = GeneratedColumn<String>('outfit_id', aliasedName, true, type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _calendarEntryIdMeta = const VerificationMeta('calendarEntryId');
+  late final GeneratedColumn<String> outfitId = GeneratedColumn<String>(
+    'outfit_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _calendarEntryIdMeta = const VerificationMeta(
+    'calendarEntryId',
+  );
   @override
   late final GeneratedColumn<String> calendarEntryId = GeneratedColumn<String>(
     'calendar_entry_id',
@@ -1927,34 +2656,64 @@ class $WearLogsTable extends WearLogs with TableInfo<$WearLogsTable, WearLog> {
   );
   static const VerificationMeta _dateMeta = const VerificationMeta('date');
   @override
-  late final GeneratedColumn<DateTime> date = GeneratedColumn<DateTime>('date', aliasedName, false, type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  late final GeneratedColumn<DateTime> date = GeneratedColumn<DateTime>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, itemId, outfitId, calendarEntryId, date];
+  List<GeneratedColumn> get $columns => [
+    id,
+    itemId,
+    outfitId,
+    calendarEntryId,
+    date,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'wear_logs';
   @override
-  VerificationContext validateIntegrity(Insertable<WearLog> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<WearLog> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('item_id')) {
-      context.handle(_itemIdMeta, itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta));
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_itemIdMeta);
     }
     if (data.containsKey('outfit_id')) {
-      context.handle(_outfitIdMeta, outfitId.isAcceptableOrUnknown(data['outfit_id']!, _outfitIdMeta));
+      context.handle(
+        _outfitIdMeta,
+        outfitId.isAcceptableOrUnknown(data['outfit_id']!, _outfitIdMeta),
+      );
     }
     if (data.containsKey('calendar_entry_id')) {
-      context.handle(_calendarEntryIdMeta, calendarEntryId.isAcceptableOrUnknown(data['calendar_entry_id']!, _calendarEntryIdMeta));
+      context.handle(
+        _calendarEntryIdMeta,
+        calendarEntryId.isAcceptableOrUnknown(
+          data['calendar_entry_id']!,
+          _calendarEntryIdMeta,
+        ),
+      );
     }
     if (data.containsKey('date')) {
-      context.handle(_dateMeta, date.isAcceptableOrUnknown(data['date']!, _dateMeta));
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
     } else if (isInserting) {
       context.missing(_dateMeta);
     }
@@ -1967,11 +2726,26 @@ class $WearLogsTable extends WearLogs with TableInfo<$WearLogsTable, WearLog> {
   WearLog map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return WearLog(
-      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
-      itemId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}item_id'])!,
-      outfitId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}outfit_id']),
-      calendarEntryId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}calendar_entry_id']),
-      date: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}date'])!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      outfitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}outfit_id'],
+      ),
+      calendarEntryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}calendar_entry_id'],
+      ),
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}date'],
+      )!,
     );
   }
 
@@ -1987,7 +2761,13 @@ class WearLog extends DataClass implements Insertable<WearLog> {
   final String? outfitId;
   final String? calendarEntryId;
   final DateTime date;
-  const WearLog({required this.id, required this.itemId, this.outfitId, this.calendarEntryId, required this.date});
+  const WearLog({
+    required this.id,
+    required this.itemId,
+    this.outfitId,
+    this.calendarEntryId,
+    required this.date,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -2007,13 +2787,20 @@ class WearLog extends DataClass implements Insertable<WearLog> {
     return WearLogsCompanion(
       id: Value(id),
       itemId: Value(itemId),
-      outfitId: outfitId == null && nullToAbsent ? const Value.absent() : Value(outfitId),
-      calendarEntryId: calendarEntryId == null && nullToAbsent ? const Value.absent() : Value(calendarEntryId),
+      outfitId: outfitId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(outfitId),
+      calendarEntryId: calendarEntryId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(calendarEntryId),
       date: Value(date),
     );
   }
 
-  factory WearLog.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory WearLog.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return WearLog(
       id: serializer.fromJson<int>(json['id']),
@@ -2045,7 +2832,9 @@ class WearLog extends DataClass implements Insertable<WearLog> {
     id: id ?? this.id,
     itemId: itemId ?? this.itemId,
     outfitId: outfitId.present ? outfitId.value : this.outfitId,
-    calendarEntryId: calendarEntryId.present ? calendarEntryId.value : this.calendarEntryId,
+    calendarEntryId: calendarEntryId.present
+        ? calendarEntryId.value
+        : this.calendarEntryId,
     date: date ?? this.date,
   );
   WearLog copyWithCompanion(WearLogsCompanion data) {
@@ -2053,7 +2842,9 @@ class WearLog extends DataClass implements Insertable<WearLog> {
       id: data.id.present ? data.id.value : this.id,
       itemId: data.itemId.present ? data.itemId.value : this.itemId,
       outfitId: data.outfitId.present ? data.outfitId.value : this.outfitId,
-      calendarEntryId: data.calendarEntryId.present ? data.calendarEntryId.value : this.calendarEntryId,
+      calendarEntryId: data.calendarEntryId.present
+          ? data.calendarEntryId.value
+          : this.calendarEntryId,
       date: data.date.present ? data.date.value : this.date,
     );
   }
@@ -2120,7 +2911,13 @@ class WearLogsCompanion extends UpdateCompanion<WearLog> {
     });
   }
 
-  WearLogsCompanion copyWith({Value<int>? id, Value<String>? itemId, Value<String?>? outfitId, Value<String?>? calendarEntryId, Value<DateTime>? date}) {
+  WearLogsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? itemId,
+    Value<String?>? outfitId,
+    Value<String?>? calendarEntryId,
+    Value<DateTime>? date,
+  }) {
     return WearLogsCompanion(
       id: id ?? this.id,
       itemId: itemId ?? this.itemId,
@@ -2164,7 +2961,8 @@ class WearLogsCompanion extends UpdateCompanion<WearLog> {
   }
 }
 
-class $RecentViewsTable extends RecentViews with TableInfo<$RecentViewsTable, RecentView> {
+class $RecentViewsTable extends RecentViews
+    with TableInfo<$RecentViewsTable, RecentView> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -2177,9 +2975,13 @@ class $RecentViewsTable extends RecentViews with TableInfo<$RecentViewsTable, Re
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES clothing_items (id) ON DELETE CASCADE'),
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES clothing_items (id) ON DELETE CASCADE',
+    ),
   );
-  static const VerificationMeta _viewedAtMeta = const VerificationMeta('viewedAt');
+  static const VerificationMeta _viewedAtMeta = const VerificationMeta(
+    'viewedAt',
+  );
   @override
   late final GeneratedColumn<DateTime> viewedAt = GeneratedColumn<DateTime>(
     'viewed_at',
@@ -2196,16 +2998,25 @@ class $RecentViewsTable extends RecentViews with TableInfo<$RecentViewsTable, Re
   String get actualTableName => $name;
   static const String $name = 'recent_views';
   @override
-  VerificationContext validateIntegrity(Insertable<RecentView> instance, {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<RecentView> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('item_id')) {
-      context.handle(_itemIdMeta, itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta));
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_itemIdMeta);
     }
     if (data.containsKey('viewed_at')) {
-      context.handle(_viewedAtMeta, viewedAt.isAcceptableOrUnknown(data['viewed_at']!, _viewedAtMeta));
+      context.handle(
+        _viewedAtMeta,
+        viewedAt.isAcceptableOrUnknown(data['viewed_at']!, _viewedAtMeta),
+      );
     } else if (isInserting) {
       context.missing(_viewedAtMeta);
     }
@@ -2218,8 +3029,14 @@ class $RecentViewsTable extends RecentViews with TableInfo<$RecentViewsTable, Re
   RecentView map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return RecentView(
-      itemId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}item_id'])!,
-      viewedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}viewed_at'])!,
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      viewedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}viewed_at'],
+      )!,
     );
   }
 
@@ -2242,22 +3059,40 @@ class RecentView extends DataClass implements Insertable<RecentView> {
   }
 
   RecentViewsCompanion toCompanion(bool nullToAbsent) {
-    return RecentViewsCompanion(itemId: Value(itemId), viewedAt: Value(viewedAt));
+    return RecentViewsCompanion(
+      itemId: Value(itemId),
+      viewedAt: Value(viewedAt),
+    );
   }
 
-  factory RecentView.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+  factory RecentView.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return RecentView(itemId: serializer.fromJson<String>(json['itemId']), viewedAt: serializer.fromJson<DateTime>(json['viewedAt']));
+    return RecentView(
+      itemId: serializer.fromJson<String>(json['itemId']),
+      viewedAt: serializer.fromJson<DateTime>(json['viewedAt']),
+    );
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{'itemId': serializer.toJson<String>(itemId), 'viewedAt': serializer.toJson<DateTime>(viewedAt)};
+    return <String, dynamic>{
+      'itemId': serializer.toJson<String>(itemId),
+      'viewedAt': serializer.toJson<DateTime>(viewedAt),
+    };
   }
 
-  RecentView copyWith({String? itemId, DateTime? viewedAt}) => RecentView(itemId: itemId ?? this.itemId, viewedAt: viewedAt ?? this.viewedAt);
+  RecentView copyWith({String? itemId, DateTime? viewedAt}) => RecentView(
+    itemId: itemId ?? this.itemId,
+    viewedAt: viewedAt ?? this.viewedAt,
+  );
   RecentView copyWithCompanion(RecentViewsCompanion data) {
-    return RecentView(itemId: data.itemId.present ? data.itemId.value : this.itemId, viewedAt: data.viewedAt.present ? data.viewedAt.value : this.viewedAt);
+    return RecentView(
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      viewedAt: data.viewedAt.present ? data.viewedAt.value : this.viewedAt,
+    );
   }
 
   @override
@@ -2272,23 +3107,50 @@ class RecentView extends DataClass implements Insertable<RecentView> {
   @override
   int get hashCode => Object.hash(itemId, viewedAt);
   @override
-  bool operator ==(Object other) => identical(this, other) || (other is RecentView && other.itemId == this.itemId && other.viewedAt == this.viewedAt);
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecentView &&
+          other.itemId == this.itemId &&
+          other.viewedAt == this.viewedAt);
 }
 
 class RecentViewsCompanion extends UpdateCompanion<RecentView> {
   final Value<String> itemId;
   final Value<DateTime> viewedAt;
   final Value<int> rowid;
-  const RecentViewsCompanion({this.itemId = const Value.absent(), this.viewedAt = const Value.absent(), this.rowid = const Value.absent()});
-  RecentViewsCompanion.insert({required String itemId, required DateTime viewedAt, this.rowid = const Value.absent()})
-    : itemId = Value(itemId),
-      viewedAt = Value(viewedAt);
-  static Insertable<RecentView> custom({Expression<String>? itemId, Expression<DateTime>? viewedAt, Expression<int>? rowid}) {
-    return RawValuesInsertable({if (itemId != null) 'item_id': itemId, if (viewedAt != null) 'viewed_at': viewedAt, if (rowid != null) 'rowid': rowid});
+  const RecentViewsCompanion({
+    this.itemId = const Value.absent(),
+    this.viewedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RecentViewsCompanion.insert({
+    required String itemId,
+    required DateTime viewedAt,
+    this.rowid = const Value.absent(),
+  }) : itemId = Value(itemId),
+       viewedAt = Value(viewedAt);
+  static Insertable<RecentView> custom({
+    Expression<String>? itemId,
+    Expression<DateTime>? viewedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (itemId != null) 'item_id': itemId,
+      if (viewedAt != null) 'viewed_at': viewedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
   }
 
-  RecentViewsCompanion copyWith({Value<String>? itemId, Value<DateTime>? viewedAt, Value<int>? rowid}) {
-    return RecentViewsCompanion(itemId: itemId ?? this.itemId, viewedAt: viewedAt ?? this.viewedAt, rowid: rowid ?? this.rowid);
+  RecentViewsCompanion copyWith({
+    Value<String>? itemId,
+    Value<DateTime>? viewedAt,
+    Value<int>? rowid,
+  }) {
+    return RecentViewsCompanion(
+      itemId: itemId ?? this.itemId,
+      viewedAt: viewedAt ?? this.viewedAt,
+      rowid: rowid ?? this.rowid,
+    );
   }
 
   @override
@@ -2323,124 +3185,190 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ClothingItemsTable clothingItems = $ClothingItemsTable(this);
   late final $OutfitsTable outfits = $OutfitsTable(this);
   late final $OutfitItemsTable outfitItems = $OutfitItemsTable(this);
-  late final $CalendarEntriesTable calendarEntries = $CalendarEntriesTable(this);
+  late final $CalendarEntriesTable calendarEntries = $CalendarEntriesTable(
+    this,
+  );
   late final $WearLogsTable wearLogs = $WearLogsTable(this);
   late final $RecentViewsTable recentViews = $RecentViewsTable(this);
   @override
-  Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [clothingItems, outfits, outfitItems, calendarEntries, wearLogs, recentViews];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    clothingItems,
+    outfits,
+    outfitItems,
+    calendarEntries,
+    wearLogs,
+    recentViews,
+  ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
     WritePropagation(
-      on: TableUpdateQuery.onTableName('outfits', limitUpdateKind: UpdateKind.delete),
+      on: TableUpdateQuery.onTableName(
+        'outfits',
+        limitUpdateKind: UpdateKind.delete,
+      ),
       result: [TableUpdate('outfit_items', kind: UpdateKind.delete)],
     ),
     WritePropagation(
-      on: TableUpdateQuery.onTableName('clothing_items', limitUpdateKind: UpdateKind.delete),
+      on: TableUpdateQuery.onTableName(
+        'clothing_items',
+        limitUpdateKind: UpdateKind.delete,
+      ),
       result: [TableUpdate('outfit_items', kind: UpdateKind.delete)],
     ),
     WritePropagation(
-      on: TableUpdateQuery.onTableName('outfits', limitUpdateKind: UpdateKind.delete),
+      on: TableUpdateQuery.onTableName(
+        'outfits',
+        limitUpdateKind: UpdateKind.delete,
+      ),
       result: [TableUpdate('calendar_entries', kind: UpdateKind.delete)],
     ),
     WritePropagation(
-      on: TableUpdateQuery.onTableName('clothing_items', limitUpdateKind: UpdateKind.delete),
+      on: TableUpdateQuery.onTableName(
+        'clothing_items',
+        limitUpdateKind: UpdateKind.delete,
+      ),
       result: [TableUpdate('wear_logs', kind: UpdateKind.delete)],
     ),
     WritePropagation(
-      on: TableUpdateQuery.onTableName('clothing_items', limitUpdateKind: UpdateKind.delete),
+      on: TableUpdateQuery.onTableName(
+        'clothing_items',
+        limitUpdateKind: UpdateKind.delete,
+      ),
       result: [TableUpdate('recent_views', kind: UpdateKind.delete)],
     ),
   ]);
 }
 
-typedef $$ClothingItemsTableCreateCompanionBuilder = ClothingItemsCompanion Function({
-  required String id,
-  required String name,
-  required String category,
-  Value<String?> subcategory,
-  required String colorHex,
-  required String colorName,
-  Value<String?> brand,
-  Value<int> seasons,
-  Value<int> occasions,
-  Value<String?> style,
-  Value<bool> isFavorite,
-  Value<DateTime?> purchaseDate,
-  Value<String?> notes,
-  required String imagePath,
-  required String thumbPath,
-  Value<String?> phash,
-  Value<String?> cutoutPath,
-  Value<int> wearCount,
-  Value<DateTime?> lastWorn,
-  required DateTime createdAt,
-  required DateTime updatedAt,
-  Value<DateTime?> deletedAt,
-  Value<int> rowid,
-});
-typedef $$ClothingItemsTableUpdateCompanionBuilder = ClothingItemsCompanion Function({
-  Value<String> id,
-  Value<String> name,
-  Value<String> category,
-  Value<String?> subcategory,
-  Value<String> colorHex,
-  Value<String> colorName,
-  Value<String?> brand,
-  Value<int> seasons,
-  Value<int> occasions,
-  Value<String?> style,
-  Value<bool> isFavorite,
-  Value<DateTime?> purchaseDate,
-  Value<String?> notes,
-  Value<String> imagePath,
-  Value<String> thumbPath,
-  Value<String?> phash,
-  Value<String?> cutoutPath,
-  Value<int> wearCount,
-  Value<DateTime?> lastWorn,
-  Value<DateTime> createdAt,
-  Value<DateTime> updatedAt,
-  Value<DateTime?> deletedAt,
-  Value<int> rowid,
-});
+typedef $$ClothingItemsTableCreateCompanionBuilder =
+    ClothingItemsCompanion Function({
+      required String id,
+      required String name,
+      required String category,
+      Value<String?> subcategory,
+      required String colorHex,
+      required String colorName,
+      Value<String?> brand,
+      Value<int> seasons,
+      Value<int> occasions,
+      Value<String?> style,
+      Value<bool> isFavorite,
+      Value<DateTime?> purchaseDate,
+      Value<String?> notes,
+      required String imagePath,
+      required String thumbPath,
+      Value<String?> phash,
+      Value<String?> cutoutPath,
+      Value<String?> sourceStore,
+      Value<String?> sourceUrl,
+      Value<double?> price,
+      Value<String?> currency,
+      Value<int> wearCount,
+      Value<DateTime?> lastWorn,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$ClothingItemsTableUpdateCompanionBuilder =
+    ClothingItemsCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<String> category,
+      Value<String?> subcategory,
+      Value<String> colorHex,
+      Value<String> colorName,
+      Value<String?> brand,
+      Value<int> seasons,
+      Value<int> occasions,
+      Value<String?> style,
+      Value<bool> isFavorite,
+      Value<DateTime?> purchaseDate,
+      Value<String?> notes,
+      Value<String> imagePath,
+      Value<String> thumbPath,
+      Value<String?> phash,
+      Value<String?> cutoutPath,
+      Value<String?> sourceStore,
+      Value<String?> sourceUrl,
+      Value<double?> price,
+      Value<String?> currency,
+      Value<int> wearCount,
+      Value<DateTime?> lastWorn,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<int> rowid,
+    });
 
-final class $$ClothingItemsTableReferences extends BaseReferences<_$AppDatabase, $ClothingItemsTable, ClothingItem> {
-  $$ClothingItemsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+final class $$ClothingItemsTableReferences
+    extends BaseReferences<_$AppDatabase, $ClothingItemsTable, ClothingItem> {
+  $$ClothingItemsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
 
-  static MultiTypedResultKey<$OutfitItemsTable, List<OutfitItem>> _outfitItemsRefsTable(_$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.outfitItems, aliasName: 'clothing_items__id__outfit_items__item_id');
+  static MultiTypedResultKey<$OutfitItemsTable, List<OutfitItem>>
+  _outfitItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.outfitItems,
+    aliasName: 'clothing_items__id__outfit_items__item_id',
+  );
 
   $$OutfitItemsTableProcessedTableManager get outfitItemsRefs {
-    final manager = $$OutfitItemsTableTableManager($_db, $_db.outfitItems).filter((f) => f.itemId.id.sqlEquals($_itemColumn<String>('id')!));
+    final manager = $$OutfitItemsTableTableManager(
+      $_db,
+      $_db.outfitItems,
+    ).filter((f) => f.itemId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_outfitItemsRefsTable($_db));
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
   }
 
-  static MultiTypedResultKey<$WearLogsTable, List<WearLog>> _wearLogsRefsTable(_$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.wearLogs, aliasName: 'clothing_items__id__wear_logs__item_id');
+  static MultiTypedResultKey<$WearLogsTable, List<WearLog>> _wearLogsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.wearLogs,
+    aliasName: 'clothing_items__id__wear_logs__item_id',
+  );
 
   $$WearLogsTableProcessedTableManager get wearLogsRefs {
-    final manager = $$WearLogsTableTableManager($_db, $_db.wearLogs).filter((f) => f.itemId.id.sqlEquals($_itemColumn<String>('id')!));
+    final manager = $$WearLogsTableTableManager(
+      $_db,
+      $_db.wearLogs,
+    ).filter((f) => f.itemId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_wearLogsRefsTable($_db));
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
   }
 
-  static MultiTypedResultKey<$RecentViewsTable, List<RecentView>> _recentViewsRefsTable(_$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.recentViews, aliasName: 'clothing_items__id__recent_views__item_id');
+  static MultiTypedResultKey<$RecentViewsTable, List<RecentView>>
+  _recentViewsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.recentViews,
+    aliasName: 'clothing_items__id__recent_views__item_id',
+  );
 
   $$RecentViewsTableProcessedTableManager get recentViewsRefs {
-    final manager = $$RecentViewsTableTableManager($_db, $_db.recentViews).filter((f) => f.itemId.id.sqlEquals($_itemColumn<String>('id')!));
+    final manager = $$RecentViewsTableTableManager(
+      $_db,
+      $_db.recentViews,
+    ).filter((f) => f.itemId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_recentViewsRefsTable($_db));
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
   }
 }
 
-class $$ClothingItemsTableFilterComposer extends Composer<_$AppDatabase, $ClothingItemsTable> {
+class $$ClothingItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $ClothingItemsTable> {
   $$ClothingItemsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2448,103 +3376,214 @@ class $$ClothingItemsTableFilterComposer extends Composer<_$AppDatabase, $Clothi
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get category => $composableBuilder(column: $table.category, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get subcategory => $composableBuilder(column: $table.subcategory, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get subcategory => $composableBuilder(
+    column: $table.subcategory,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get colorHex => $composableBuilder(column: $table.colorHex, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get colorHex => $composableBuilder(
+    column: $table.colorHex,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get colorName => $composableBuilder(column: $table.colorName, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get colorName => $composableBuilder(
+    column: $table.colorName,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get brand => $composableBuilder(column: $table.brand, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get brand => $composableBuilder(
+    column: $table.brand,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<int> get seasons => $composableBuilder(column: $table.seasons, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get seasons => $composableBuilder(
+    column: $table.seasons,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<int> get occasions => $composableBuilder(column: $table.occasions, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get occasions => $composableBuilder(
+    column: $table.occasions,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get style => $composableBuilder(column: $table.style, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get style => $composableBuilder(
+    column: $table.style,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<bool> get isFavorite => $composableBuilder(column: $table.isFavorite, builder: (column) => ColumnFilters(column));
+  ColumnFilters<bool> get isFavorite => $composableBuilder(
+    column: $table.isFavorite,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get purchaseDate => $composableBuilder(column: $table.purchaseDate, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get purchaseDate => $composableBuilder(
+    column: $table.purchaseDate,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get notes => $composableBuilder(column: $table.notes, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get imagePath => $composableBuilder(column: $table.imagePath, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get imagePath => $composableBuilder(
+    column: $table.imagePath,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get thumbPath => $composableBuilder(column: $table.thumbPath, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get thumbPath => $composableBuilder(
+    column: $table.thumbPath,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get phash => $composableBuilder(column: $table.phash, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get phash => $composableBuilder(
+    column: $table.phash,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get cutoutPath => $composableBuilder(column: $table.cutoutPath, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get cutoutPath => $composableBuilder(
+    column: $table.cutoutPath,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<int> get wearCount => $composableBuilder(column: $table.wearCount, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get sourceStore => $composableBuilder(
+    column: $table.sourceStore,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get lastWorn => $composableBuilder(column: $table.lastWorn, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get sourceUrl => $composableBuilder(
+    column: $table.sourceUrl,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<double> get price => $composableBuilder(
+    column: $table.price,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get wearCount => $composableBuilder(
+    column: $table.wearCount,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  Expression<bool> outfitItemsRefs(Expression<bool> Function($$OutfitItemsTableFilterComposer f) f) {
+  ColumnFilters<DateTime> get lastWorn => $composableBuilder(
+    column: $table.lastWorn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> outfitItemsRefs(
+    Expression<bool> Function($$OutfitItemsTableFilterComposer f) f,
+  ) {
     final $$OutfitItemsTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.outfitItems,
       getReferencedColumn: (t) => t.itemId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$OutfitItemsTableFilterComposer(
-        $db: $db,
-        $table: $db.outfitItems,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$OutfitItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.outfitItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return f(composer);
   }
 
-  Expression<bool> wearLogsRefs(Expression<bool> Function($$WearLogsTableFilterComposer f) f) {
+  Expression<bool> wearLogsRefs(
+    Expression<bool> Function($$WearLogsTableFilterComposer f) f,
+  ) {
     final $$WearLogsTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.wearLogs,
       getReferencedColumn: (t) => t.itemId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$WearLogsTableFilterComposer(
-        $db: $db,
-        $table: $db.wearLogs,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WearLogsTableFilterComposer(
+            $db: $db,
+            $table: $db.wearLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return f(composer);
   }
 
-  Expression<bool> recentViewsRefs(Expression<bool> Function($$RecentViewsTableFilterComposer f) f) {
+  Expression<bool> recentViewsRefs(
+    Expression<bool> Function($$RecentViewsTableFilterComposer f) f,
+  ) {
     final $$RecentViewsTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.recentViews,
       getReferencedColumn: (t) => t.itemId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$RecentViewsTableFilterComposer(
-        $db: $db,
-        $table: $db.recentViews,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RecentViewsTableFilterComposer(
+            $db: $db,
+            $table: $db.recentViews,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return f(composer);
   }
 }
 
-class $$ClothingItemsTableOrderingComposer extends Composer<_$AppDatabase, $ClothingItemsTable> {
+class $$ClothingItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ClothingItemsTable> {
   $$ClothingItemsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2552,52 +3591,139 @@ class $$ClothingItemsTableOrderingComposer extends Composer<_$AppDatabase, $Clot
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get category => $composableBuilder(column: $table.category, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get subcategory => $composableBuilder(column: $table.subcategory, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get subcategory => $composableBuilder(
+    column: $table.subcategory,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get colorHex => $composableBuilder(column: $table.colorHex, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get colorHex => $composableBuilder(
+    column: $table.colorHex,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get colorName => $composableBuilder(column: $table.colorName, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get colorName => $composableBuilder(
+    column: $table.colorName,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get brand => $composableBuilder(column: $table.brand, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get brand => $composableBuilder(
+    column: $table.brand,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<int> get seasons => $composableBuilder(column: $table.seasons, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get seasons => $composableBuilder(
+    column: $table.seasons,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<int> get occasions => $composableBuilder(column: $table.occasions, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get occasions => $composableBuilder(
+    column: $table.occasions,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get style => $composableBuilder(column: $table.style, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get style => $composableBuilder(
+    column: $table.style,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<bool> get isFavorite => $composableBuilder(column: $table.isFavorite, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<bool> get isFavorite => $composableBuilder(
+    column: $table.isFavorite,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get purchaseDate => $composableBuilder(column: $table.purchaseDate, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get purchaseDate => $composableBuilder(
+    column: $table.purchaseDate,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get notes => $composableBuilder(column: $table.notes, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get imagePath => $composableBuilder(column: $table.imagePath, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get imagePath => $composableBuilder(
+    column: $table.imagePath,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get thumbPath => $composableBuilder(column: $table.thumbPath, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get thumbPath => $composableBuilder(
+    column: $table.thumbPath,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get phash => $composableBuilder(column: $table.phash, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get phash => $composableBuilder(
+    column: $table.phash,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get cutoutPath => $composableBuilder(column: $table.cutoutPath, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get cutoutPath => $composableBuilder(
+    column: $table.cutoutPath,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<int> get wearCount => $composableBuilder(column: $table.wearCount, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get sourceStore => $composableBuilder(
+    column: $table.sourceStore,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get lastWorn => $composableBuilder(column: $table.lastWorn, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get sourceUrl => $composableBuilder(
+    column: $table.sourceUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<double> get price => $composableBuilder(
+    column: $table.price,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get wearCount => $composableBuilder(
+    column: $table.wearCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastWorn => $composableBuilder(
+    column: $table.lastWorn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
-class $$ClothingItemsTableAnnotationComposer extends Composer<_$AppDatabase, $ClothingItemsTable> {
+class $$ClothingItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ClothingItemsTable> {
   $$ClothingItemsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2605,97 +3731,165 @@ class $$ClothingItemsTableAnnotationComposer extends Composer<_$AppDatabase, $Cl
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get category => $composableBuilder(column: $table.category, builder: (column) => column);
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
 
-  GeneratedColumn<String> get subcategory => $composableBuilder(column: $table.subcategory, builder: (column) => column);
+  GeneratedColumn<String> get subcategory => $composableBuilder(
+    column: $table.subcategory,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<String> get colorHex => $composableBuilder(column: $table.colorHex, builder: (column) => column);
+  GeneratedColumn<String> get colorHex =>
+      $composableBuilder(column: $table.colorHex, builder: (column) => column);
 
-  GeneratedColumn<String> get colorName => $composableBuilder(column: $table.colorName, builder: (column) => column);
+  GeneratedColumn<String> get colorName =>
+      $composableBuilder(column: $table.colorName, builder: (column) => column);
 
-  GeneratedColumn<String> get brand => $composableBuilder(column: $table.brand, builder: (column) => column);
+  GeneratedColumn<String> get brand =>
+      $composableBuilder(column: $table.brand, builder: (column) => column);
 
-  GeneratedColumn<int> get seasons => $composableBuilder(column: $table.seasons, builder: (column) => column);
+  GeneratedColumn<int> get seasons =>
+      $composableBuilder(column: $table.seasons, builder: (column) => column);
 
-  GeneratedColumn<int> get occasions => $composableBuilder(column: $table.occasions, builder: (column) => column);
+  GeneratedColumn<int> get occasions =>
+      $composableBuilder(column: $table.occasions, builder: (column) => column);
 
-  GeneratedColumn<String> get style => $composableBuilder(column: $table.style, builder: (column) => column);
+  GeneratedColumn<String> get style =>
+      $composableBuilder(column: $table.style, builder: (column) => column);
 
-  GeneratedColumn<bool> get isFavorite => $composableBuilder(column: $table.isFavorite, builder: (column) => column);
+  GeneratedColumn<bool> get isFavorite => $composableBuilder(
+    column: $table.isFavorite,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<DateTime> get purchaseDate => $composableBuilder(column: $table.purchaseDate, builder: (column) => column);
+  GeneratedColumn<DateTime> get purchaseDate => $composableBuilder(
+    column: $table.purchaseDate,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<String> get notes => $composableBuilder(column: $table.notes, builder: (column) => column);
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
 
-  GeneratedColumn<String> get imagePath => $composableBuilder(column: $table.imagePath, builder: (column) => column);
+  GeneratedColumn<String> get imagePath =>
+      $composableBuilder(column: $table.imagePath, builder: (column) => column);
 
-  GeneratedColumn<String> get thumbPath => $composableBuilder(column: $table.thumbPath, builder: (column) => column);
+  GeneratedColumn<String> get thumbPath =>
+      $composableBuilder(column: $table.thumbPath, builder: (column) => column);
 
-  GeneratedColumn<String> get phash => $composableBuilder(column: $table.phash, builder: (column) => column);
+  GeneratedColumn<String> get phash =>
+      $composableBuilder(column: $table.phash, builder: (column) => column);
 
-  GeneratedColumn<String> get cutoutPath => $composableBuilder(column: $table.cutoutPath, builder: (column) => column);
+  GeneratedColumn<String> get cutoutPath => $composableBuilder(
+    column: $table.cutoutPath,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<int> get wearCount => $composableBuilder(column: $table.wearCount, builder: (column) => column);
+  GeneratedColumn<String> get sourceStore => $composableBuilder(
+    column: $table.sourceStore,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<DateTime> get lastWorn => $composableBuilder(column: $table.lastWorn, builder: (column) => column);
+  GeneratedColumn<String> get sourceUrl =>
+      $composableBuilder(column: $table.sourceUrl, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<double> get price =>
+      $composableBuilder(column: $table.price, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+  GeneratedColumn<int> get wearCount =>
+      $composableBuilder(column: $table.wearCount, builder: (column) => column);
 
-  Expression<T> outfitItemsRefs<T extends Object>(Expression<T> Function($$OutfitItemsTableAnnotationComposer a) f) {
+  GeneratedColumn<DateTime> get lastWorn =>
+      $composableBuilder(column: $table.lastWorn, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  Expression<T> outfitItemsRefs<T extends Object>(
+    Expression<T> Function($$OutfitItemsTableAnnotationComposer a) f,
+  ) {
     final $$OutfitItemsTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.outfitItems,
       getReferencedColumn: (t) => t.itemId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$OutfitItemsTableAnnotationComposer(
-        $db: $db,
-        $table: $db.outfitItems,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$OutfitItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.outfitItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return f(composer);
   }
 
-  Expression<T> wearLogsRefs<T extends Object>(Expression<T> Function($$WearLogsTableAnnotationComposer a) f) {
+  Expression<T> wearLogsRefs<T extends Object>(
+    Expression<T> Function($$WearLogsTableAnnotationComposer a) f,
+  ) {
     final $$WearLogsTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.wearLogs,
       getReferencedColumn: (t) => t.itemId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$WearLogsTableAnnotationComposer(
-        $db: $db,
-        $table: $db.wearLogs,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WearLogsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.wearLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return f(composer);
   }
 
-  Expression<T> recentViewsRefs<T extends Object>(Expression<T> Function($$RecentViewsTableAnnotationComposer a) f) {
+  Expression<T> recentViewsRefs<T extends Object>(
+    Expression<T> Function($$RecentViewsTableAnnotationComposer a) f,
+  ) {
     final $$RecentViewsTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.recentViews,
       getReferencedColumn: (t) => t.itemId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$RecentViewsTableAnnotationComposer(
-        $db: $db,
-        $table: $db.recentViews,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RecentViewsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.recentViews,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return f(composer);
   }
@@ -2714,16 +3908,23 @@ class $$ClothingItemsTableTableManager
           $$ClothingItemsTableUpdateCompanionBuilder,
           (ClothingItem, $$ClothingItemsTableReferences),
           ClothingItem,
-          PrefetchHooks Function({bool outfitItemsRefs, bool wearLogsRefs, bool recentViewsRefs})
+          PrefetchHooks Function({
+            bool outfitItemsRefs,
+            bool wearLogsRefs,
+            bool recentViewsRefs,
+          })
         > {
   $$ClothingItemsTableTableManager(_$AppDatabase db, $ClothingItemsTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$ClothingItemsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$ClothingItemsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$ClothingItemsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () =>
+              $$ClothingItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ClothingItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ClothingItemsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -2743,6 +3944,10 @@ class $$ClothingItemsTableTableManager
                 Value<String> thumbPath = const Value.absent(),
                 Value<String?> phash = const Value.absent(),
                 Value<String?> cutoutPath = const Value.absent(),
+                Value<String?> sourceStore = const Value.absent(),
+                Value<String?> sourceUrl = const Value.absent(),
+                Value<double?> price = const Value.absent(),
+                Value<String?> currency = const Value.absent(),
                 Value<int> wearCount = const Value.absent(),
                 Value<DateTime?> lastWorn = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -2767,6 +3972,10 @@ class $$ClothingItemsTableTableManager
                 thumbPath: thumbPath,
                 phash: phash,
                 cutoutPath: cutoutPath,
+                sourceStore: sourceStore,
+                sourceUrl: sourceUrl,
+                price: price,
+                currency: currency,
                 wearCount: wearCount,
                 lastWorn: lastWorn,
                 createdAt: createdAt,
@@ -2793,6 +4002,10 @@ class $$ClothingItemsTableTableManager
                 required String thumbPath,
                 Value<String?> phash = const Value.absent(),
                 Value<String?> cutoutPath = const Value.absent(),
+                Value<String?> sourceStore = const Value.absent(),
+                Value<String?> sourceUrl = const Value.absent(),
+                Value<double?> price = const Value.absent(),
+                Value<String?> currency = const Value.absent(),
                 Value<int> wearCount = const Value.absent(),
                 Value<DateTime?> lastWorn = const Value.absent(),
                 required DateTime createdAt,
@@ -2817,6 +4030,10 @@ class $$ClothingItemsTableTableManager
                 thumbPath: thumbPath,
                 phash: phash,
                 cutoutPath: cutoutPath,
+                sourceStore: sourceStore,
+                sourceUrl: sourceUrl,
+                price: price,
+                currency: currency,
                 wearCount: wearCount,
                 lastWorn: lastWorn,
                 createdAt: createdAt,
@@ -2824,46 +4041,94 @@ class $$ClothingItemsTableTableManager
                 deletedAt: deletedAt,
                 rowid: rowid,
               ),
-          withReferenceMapper: (p0) =>
-              p0.map((e) => (e.readTable<$ClothingItemsTable, ClothingItem>(table), $$ClothingItemsTableReferences(db, table, e))).toList(),
-          prefetchHooksCallback: ({outfitItemsRefs = false, wearLogsRefs = false, recentViewsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (outfitItemsRefs) db.outfitItems, if (wearLogsRefs) db.wearLogs, if (recentViewsRefs) db.recentViews],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (outfitItemsRefs)
-                    await $_getPrefetchedDataByColumns<ClothingItem, $ClothingItemsTable, OutfitItem, $OutfitItemsTable>(
-                      currentTable: table,
-                      referencedTable: $$ClothingItemsTableReferences._outfitItemsRefsTable(db),
-                      managerFromTypedResult: (p0) => $$ClothingItemsTableReferences(db, table, p0).outfitItemsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'item_id',
-                      typedResults: items,
-                    ),
-                  if (wearLogsRefs)
-                    await $_getPrefetchedDataByColumns<ClothingItem, $ClothingItemsTable, WearLog, $WearLogsTable>(
-                      currentTable: table,
-                      referencedTable: $$ClothingItemsTableReferences._wearLogsRefsTable(db),
-                      managerFromTypedResult: (p0) => $$ClothingItemsTableReferences(db, table, p0).wearLogsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'item_id',
-                      typedResults: items,
-                    ),
-                  if (recentViewsRefs)
-                    await $_getPrefetchedDataByColumns<ClothingItem, $ClothingItemsTable, RecentView, $RecentViewsTable>(
-                      currentTable: table,
-                      referencedTable: $$ClothingItemsTableReferences._recentViewsRefsTable(db),
-                      managerFromTypedResult: (p0) => $$ClothingItemsTableReferences(db, table, p0).recentViewsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'item_id',
-                      typedResults: items,
-                    ),
-                ];
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ClothingItemsTable, ClothingItem>(table),
+                  $$ClothingItemsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                outfitItemsRefs = false,
+                wearLogsRefs = false,
+                recentViewsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (outfitItemsRefs) db.outfitItems,
+                    if (wearLogsRefs) db.wearLogs,
+                    if (recentViewsRefs) db.recentViews,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (outfitItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ClothingItem,
+                          $ClothingItemsTable,
+                          OutfitItem,
+                          $OutfitItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ClothingItemsTableReferences
+                              ._outfitItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ClothingItemsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).outfitItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'item_id',
+                          typedResults: items,
+                        ),
+                      if (wearLogsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ClothingItem,
+                          $ClothingItemsTable,
+                          WearLog,
+                          $WearLogsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ClothingItemsTableReferences
+                              ._wearLogsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ClothingItemsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).wearLogsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'item_id',
+                          typedResults: items,
+                        ),
+                      if (recentViewsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ClothingItem,
+                          $ClothingItemsTable,
+                          RecentView,
+                          $RecentViewsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ClothingItemsTableReferences
+                              ._recentViewsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ClothingItemsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).recentViewsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'item_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -2880,7 +4145,11 @@ typedef $$ClothingItemsTableProcessedTableManager =
       $$ClothingItemsTableUpdateCompanionBuilder,
       (ClothingItem, $$ClothingItemsTableReferences),
       ClothingItem,
-      PrefetchHooks Function({bool outfitItemsRefs, bool wearLogsRefs, bool recentViewsRefs})
+      PrefetchHooks Function({
+        bool outfitItemsRefs,
+        bool wearLogsRefs,
+        bool recentViewsRefs,
+      })
     >;
 typedef $$OutfitsTableCreateCompanionBuilder = OutfitsCompanion Function({
   required String id,
@@ -2909,31 +4178,51 @@ typedef $$OutfitsTableUpdateCompanionBuilder = OutfitsCompanion Function({
   Value<int> rowid,
 });
 
-final class $$OutfitsTableReferences extends BaseReferences<_$AppDatabase, $OutfitsTable, Outfit> {
+final class $$OutfitsTableReferences
+    extends BaseReferences<_$AppDatabase, $OutfitsTable, Outfit> {
   $$OutfitsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$OutfitItemsTable, List<OutfitItem>> _outfitItemsRefsTable(_$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.outfitItems, aliasName: 'outfits__id__outfit_items__outfit_id');
+  static MultiTypedResultKey<$OutfitItemsTable, List<OutfitItem>>
+  _outfitItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.outfitItems,
+    aliasName: 'outfits__id__outfit_items__outfit_id',
+  );
 
   $$OutfitItemsTableProcessedTableManager get outfitItemsRefs {
-    final manager = $$OutfitItemsTableTableManager($_db, $_db.outfitItems).filter((f) => f.outfitId.id.sqlEquals($_itemColumn<String>('id')!));
+    final manager = $$OutfitItemsTableTableManager(
+      $_db,
+      $_db.outfitItems,
+    ).filter((f) => f.outfitId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_outfitItemsRefsTable($_db));
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
   }
 
-  static MultiTypedResultKey<$CalendarEntriesTable, List<CalendarEntry>> _calendarEntriesRefsTable(_$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.calendarEntries, aliasName: 'outfits__id__calendar_entries__outfit_id');
+  static MultiTypedResultKey<$CalendarEntriesTable, List<CalendarEntry>>
+  _calendarEntriesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.calendarEntries,
+    aliasName: 'outfits__id__calendar_entries__outfit_id',
+  );
 
   $$CalendarEntriesTableProcessedTableManager get calendarEntriesRefs {
-    final manager = $$CalendarEntriesTableTableManager($_db, $_db.calendarEntries).filter((f) => f.outfitId.id.sqlEquals($_itemColumn<String>('id')!));
+    final manager = $$CalendarEntriesTableTableManager(
+      $_db,
+      $_db.calendarEntries,
+    ).filter((f) => f.outfitId.id.sqlEquals($_itemColumn<String>('id')!));
 
-    final cache = $_typedResult.readTableOrNull(_calendarEntriesRefsTable($_db));
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+    final cache = $_typedResult.readTableOrNull(
+      _calendarEntriesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
   }
 }
 
-class $$OutfitsTableFilterComposer extends Composer<_$AppDatabase, $OutfitsTable> {
+class $$OutfitsTableFilterComposer
+    extends Composer<_$AppDatabase, $OutfitsTable> {
   $$OutfitsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2941,62 +4230,109 @@ class $$OutfitsTableFilterComposer extends Composer<_$AppDatabase, $OutfitsTable
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get description => $composableBuilder(column: $table.description, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<int> get occasions => $composableBuilder(column: $table.occasions, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get occasions => $composableBuilder(
+    column: $table.occasions,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<int> get seasons => $composableBuilder(column: $table.seasons, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get seasons => $composableBuilder(
+    column: $table.seasons,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get style => $composableBuilder(column: $table.style, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get style => $composableBuilder(
+    column: $table.style,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<bool> get isFavorite => $composableBuilder(column: $table.isFavorite, builder: (column) => ColumnFilters(column));
+  ColumnFilters<bool> get isFavorite => $composableBuilder(
+    column: $table.isFavorite,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  Expression<bool> outfitItemsRefs(Expression<bool> Function($$OutfitItemsTableFilterComposer f) f) {
+  Expression<bool> outfitItemsRefs(
+    Expression<bool> Function($$OutfitItemsTableFilterComposer f) f,
+  ) {
     final $$OutfitItemsTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.outfitItems,
       getReferencedColumn: (t) => t.outfitId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$OutfitItemsTableFilterComposer(
-        $db: $db,
-        $table: $db.outfitItems,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$OutfitItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.outfitItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return f(composer);
   }
 
-  Expression<bool> calendarEntriesRefs(Expression<bool> Function($$CalendarEntriesTableFilterComposer f) f) {
+  Expression<bool> calendarEntriesRefs(
+    Expression<bool> Function($$CalendarEntriesTableFilterComposer f) f,
+  ) {
     final $$CalendarEntriesTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.calendarEntries,
       getReferencedColumn: (t) => t.outfitId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$CalendarEntriesTableFilterComposer(
-        $db: $db,
-        $table: $db.calendarEntries,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CalendarEntriesTableFilterComposer(
+            $db: $db,
+            $table: $db.calendarEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return f(composer);
   }
 }
 
-class $$OutfitsTableOrderingComposer extends Composer<_$AppDatabase, $OutfitsTable> {
+class $$OutfitsTableOrderingComposer
+    extends Composer<_$AppDatabase, $OutfitsTable> {
   $$OutfitsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3004,28 +4340,59 @@ class $$OutfitsTableOrderingComposer extends Composer<_$AppDatabase, $OutfitsTab
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get description => $composableBuilder(column: $table.description, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<int> get occasions => $composableBuilder(column: $table.occasions, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get occasions => $composableBuilder(
+    column: $table.occasions,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<int> get seasons => $composableBuilder(column: $table.seasons, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get seasons => $composableBuilder(
+    column: $table.seasons,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get style => $composableBuilder(column: $table.style, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get style => $composableBuilder(
+    column: $table.style,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<bool> get isFavorite => $composableBuilder(column: $table.isFavorite, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<bool> get isFavorite => $composableBuilder(
+    column: $table.isFavorite,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
-class $$OutfitsTableAnnotationComposer extends Composer<_$AppDatabase, $OutfitsTable> {
+class $$OutfitsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $OutfitsTable> {
   $$OutfitsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3033,56 +4400,86 @@ class $$OutfitsTableAnnotationComposer extends Composer<_$AppDatabase, $OutfitsT
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get description => $composableBuilder(column: $table.description, builder: (column) => column);
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<int> get occasions => $composableBuilder(column: $table.occasions, builder: (column) => column);
+  GeneratedColumn<int> get occasions =>
+      $composableBuilder(column: $table.occasions, builder: (column) => column);
 
-  GeneratedColumn<int> get seasons => $composableBuilder(column: $table.seasons, builder: (column) => column);
+  GeneratedColumn<int> get seasons =>
+      $composableBuilder(column: $table.seasons, builder: (column) => column);
 
-  GeneratedColumn<String> get style => $composableBuilder(column: $table.style, builder: (column) => column);
+  GeneratedColumn<String> get style =>
+      $composableBuilder(column: $table.style, builder: (column) => column);
 
-  GeneratedColumn<bool> get isFavorite => $composableBuilder(column: $table.isFavorite, builder: (column) => column);
+  GeneratedColumn<bool> get isFavorite => $composableBuilder(
+    column: $table.isFavorite,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
 
-  Expression<T> outfitItemsRefs<T extends Object>(Expression<T> Function($$OutfitItemsTableAnnotationComposer a) f) {
+  Expression<T> outfitItemsRefs<T extends Object>(
+    Expression<T> Function($$OutfitItemsTableAnnotationComposer a) f,
+  ) {
     final $$OutfitItemsTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.outfitItems,
       getReferencedColumn: (t) => t.outfitId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$OutfitItemsTableAnnotationComposer(
-        $db: $db,
-        $table: $db.outfitItems,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$OutfitItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.outfitItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return f(composer);
   }
 
-  Expression<T> calendarEntriesRefs<T extends Object>(Expression<T> Function($$CalendarEntriesTableAnnotationComposer a) f) {
+  Expression<T> calendarEntriesRefs<T extends Object>(
+    Expression<T> Function($$CalendarEntriesTableAnnotationComposer a) f,
+  ) {
     final $$CalendarEntriesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.calendarEntries,
       getReferencedColumn: (t) => t.outfitId,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$CalendarEntriesTableAnnotationComposer(
-        $db: $db,
-        $table: $db.calendarEntries,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CalendarEntriesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.calendarEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return f(composer);
   }
@@ -3101,16 +4498,22 @@ class $$OutfitsTableTableManager
           $$OutfitsTableUpdateCompanionBuilder,
           (Outfit, $$OutfitsTableReferences),
           Outfit,
-          PrefetchHooks Function({bool outfitItemsRefs, bool calendarEntriesRefs})
+          PrefetchHooks Function({
+            bool outfitItemsRefs,
+            bool calendarEntriesRefs,
+          })
         > {
   $$OutfitsTableTableManager(_$AppDatabase db, $OutfitsTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$OutfitsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$OutfitsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$OutfitsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () =>
+              $$OutfitsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$OutfitsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$OutfitsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -3163,36 +4566,69 @@ class $$OutfitsTableTableManager
                 deletedAt: deletedAt,
                 rowid: rowid,
               ),
-          withReferenceMapper: (p0) => p0.map((e) => (e.readTable<$OutfitsTable, Outfit>(table), $$OutfitsTableReferences(db, table, e))).toList(),
-          prefetchHooksCallback: ({outfitItemsRefs = false, calendarEntriesRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (outfitItemsRefs) db.outfitItems, if (calendarEntriesRefs) db.calendarEntries],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (outfitItemsRefs)
-                    await $_getPrefetchedDataByColumns<Outfit, $OutfitsTable, OutfitItem, $OutfitItemsTable>(
-                      currentTable: table,
-                      referencedTable: $$OutfitsTableReferences._outfitItemsRefsTable(db),
-                      managerFromTypedResult: (p0) => $$OutfitsTableReferences(db, table, p0).outfitItemsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'outfit_id',
-                      typedResults: items,
-                    ),
-                  if (calendarEntriesRefs)
-                    await $_getPrefetchedDataByColumns<Outfit, $OutfitsTable, CalendarEntry, $CalendarEntriesTable>(
-                      currentTable: table,
-                      referencedTable: $$OutfitsTableReferences._calendarEntriesRefsTable(db),
-                      managerFromTypedResult: (p0) => $$OutfitsTableReferences(db, table, p0).calendarEntriesRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'outfit_id',
-                      typedResults: items,
-                    ),
-                ];
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$OutfitsTable, Outfit>(table),
+                  $$OutfitsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({outfitItemsRefs = false, calendarEntriesRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (outfitItemsRefs) db.outfitItems,
+                    if (calendarEntriesRefs) db.calendarEntries,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (outfitItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Outfit,
+                          $OutfitsTable,
+                          OutfitItem,
+                          $OutfitItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$OutfitsTableReferences
+                              ._outfitItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$OutfitsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).outfitItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'outfit_id',
+                          typedResults: items,
+                        ),
+                      if (calendarEntriesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Outfit,
+                          $OutfitsTable,
+                          CalendarEntry,
+                          $CalendarEntriesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$OutfitsTableReferences
+                              ._calendarEntriesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$OutfitsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).calendarEntriesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'outfit_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -3211,46 +4647,62 @@ typedef $$OutfitsTableProcessedTableManager =
       Outfit,
       PrefetchHooks Function({bool outfitItemsRefs, bool calendarEntriesRefs})
     >;
-typedef $$OutfitItemsTableCreateCompanionBuilder = OutfitItemsCompanion Function({
-  required String outfitId,
-  required String itemId,
-  Value<int> position,
-  Value<int> rowid,
-});
-typedef $$OutfitItemsTableUpdateCompanionBuilder = OutfitItemsCompanion Function({
-  Value<String> outfitId,
-  Value<String> itemId,
-  Value<int> position,
-  Value<int> rowid,
-});
+typedef $$OutfitItemsTableCreateCompanionBuilder =
+    OutfitItemsCompanion Function({
+      required String outfitId,
+      required String itemId,
+      Value<int> position,
+      Value<int> rowid,
+    });
+typedef $$OutfitItemsTableUpdateCompanionBuilder =
+    OutfitItemsCompanion Function({
+      Value<String> outfitId,
+      Value<String> itemId,
+      Value<int> position,
+      Value<int> rowid,
+    });
 
-final class $$OutfitItemsTableReferences extends BaseReferences<_$AppDatabase, $OutfitItemsTable, OutfitItem> {
+final class $$OutfitItemsTableReferences
+    extends BaseReferences<_$AppDatabase, $OutfitItemsTable, OutfitItem> {
   $$OutfitItemsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $OutfitsTable _outfitIdTable(_$AppDatabase db) => db.outfits.createAlias('outfit_items__outfit_id__outfits__id');
+  static $OutfitsTable _outfitIdTable(_$AppDatabase db) =>
+      db.outfits.createAlias('outfit_items__outfit_id__outfits__id');
 
   $$OutfitsTableProcessedTableManager get outfitId {
     final $_column = $_itemColumn<String>('outfit_id')!;
 
-    final manager = $$OutfitsTableTableManager($_db, $_db.outfits).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$OutfitsTableTableManager(
+      $_db,
+      $_db.outfits,
+    ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_outfitIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
   }
 
-  static $ClothingItemsTable _itemIdTable(_$AppDatabase db) => db.clothingItems.createAlias('outfit_items__item_id__clothing_items__id');
+  static $ClothingItemsTable _itemIdTable(_$AppDatabase db) =>
+      db.clothingItems.createAlias('outfit_items__item_id__clothing_items__id');
 
   $$ClothingItemsTableProcessedTableManager get itemId {
     final $_column = $_itemColumn<String>('item_id')!;
 
-    final manager = $$ClothingItemsTableTableManager($_db, $_db.clothingItems).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$ClothingItemsTableTableManager(
+      $_db,
+      $_db.clothingItems,
+    ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_itemIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
   }
 }
 
-class $$OutfitItemsTableFilterComposer extends Composer<_$AppDatabase, $OutfitItemsTable> {
+class $$OutfitItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $OutfitItemsTable> {
   $$OutfitItemsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3258,7 +4710,10 @@ class $$OutfitItemsTableFilterComposer extends Composer<_$AppDatabase, $OutfitIt
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get position => $composableBuilder(column: $table.position, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
 
   $$OutfitsTableFilterComposer get outfitId {
     final $$OutfitsTableFilterComposer composer = $composerBuilder(
@@ -3266,13 +4721,19 @@ class $$OutfitItemsTableFilterComposer extends Composer<_$AppDatabase, $OutfitIt
       getCurrentColumn: (t) => t.outfitId,
       referencedTable: $db.outfits,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$OutfitsTableFilterComposer(
-        $db: $db,
-        $table: $db.outfits,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$OutfitsTableFilterComposer(
+            $db: $db,
+            $table: $db.outfits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
@@ -3283,19 +4744,26 @@ class $$OutfitItemsTableFilterComposer extends Composer<_$AppDatabase, $OutfitIt
       getCurrentColumn: (t) => t.itemId,
       referencedTable: $db.clothingItems,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$ClothingItemsTableFilterComposer(
-        $db: $db,
-        $table: $db.clothingItems,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClothingItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.clothingItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
 }
 
-class $$OutfitItemsTableOrderingComposer extends Composer<_$AppDatabase, $OutfitItemsTable> {
+class $$OutfitItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $OutfitItemsTable> {
   $$OutfitItemsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3303,7 +4771,10 @@ class $$OutfitItemsTableOrderingComposer extends Composer<_$AppDatabase, $Outfit
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get position => $composableBuilder(column: $table.position, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   $$OutfitsTableOrderingComposer get outfitId {
     final $$OutfitsTableOrderingComposer composer = $composerBuilder(
@@ -3311,13 +4782,19 @@ class $$OutfitItemsTableOrderingComposer extends Composer<_$AppDatabase, $Outfit
       getCurrentColumn: (t) => t.outfitId,
       referencedTable: $db.outfits,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$OutfitsTableOrderingComposer(
-        $db: $db,
-        $table: $db.outfits,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$OutfitsTableOrderingComposer(
+            $db: $db,
+            $table: $db.outfits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
@@ -3328,19 +4805,26 @@ class $$OutfitItemsTableOrderingComposer extends Composer<_$AppDatabase, $Outfit
       getCurrentColumn: (t) => t.itemId,
       referencedTable: $db.clothingItems,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$ClothingItemsTableOrderingComposer(
-        $db: $db,
-        $table: $db.clothingItems,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClothingItemsTableOrderingComposer(
+            $db: $db,
+            $table: $db.clothingItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
 }
 
-class $$OutfitItemsTableAnnotationComposer extends Composer<_$AppDatabase, $OutfitItemsTable> {
+class $$OutfitItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $OutfitItemsTable> {
   $$OutfitItemsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3348,7 +4832,8 @@ class $$OutfitItemsTableAnnotationComposer extends Composer<_$AppDatabase, $Outf
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get position => $composableBuilder(column: $table.position, builder: (column) => column);
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
 
   $$OutfitsTableAnnotationComposer get outfitId {
     final $$OutfitsTableAnnotationComposer composer = $composerBuilder(
@@ -3356,13 +4841,19 @@ class $$OutfitItemsTableAnnotationComposer extends Composer<_$AppDatabase, $Outf
       getCurrentColumn: (t) => t.outfitId,
       referencedTable: $db.outfits,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$OutfitsTableAnnotationComposer(
-        $db: $db,
-        $table: $db.outfits,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$OutfitsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.outfits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
@@ -3373,13 +4864,19 @@ class $$OutfitItemsTableAnnotationComposer extends Composer<_$AppDatabase, $Outf
       getCurrentColumn: (t) => t.itemId,
       referencedTable: $db.clothingItems,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$ClothingItemsTableAnnotationComposer(
-        $db: $db,
-        $table: $db.clothingItems,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClothingItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.clothingItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
@@ -3405,42 +4902,84 @@ class $$OutfitItemsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$OutfitItemsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$OutfitItemsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$OutfitItemsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> outfitId = const Value.absent(),
-            Value<String> itemId = const Value.absent(),
-            Value<int> position = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => OutfitItemsCompanion(outfitId: outfitId, itemId: itemId, position: position, rowid: rowid),
-          createCompanionCallback: ({
-            required String outfitId,
-            required String itemId,
-            Value<int> position = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => OutfitItemsCompanion.insert(outfitId: outfitId, itemId: itemId, position: position, rowid: rowid),
-          withReferenceMapper: (p0) => p0.map((e) => (e.readTable<$OutfitItemsTable, OutfitItem>(table), $$OutfitItemsTableReferences(db, table, e))).toList(),
+          createFilteringComposer: () =>
+              $$OutfitItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$OutfitItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$OutfitItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> outfitId = const Value.absent(),
+                Value<String> itemId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => OutfitItemsCompanion(
+                outfitId: outfitId,
+                itemId: itemId,
+                position: position,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String outfitId,
+                required String itemId,
+                Value<int> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => OutfitItemsCompanion.insert(
+                outfitId: outfitId,
+                itemId: itemId,
+                position: position,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$OutfitItemsTable, OutfitItem>(table),
+                  $$OutfitItemsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
           prefetchHooksCallback: ({outfitId = false, itemId = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
               addJoins:
-                  <T extends TableManagerState<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic>>(state) {
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
                     if (outfitId) {
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.outfitId,
-                        referencedTable: $$OutfitItemsTableReferences._outfitIdTable(db),
-                        referencedColumn: $$OutfitItemsTableReferences._outfitIdTable(db).id,
+                        referencedTable: $$OutfitItemsTableReferences
+                            ._outfitIdTable(db),
+                        referencedColumn: $$OutfitItemsTableReferences
+                            ._outfitIdTable(db)
+                            .id,
                       ) as T;
                     }
                     if (itemId) {
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.itemId,
-                        referencedTable: $$OutfitItemsTableReferences._itemIdTable(db),
-                        referencedColumn: $$OutfitItemsTableReferences._itemIdTable(db).id,
+                        referencedTable: $$OutfitItemsTableReferences
+                            ._itemIdTable(db),
+                        referencedColumn: $$OutfitItemsTableReferences
+                            ._itemIdTable(db)
+                            .id,
                       ) as T;
                     }
 
@@ -3469,37 +5008,52 @@ typedef $$OutfitItemsTableProcessedTableManager =
       OutfitItem,
       PrefetchHooks Function({bool outfitId, bool itemId})
     >;
-typedef $$CalendarEntriesTableCreateCompanionBuilder = CalendarEntriesCompanion Function({
-  required String id,
-  required DateTime date,
-  required String outfitId,
-  Value<bool> worn,
-  Value<int> rowid,
-});
-typedef $$CalendarEntriesTableUpdateCompanionBuilder = CalendarEntriesCompanion Function({
-  Value<String> id,
-  Value<DateTime> date,
-  Value<String> outfitId,
-  Value<bool> worn,
-  Value<int> rowid,
-});
+typedef $$CalendarEntriesTableCreateCompanionBuilder =
+    CalendarEntriesCompanion Function({
+      required String id,
+      required DateTime date,
+      required String outfitId,
+      Value<bool> worn,
+      Value<int> rowid,
+    });
+typedef $$CalendarEntriesTableUpdateCompanionBuilder =
+    CalendarEntriesCompanion Function({
+      Value<String> id,
+      Value<DateTime> date,
+      Value<String> outfitId,
+      Value<bool> worn,
+      Value<int> rowid,
+    });
 
-final class $$CalendarEntriesTableReferences extends BaseReferences<_$AppDatabase, $CalendarEntriesTable, CalendarEntry> {
-  $$CalendarEntriesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+final class $$CalendarEntriesTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $CalendarEntriesTable, CalendarEntry> {
+  $$CalendarEntriesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
 
-  static $OutfitsTable _outfitIdTable(_$AppDatabase db) => db.outfits.createAlias('calendar_entries__outfit_id__outfits__id');
+  static $OutfitsTable _outfitIdTable(_$AppDatabase db) =>
+      db.outfits.createAlias('calendar_entries__outfit_id__outfits__id');
 
   $$OutfitsTableProcessedTableManager get outfitId {
     final $_column = $_itemColumn<String>('outfit_id')!;
 
-    final manager = $$OutfitsTableTableManager($_db, $_db.outfits).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$OutfitsTableTableManager(
+      $_db,
+      $_db.outfits,
+    ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_outfitIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
   }
 }
 
-class $$CalendarEntriesTableFilterComposer extends Composer<_$AppDatabase, $CalendarEntriesTable> {
+class $$CalendarEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $CalendarEntriesTable> {
   $$CalendarEntriesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3507,11 +5061,20 @@ class $$CalendarEntriesTableFilterComposer extends Composer<_$AppDatabase, $Cale
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get date => $composableBuilder(column: $table.date, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<bool> get worn => $composableBuilder(column: $table.worn, builder: (column) => ColumnFilters(column));
+  ColumnFilters<bool> get worn => $composableBuilder(
+    column: $table.worn,
+    builder: (column) => ColumnFilters(column),
+  );
 
   $$OutfitsTableFilterComposer get outfitId {
     final $$OutfitsTableFilterComposer composer = $composerBuilder(
@@ -3519,19 +5082,26 @@ class $$CalendarEntriesTableFilterComposer extends Composer<_$AppDatabase, $Cale
       getCurrentColumn: (t) => t.outfitId,
       referencedTable: $db.outfits,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$OutfitsTableFilterComposer(
-        $db: $db,
-        $table: $db.outfits,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$OutfitsTableFilterComposer(
+            $db: $db,
+            $table: $db.outfits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
 }
 
-class $$CalendarEntriesTableOrderingComposer extends Composer<_$AppDatabase, $CalendarEntriesTable> {
+class $$CalendarEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CalendarEntriesTable> {
   $$CalendarEntriesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3539,11 +5109,20 @@ class $$CalendarEntriesTableOrderingComposer extends Composer<_$AppDatabase, $Ca
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get date => $composableBuilder(column: $table.date, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<bool> get worn => $composableBuilder(column: $table.worn, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<bool> get worn => $composableBuilder(
+    column: $table.worn,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   $$OutfitsTableOrderingComposer get outfitId {
     final $$OutfitsTableOrderingComposer composer = $composerBuilder(
@@ -3551,19 +5130,26 @@ class $$CalendarEntriesTableOrderingComposer extends Composer<_$AppDatabase, $Ca
       getCurrentColumn: (t) => t.outfitId,
       referencedTable: $db.outfits,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$OutfitsTableOrderingComposer(
-        $db: $db,
-        $table: $db.outfits,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$OutfitsTableOrderingComposer(
+            $db: $db,
+            $table: $db.outfits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
 }
 
-class $$CalendarEntriesTableAnnotationComposer extends Composer<_$AppDatabase, $CalendarEntriesTable> {
+class $$CalendarEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CalendarEntriesTable> {
   $$CalendarEntriesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3571,11 +5157,14 @@ class $$CalendarEntriesTableAnnotationComposer extends Composer<_$AppDatabase, $
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get date => $composableBuilder(column: $table.date, builder: (column) => column);
+  GeneratedColumn<DateTime> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
 
-  GeneratedColumn<bool> get worn => $composableBuilder(column: $table.worn, builder: (column) => column);
+  GeneratedColumn<bool> get worn =>
+      $composableBuilder(column: $table.worn, builder: (column) => column);
 
   $$OutfitsTableAnnotationComposer get outfitId {
     final $$OutfitsTableAnnotationComposer composer = $composerBuilder(
@@ -3583,13 +5172,19 @@ class $$CalendarEntriesTableAnnotationComposer extends Composer<_$AppDatabase, $
       getCurrentColumn: (t) => t.outfitId,
       referencedTable: $db.outfits,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$OutfitsTableAnnotationComposer(
-        $db: $db,
-        $table: $db.outfits,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$OutfitsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.outfits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
@@ -3610,42 +5205,84 @@ class $$CalendarEntriesTableTableManager
           CalendarEntry,
           PrefetchHooks Function({bool outfitId})
         > {
-  $$CalendarEntriesTableTableManager(_$AppDatabase db, $CalendarEntriesTable table)
-    : super(
+  $$CalendarEntriesTableTableManager(
+    _$AppDatabase db,
+    $CalendarEntriesTable table,
+  ) : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$CalendarEntriesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$CalendarEntriesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$CalendarEntriesTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> id = const Value.absent(),
-            Value<DateTime> date = const Value.absent(),
-            Value<String> outfitId = const Value.absent(),
-            Value<bool> worn = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => CalendarEntriesCompanion(id: id, date: date, outfitId: outfitId, worn: worn, rowid: rowid),
-          createCompanionCallback: ({
-            required String id,
-            required DateTime date,
-            required String outfitId,
-            Value<bool> worn = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => CalendarEntriesCompanion.insert(id: id, date: date, outfitId: outfitId, worn: worn, rowid: rowid),
-          withReferenceMapper: (p0) =>
-              p0.map((e) => (e.readTable<$CalendarEntriesTable, CalendarEntry>(table), $$CalendarEntriesTableReferences(db, table, e))).toList(),
+          createFilteringComposer: () =>
+              $$CalendarEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CalendarEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CalendarEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> date = const Value.absent(),
+                Value<String> outfitId = const Value.absent(),
+                Value<bool> worn = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CalendarEntriesCompanion(
+                id: id,
+                date: date,
+                outfitId: outfitId,
+                worn: worn,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime date,
+                required String outfitId,
+                Value<bool> worn = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CalendarEntriesCompanion.insert(
+                id: id,
+                date: date,
+                outfitId: outfitId,
+                worn: worn,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CalendarEntriesTable, CalendarEntry>(table),
+                  $$CalendarEntriesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
           prefetchHooksCallback: ({outfitId = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
               addJoins:
-                  <T extends TableManagerState<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic>>(state) {
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
                     if (outfitId) {
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.outfitId,
-                        referencedTable: $$CalendarEntriesTableReferences._outfitIdTable(db),
-                        referencedColumn: $$CalendarEntriesTableReferences._outfitIdTable(db).id,
+                        referencedTable: $$CalendarEntriesTableReferences
+                            ._outfitIdTable(db),
+                        referencedColumn: $$CalendarEntriesTableReferences
+                            ._outfitIdTable(db)
+                            .id,
                       ) as T;
                     }
 
@@ -3689,22 +5326,30 @@ typedef $$WearLogsTableUpdateCompanionBuilder = WearLogsCompanion Function({
   Value<DateTime> date,
 });
 
-final class $$WearLogsTableReferences extends BaseReferences<_$AppDatabase, $WearLogsTable, WearLog> {
+final class $$WearLogsTableReferences
+    extends BaseReferences<_$AppDatabase, $WearLogsTable, WearLog> {
   $$WearLogsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $ClothingItemsTable _itemIdTable(_$AppDatabase db) => db.clothingItems.createAlias('wear_logs__item_id__clothing_items__id');
+  static $ClothingItemsTable _itemIdTable(_$AppDatabase db) =>
+      db.clothingItems.createAlias('wear_logs__item_id__clothing_items__id');
 
   $$ClothingItemsTableProcessedTableManager get itemId {
     final $_column = $_itemColumn<String>('item_id')!;
 
-    final manager = $$ClothingItemsTableTableManager($_db, $_db.clothingItems).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$ClothingItemsTableTableManager(
+      $_db,
+      $_db.clothingItems,
+    ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_itemIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
   }
 }
 
-class $$WearLogsTableFilterComposer extends Composer<_$AppDatabase, $WearLogsTable> {
+class $$WearLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $WearLogsTable> {
   $$WearLogsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3712,13 +5357,25 @@ class $$WearLogsTableFilterComposer extends Composer<_$AppDatabase, $WearLogsTab
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get outfitId => $composableBuilder(column: $table.outfitId, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get outfitId => $composableBuilder(
+    column: $table.outfitId,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<String> get calendarEntryId => $composableBuilder(column: $table.calendarEntryId, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get calendarEntryId => $composableBuilder(
+    column: $table.calendarEntryId,
+    builder: (column) => ColumnFilters(column),
+  );
 
-  ColumnFilters<DateTime> get date => $composableBuilder(column: $table.date, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
 
   $$ClothingItemsTableFilterComposer get itemId {
     final $$ClothingItemsTableFilterComposer composer = $composerBuilder(
@@ -3726,19 +5383,26 @@ class $$WearLogsTableFilterComposer extends Composer<_$AppDatabase, $WearLogsTab
       getCurrentColumn: (t) => t.itemId,
       referencedTable: $db.clothingItems,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$ClothingItemsTableFilterComposer(
-        $db: $db,
-        $table: $db.clothingItems,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClothingItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.clothingItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
 }
 
-class $$WearLogsTableOrderingComposer extends Composer<_$AppDatabase, $WearLogsTable> {
+class $$WearLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WearLogsTable> {
   $$WearLogsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3746,13 +5410,25 @@ class $$WearLogsTableOrderingComposer extends Composer<_$AppDatabase, $WearLogsT
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get outfitId => $composableBuilder(column: $table.outfitId, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get outfitId => $composableBuilder(
+    column: $table.outfitId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<String> get calendarEntryId => $composableBuilder(column: $table.calendarEntryId, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get calendarEntryId => $composableBuilder(
+    column: $table.calendarEntryId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
-  ColumnOrderings<DateTime> get date => $composableBuilder(column: $table.date, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   $$ClothingItemsTableOrderingComposer get itemId {
     final $$ClothingItemsTableOrderingComposer composer = $composerBuilder(
@@ -3760,19 +5436,26 @@ class $$WearLogsTableOrderingComposer extends Composer<_$AppDatabase, $WearLogsT
       getCurrentColumn: (t) => t.itemId,
       referencedTable: $db.clothingItems,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$ClothingItemsTableOrderingComposer(
-        $db: $db,
-        $table: $db.clothingItems,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClothingItemsTableOrderingComposer(
+            $db: $db,
+            $table: $db.clothingItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
 }
 
-class $$WearLogsTableAnnotationComposer extends Composer<_$AppDatabase, $WearLogsTable> {
+class $$WearLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WearLogsTable> {
   $$WearLogsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3780,13 +5463,19 @@ class $$WearLogsTableAnnotationComposer extends Composer<_$AppDatabase, $WearLog
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get outfitId => $composableBuilder(column: $table.outfitId, builder: (column) => column);
+  GeneratedColumn<String> get outfitId =>
+      $composableBuilder(column: $table.outfitId, builder: (column) => column);
 
-  GeneratedColumn<String> get calendarEntryId => $composableBuilder(column: $table.calendarEntryId, builder: (column) => column);
+  GeneratedColumn<String> get calendarEntryId => $composableBuilder(
+    column: $table.calendarEntryId,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<DateTime> get date => $composableBuilder(column: $table.date, builder: (column) => column);
+  GeneratedColumn<DateTime> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
 
   $$ClothingItemsTableAnnotationComposer get itemId {
     final $$ClothingItemsTableAnnotationComposer composer = $composerBuilder(
@@ -3794,13 +5483,19 @@ class $$WearLogsTableAnnotationComposer extends Composer<_$AppDatabase, $WearLog
       getCurrentColumn: (t) => t.itemId,
       referencedTable: $db.clothingItems,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$ClothingItemsTableAnnotationComposer(
-        $db: $db,
-        $table: $db.clothingItems,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClothingItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.clothingItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
@@ -3826,36 +5521,78 @@ class $$WearLogsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$WearLogsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$WearLogsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$WearLogsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<int> id = const Value.absent(),
-            Value<String> itemId = const Value.absent(),
-            Value<String?> outfitId = const Value.absent(),
-            Value<String?> calendarEntryId = const Value.absent(),
-            Value<DateTime> date = const Value.absent(),
-          }) => WearLogsCompanion(id: id, itemId: itemId, outfitId: outfitId, calendarEntryId: calendarEntryId, date: date),
-          createCompanionCallback: ({
-            Value<int> id = const Value.absent(),
-            required String itemId,
-            Value<String?> outfitId = const Value.absent(),
-            Value<String?> calendarEntryId = const Value.absent(),
-            required DateTime date,
-          }) => WearLogsCompanion.insert(id: id, itemId: itemId, outfitId: outfitId, calendarEntryId: calendarEntryId, date: date),
-          withReferenceMapper: (p0) => p0.map((e) => (e.readTable<$WearLogsTable, WearLog>(table), $$WearLogsTableReferences(db, table, e))).toList(),
+          createFilteringComposer: () =>
+              $$WearLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WearLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WearLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> itemId = const Value.absent(),
+                Value<String?> outfitId = const Value.absent(),
+                Value<String?> calendarEntryId = const Value.absent(),
+                Value<DateTime> date = const Value.absent(),
+              }) => WearLogsCompanion(
+                id: id,
+                itemId: itemId,
+                outfitId: outfitId,
+                calendarEntryId: calendarEntryId,
+                date: date,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String itemId,
+                Value<String?> outfitId = const Value.absent(),
+                Value<String?> calendarEntryId = const Value.absent(),
+                required DateTime date,
+              }) => WearLogsCompanion.insert(
+                id: id,
+                itemId: itemId,
+                outfitId: outfitId,
+                calendarEntryId: calendarEntryId,
+                date: date,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WearLogsTable, WearLog>(table),
+                  $$WearLogsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
           prefetchHooksCallback: ({itemId = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
               addJoins:
-                  <T extends TableManagerState<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic>>(state) {
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
                     if (itemId) {
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.itemId,
-                        referencedTable: $$WearLogsTableReferences._itemIdTable(db),
-                        referencedColumn: $$WearLogsTableReferences._itemIdTable(db).id,
+                        referencedTable: $$WearLogsTableReferences._itemIdTable(
+                          db,
+                        ),
+                        referencedColumn: $$WearLogsTableReferences
+                            ._itemIdTable(db)
+                            .id,
                       ) as T;
                     }
 
@@ -3884,25 +5621,43 @@ typedef $$WearLogsTableProcessedTableManager =
       WearLog,
       PrefetchHooks Function({bool itemId})
     >;
-typedef $$RecentViewsTableCreateCompanionBuilder = RecentViewsCompanion Function({required String itemId, required DateTime viewedAt, Value<int> rowid});
-typedef $$RecentViewsTableUpdateCompanionBuilder = RecentViewsCompanion Function({Value<String> itemId, Value<DateTime> viewedAt, Value<int> rowid});
+typedef $$RecentViewsTableCreateCompanionBuilder =
+    RecentViewsCompanion Function({
+      required String itemId,
+      required DateTime viewedAt,
+      Value<int> rowid,
+    });
+typedef $$RecentViewsTableUpdateCompanionBuilder =
+    RecentViewsCompanion Function({
+      Value<String> itemId,
+      Value<DateTime> viewedAt,
+      Value<int> rowid,
+    });
 
-final class $$RecentViewsTableReferences extends BaseReferences<_$AppDatabase, $RecentViewsTable, RecentView> {
+final class $$RecentViewsTableReferences
+    extends BaseReferences<_$AppDatabase, $RecentViewsTable, RecentView> {
   $$RecentViewsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $ClothingItemsTable _itemIdTable(_$AppDatabase db) => db.clothingItems.createAlias('recent_views__item_id__clothing_items__id');
+  static $ClothingItemsTable _itemIdTable(_$AppDatabase db) =>
+      db.clothingItems.createAlias('recent_views__item_id__clothing_items__id');
 
   $$ClothingItemsTableProcessedTableManager get itemId {
     final $_column = $_itemColumn<String>('item_id')!;
 
-    final manager = $$ClothingItemsTableTableManager($_db, $_db.clothingItems).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$ClothingItemsTableTableManager(
+      $_db,
+      $_db.clothingItems,
+    ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_itemIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
   }
 }
 
-class $$RecentViewsTableFilterComposer extends Composer<_$AppDatabase, $RecentViewsTable> {
+class $$RecentViewsTableFilterComposer
+    extends Composer<_$AppDatabase, $RecentViewsTable> {
   $$RecentViewsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3910,7 +5665,10 @@ class $$RecentViewsTableFilterComposer extends Composer<_$AppDatabase, $RecentVi
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<DateTime> get viewedAt => $composableBuilder(column: $table.viewedAt, builder: (column) => ColumnFilters(column));
+  ColumnFilters<DateTime> get viewedAt => $composableBuilder(
+    column: $table.viewedAt,
+    builder: (column) => ColumnFilters(column),
+  );
 
   $$ClothingItemsTableFilterComposer get itemId {
     final $$ClothingItemsTableFilterComposer composer = $composerBuilder(
@@ -3918,19 +5676,26 @@ class $$RecentViewsTableFilterComposer extends Composer<_$AppDatabase, $RecentVi
       getCurrentColumn: (t) => t.itemId,
       referencedTable: $db.clothingItems,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$ClothingItemsTableFilterComposer(
-        $db: $db,
-        $table: $db.clothingItems,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClothingItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.clothingItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
 }
 
-class $$RecentViewsTableOrderingComposer extends Composer<_$AppDatabase, $RecentViewsTable> {
+class $$RecentViewsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RecentViewsTable> {
   $$RecentViewsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3938,7 +5703,10 @@ class $$RecentViewsTableOrderingComposer extends Composer<_$AppDatabase, $Recent
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<DateTime> get viewedAt => $composableBuilder(column: $table.viewedAt, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<DateTime> get viewedAt => $composableBuilder(
+    column: $table.viewedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   $$ClothingItemsTableOrderingComposer get itemId {
     final $$ClothingItemsTableOrderingComposer composer = $composerBuilder(
@@ -3946,19 +5714,26 @@ class $$RecentViewsTableOrderingComposer extends Composer<_$AppDatabase, $Recent
       getCurrentColumn: (t) => t.itemId,
       referencedTable: $db.clothingItems,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$ClothingItemsTableOrderingComposer(
-        $db: $db,
-        $table: $db.clothingItems,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClothingItemsTableOrderingComposer(
+            $db: $db,
+            $table: $db.clothingItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
 }
 
-class $$RecentViewsTableAnnotationComposer extends Composer<_$AppDatabase, $RecentViewsTable> {
+class $$RecentViewsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RecentViewsTable> {
   $$RecentViewsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3966,7 +5741,8 @@ class $$RecentViewsTableAnnotationComposer extends Composer<_$AppDatabase, $Rece
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<DateTime> get viewedAt => $composableBuilder(column: $table.viewedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get viewedAt =>
+      $composableBuilder(column: $table.viewedAt, builder: (column) => column);
 
   $$ClothingItemsTableAnnotationComposer get itemId {
     final $$ClothingItemsTableAnnotationComposer composer = $composerBuilder(
@@ -3974,13 +5750,19 @@ class $$RecentViewsTableAnnotationComposer extends Composer<_$AppDatabase, $Rece
       getCurrentColumn: (t) => t.itemId,
       referencedTable: $db.clothingItems,
       getReferencedColumn: (t) => t.id,
-      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) => $$ClothingItemsTableAnnotationComposer(
-        $db: $db,
-        $table: $db.clothingItems,
-        $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-        joinBuilder: joinBuilder,
-        $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
-      ),
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClothingItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.clothingItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
     );
     return composer;
   }
@@ -4006,29 +5788,69 @@ class $$RecentViewsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () => $$RecentViewsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () => $$RecentViewsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () => $$RecentViewsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> itemId = const Value.absent(),
-            Value<DateTime> viewedAt = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => RecentViewsCompanion(itemId: itemId, viewedAt: viewedAt, rowid: rowid),
-          createCompanionCallback: ({required String itemId, required DateTime viewedAt, Value<int> rowid = const Value.absent()}) =>
-              RecentViewsCompanion.insert(itemId: itemId, viewedAt: viewedAt, rowid: rowid),
-          withReferenceMapper: (p0) => p0.map((e) => (e.readTable<$RecentViewsTable, RecentView>(table), $$RecentViewsTableReferences(db, table, e))).toList(),
+          createFilteringComposer: () =>
+              $$RecentViewsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RecentViewsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RecentViewsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> itemId = const Value.absent(),
+                Value<DateTime> viewedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecentViewsCompanion(
+                itemId: itemId,
+                viewedAt: viewedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String itemId,
+                required DateTime viewedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => RecentViewsCompanion.insert(
+                itemId: itemId,
+                viewedAt: viewedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RecentViewsTable, RecentView>(table),
+                  $$RecentViewsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
           prefetchHooksCallback: ({itemId = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
               addJoins:
-                  <T extends TableManagerState<dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic, dynamic>>(state) {
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
                     if (itemId) {
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.itemId,
-                        referencedTable: $$RecentViewsTableReferences._itemIdTable(db),
-                        referencedColumn: $$RecentViewsTableReferences._itemIdTable(db).id,
+                        referencedTable: $$RecentViewsTableReferences
+                            ._itemIdTable(db),
+                        referencedColumn: $$RecentViewsTableReferences
+                            ._itemIdTable(db)
+                            .id,
                       ) as T;
                     }
 
@@ -4061,10 +5883,16 @@ typedef $$RecentViewsTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
-  $$ClothingItemsTableTableManager get clothingItems => $$ClothingItemsTableTableManager(_db, _db.clothingItems);
-  $$OutfitsTableTableManager get outfits => $$OutfitsTableTableManager(_db, _db.outfits);
-  $$OutfitItemsTableTableManager get outfitItems => $$OutfitItemsTableTableManager(_db, _db.outfitItems);
-  $$CalendarEntriesTableTableManager get calendarEntries => $$CalendarEntriesTableTableManager(_db, _db.calendarEntries);
-  $$WearLogsTableTableManager get wearLogs => $$WearLogsTableTableManager(_db, _db.wearLogs);
-  $$RecentViewsTableTableManager get recentViews => $$RecentViewsTableTableManager(_db, _db.recentViews);
+  $$ClothingItemsTableTableManager get clothingItems =>
+      $$ClothingItemsTableTableManager(_db, _db.clothingItems);
+  $$OutfitsTableTableManager get outfits =>
+      $$OutfitsTableTableManager(_db, _db.outfits);
+  $$OutfitItemsTableTableManager get outfitItems =>
+      $$OutfitItemsTableTableManager(_db, _db.outfitItems);
+  $$CalendarEntriesTableTableManager get calendarEntries =>
+      $$CalendarEntriesTableTableManager(_db, _db.calendarEntries);
+  $$WearLogsTableTableManager get wearLogs =>
+      $$WearLogsTableTableManager(_db, _db.wearLogs);
+  $$RecentViewsTableTableManager get recentViews =>
+      $$RecentViewsTableTableManager(_db, _db.recentViews);
 }

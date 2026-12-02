@@ -5,6 +5,8 @@ Flutter · Android · offline-first · no backend · no paid APIs.
 ## Status: v1.0 built
 See `docs/ARCHITECTURE.md` (plan) and `docs/RELEASE.md` (signing, AdMob, Play Console).
 
+Product docs: `docs/01_PRD.md` → `02_TRD.md` → `03_APP_FLOW.md` → `04_UI_UX_DESIGN_BRIEF.md` → `05_BACKEND_SCHEMA.md` (data and permissions).
+
 ## Run
 ```powershell
 cd D:\Outfitly

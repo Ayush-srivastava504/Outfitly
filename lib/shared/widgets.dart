@@ -145,6 +145,11 @@ String friendlyError(Object error) {
   }
   if (s.contains('timeout') || s.contains('timed out')) return 'That took too long. Please try again.';
   if (s.contains('invalid login') || s.contains('invalid credentials')) return "That email and password don't match.";
+  if (s.contains('already registered') || s.contains('already been registered') || s.contains('email_exists')) {
+    return 'That email already has an account. Sign in instead.';
+  }
+  if (s.contains('anonymous sign-ins are disabled')) return 'Guest mode is switched off right now. Sign in with Google or email.';
+  if (s.contains('provider is not enabled') || s.contains('unsupported provider')) return 'This sign-in method is not switched on yet. Try email instead.';
   if (s.contains('email not confirmed')) return 'Please confirm your email first. Check your inbox.';
   if (s.contains('rate limit') || s.contains('too many')) return 'Too many attempts. Wait a minute and try again.';
   if (s.contains('permission') || s.contains('denied')) return "Outfitly doesn't have permission to do that.";

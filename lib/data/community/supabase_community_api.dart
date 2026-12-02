@@ -1,3 +1,4 @@
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
@@ -10,7 +11,7 @@ class SupabaseCommunityApi implements CommunityApi {
   final SupabaseClient client;
   static const bucket = 'wardrobe';
   static const _uuid = Uuid();
-  static const _postSelect = '*, profiles!inner(username, display_name)';
+  static const _postSelect = '*, profiles!posts_owner_fkey!inner(username, display_name)';
 
   static Future<SupabaseCommunityApi> initialize() async {
     await Supabase.initialize(url: CommunityConfig.url, publishableKey: CommunityConfig.anonKey);
@@ -54,12 +55,112 @@ class SupabaseCommunityApi implements CommunityApi {
   Future<void> sendPasswordReset(String email) => _guard(() => client.auth.resetPasswordForEmail(email.trim()));
 
   @override
-  Future<void> signOut() => client.auth.signOut();
+  Future<void> signOut() async {
+    await client.auth.signOut();
+    if (_googleReady) {
+      try {
+        await GoogleSignIn.instance.signOut();
+      } catch (_) {}
+    }
+  }
+
+  // ───────────── Account ─────────────
+
+  static AuthInfo? _info(User? u) {
+    if (u == null) return null;
+    final meta = u.userMetadata ?? const {};
+    final provider = u.isAnonymous ? null : (u.appMetadata['provider'] as String?);
+    return AuthInfo(
+      uid: u.id,
+      isGuest: u.isAnonymous,
+      email: u.email == null || u.email!.isEmpty ? null : u.email,
+      name: (meta['full_name'] ?? meta['name']) as String?,
+      provider: provider,
+    );
+  }
+
+  @override
+  AuthInfo? get currentAuth => _info(client.auth.currentUser);
+
+  @override
+  Stream<AuthInfo?> get authChanges => client.auth.onAuthStateChange.map((s) => _info(s.session?.user ?? client.auth.currentUser));
+
+  bool _googleReady = false;
+
+  Future<String> _googleIdToken() async {
+    final g = GoogleSignIn.instance;
+    if (!_googleReady) {
+      await g.initialize(serverClientId: CommunityConfig.googleWebClientId);
+      _googleReady = true;
+    }
+    try {
+      final account = await g.authenticate();
+      final token = account.authentication.idToken;
+      if (token == null) throw CommunityException('Google did not return a sign-in token. Please try again.');
+      return token;
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) throw const SignInCancelled();
+      throw CommunityException('Google sign-in failed (${e.code.name}). Check your connection and try again.');
+    }
+  }
+
+  @override
+  Future<void> signInWithGoogle() async {
+    final token = await _googleIdToken();
+    await _guard(() async {
+      final me = client.auth.currentUser;
+      if (me != null && me.isAnonymous) {
+        try {
+          await client.auth.linkIdentityWithIdToken(provider: OAuthProvider.google, idToken: token);
+          await client.auth.refreshSession();
+          return;
+        } on AuthException catch (e) {
+          // That Google account already has an Outfitly account → just sign in to it.
+          if (!(e.code?.contains('identity_already_exists') ?? false) && !(e.code?.contains('already') ?? false)) rethrow;
+        }
+      }
+      await client.auth.signInWithIdToken(provider: OAuthProvider.google, idToken: token);
+    });
+  }
+
+  @override
+  Future<void> continueAsGuest() => _guard(() async {
+    if (client.auth.currentUser != null) return;
+    await client.auth.signInAnonymously();
+  });
+
+  @override
+  Future<void> upgradeGuestWithEmail(String email, String password) =>
+      _guard(() => client.auth.updateUser(UserAttributes(email: email.trim(), password: password)));
+
+  // ───────────── Stores + analytics ─────────────
+
+  @override
+  Future<List<StoreRow>> stores() => _guard(() async {
+    final rows = await client.from('stores').select().eq('enabled', true).order('sort_order');
+    return [for (final r in rows) StoreRow.fromJson(r)];
+  });
+
+  @override
+  Future<void> setAnalyticsConsent(bool consent) => _guard(() async {
+    final me = currentUserId;
+    if (me == null) return;
+    await client.from('profiles').update({'analytics_consent': consent, 'consent_updated_at': DateTime.now().toUtc().toIso8601String()}).eq('id', me);
+  });
+
+  @override
+  Future<void> sendEvents(List<Map<String, dynamic>> events) => _guard(() async {
+    final me = currentUserId;
+    if (me == null || events.isEmpty) return;
+    await client.from('analytics_events').insert([for (final e in events) {...e, 'user_id': me}]);
+  });
 
   @override
   Future<CommunityProfile?> myProfile() async {
     final id = currentUserId;
-    return id == null ? null : profile(id);
+    if (id == null) return null;
+    final p = await profile(id);
+    return (p == null || p.username.isEmpty) ? null : p;
   }
 
   @override

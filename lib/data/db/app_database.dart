@@ -25,6 +25,12 @@ class ClothingItems extends Table {
 
   /// Background-removed PNG used by the try-on avatar (schema v2). Relative path.
   TextColumn get cutoutPath => text().nullable()();
+
+  /// Store import (schema v3): where the item came from and what it cost.
+  TextColumn get sourceStore => text().nullable()();
+  TextColumn get sourceUrl => text().nullable()();
+  RealColumn get price => real().nullable()();
+  TextColumn get currency => text().nullable()();
   IntColumn get wearCount => integer().withDefault(const Constant(0))();
   DateTimeColumn get lastWorn => dateTime().nullable()();
   DateTimeColumn get createdAt => dateTime()();
@@ -100,7 +106,7 @@ class AppDatabase extends _$AppDatabase {
   static QueryExecutor _open() => driftDatabase(name: 'outfitly');
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -113,6 +119,12 @@ class AppDatabase extends _$AppDatabase {
     },
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.addColumn(clothingItems, clothingItems.cutoutPath);
+      if (from < 3) {
+        await m.addColumn(clothingItems, clothingItems.sourceStore);
+        await m.addColumn(clothingItems, clothingItems.sourceUrl);
+        await m.addColumn(clothingItems, clothingItems.price);
+        await m.addColumn(clothingItems, clothingItems.currency);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

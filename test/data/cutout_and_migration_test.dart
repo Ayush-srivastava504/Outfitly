@@ -108,6 +108,10 @@ void main() {
       await db.close();
       final raw = sqlite.sqlite3.open(file.path)
         ..execute('ALTER TABLE clothing_items DROP COLUMN cutout_path')
+        ..execute('ALTER TABLE clothing_items DROP COLUMN source_store')
+        ..execute('ALTER TABLE clothing_items DROP COLUMN source_url')
+        ..execute('ALTER TABLE clothing_items DROP COLUMN price')
+        ..execute('ALTER TABLE clothing_items DROP COLUMN currency')
         ..execute(
           "INSERT INTO clothing_items (id, name, category, color_hex, color_name, image_path, thumb_path, created_at, updated_at) "
           "VALUES ('old', 'Old shirt', 'tops', '#000000', 'Black', 'i.jpg', 't.jpg', 0, 0)",
@@ -121,6 +125,36 @@ void main() {
       expect(row.cutoutPath, isNull);
       final cols = await db.customSelect("SELECT name FROM pragma_table_info('clothing_items')").get();
       expect(cols.map((c) => c.read<String>('name')), contains('cutout_path'));
+      await db.close();
+    } finally {
+      dir.deleteSync(recursive: true);
+    }
+  });
+
+  test('schema v2 → v3 migration adds store-import columns', () async {
+    final dir = Directory.systemTemp.createTempSync('outfitly_migrate3');
+    final file = File(p.join(dir.path, 'db.sqlite'));
+    try {
+      var db = AppDatabase(NativeDatabase(file));
+      await db.customSelect('select 1').get();
+      await db.close();
+      final raw = sqlite.sqlite3.open(file.path);
+      for (final c in ['source_store', 'source_url', 'price', 'currency']) {
+        raw.execute('ALTER TABLE clothing_items DROP COLUMN $c');
+      }
+      raw
+        ..execute(
+          "INSERT INTO clothing_items (id, name, category, color_hex, color_name, image_path, thumb_path, created_at, updated_at) "
+          "VALUES ('v2', 'Linen shirt', 'tops', '#FFFFFF', 'White', 'i.jpg', 't.jpg', 0, 0)",
+        )
+        ..execute('PRAGMA user_version = 2');
+      raw.dispose();
+
+      db = AppDatabase(NativeDatabase(file));
+      final row = await (db.select(db.clothingItems)..where((t) => t.id.equals('v2'))).getSingle();
+      expect(row.name, 'Linen shirt');
+      expect(row.sourceStore, isNull);
+      expect(row.price, isNull);
       await db.close();
     } finally {
       dir.deleteSync(recursive: true);

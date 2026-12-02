@@ -34,7 +34,7 @@ void main() {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.625;
     addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({'onboardingDone': true});
+    SharedPreferences.setMockInitialValues({'onboardingDone': true, 'authStepDone': true});
     final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(
       ProviderScope(
@@ -58,20 +58,16 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('sign-up requires guidelines, then profile setup, then feed', (tester) async {
+  testWidgets('signed-out user joins: Google sign-in, profile with guidelines, then feed', (tester) async {
     final api = FakeCommunityApi();
     api.seedPost(uid: 'u-other', username: 'maya', title: 'Linen shirt');
     await pump(tester, api);
     expect(find.text('Join the Outfitly community'), findsOneWidget);
 
-    await tester.enterText(find.widgetWithText(TextFormField, 'Email'), 'me@test.dev');
-    await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'supersecret');
     await tapVisible(tester, find.text('Create account'));
     await settle(tester);
-    expect(find.text('Please accept the community guidelines.'), findsOneWidget);
-
-    await tapVisible(tester, find.byType(Checkbox));
-    await tapVisible(tester, find.text('Create account'));
+    expect(find.text('Continue with email'), findsNothing, reason: 'email sign-in removed');
+    await tapVisible(tester, find.text('Continue with Google'));
     await settle(tester);
     expect(find.text('Create your profile'), findsOneWidget);
 
@@ -84,21 +80,32 @@ void main() {
     await tester.enterText(find.widgetWithText(TextFormField, 'Username'), 'me_style');
     await tapVisible(tester, find.text('Continue'));
     await settle(tester);
-    expect(find.text('Linen shirt'), findsOneWidget, reason: 'feed shows other users\' posts');
+    expect(find.text('Please accept the community guidelines.'), findsOneWidget);
+
+    await tapVisible(tester, find.byType(Checkbox));
+    await tapVisible(tester, find.text('Continue'));
+    await settle(tester);
+    expect(find.text('Linen shirt'), findsOneWidget, reason: 'feed shows posts from other users');
     expect(api.profiles[api.currentUserId]!.username, 'me_style');
     await unmount(tester);
   });
 
-  testWidgets('email-confirmation flow tells the user to check their inbox', (tester) async {
-    final api = FakeCommunityApi(requireEmailConfirm: true);
+  testWidgets('guest sees the join prompt and keeps the same id after adding Google', (tester) async {
+    final api = FakeCommunityApi();
+    await api.continueAsGuest();
+    final guestId = api.currentUserId;
     await pump(tester, api);
-    await tester.enterText(find.widgetWithText(TextFormField, 'Email'), 'me@test.dev');
-    await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'supersecret');
-    await tapVisible(tester, find.byType(Checkbox));
+    expect(find.text('Join the Outfitly community'), findsOneWidget);
     await tapVisible(tester, find.text('Create account'));
     await settle(tester);
-    expect(find.textContaining('Check your inbox'), findsOneWidget);
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('Continue as guest'), findsNothing, reason: 'already a guest');
+    await tapVisible(tester, find.text('Continue with Google'));
+    await settle(tester);
+    await tester.pump(const Duration(seconds: 2));
+    await settle(tester);
+    expect(api.currentUserId, guestId);
+    expect(api.currentAuth!.isGuest, isFalse);
+    expect(find.text('Create your profile'), findsOneWidget);
     await unmount(tester);
   });
 

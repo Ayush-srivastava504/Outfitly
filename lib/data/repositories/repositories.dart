@@ -93,6 +93,10 @@ class ItemDraft {
     this.isFavorite = false,
     this.purchaseDate,
     this.notes,
+    this.sourceStore,
+    this.sourceUrl,
+    this.price,
+    this.currency,
   });
 
   String name;
@@ -107,6 +111,10 @@ class ItemDraft {
   bool isFavorite;
   DateTime? purchaseDate;
   String? notes;
+  String? sourceStore;
+  String? sourceUrl;
+  double? price;
+  String? currency;
 }
 
 class WardrobeRepository {
@@ -185,6 +193,10 @@ class WardrobeRepository {
             imagePath: image.imagePath,
             thumbPath: image.thumbPath,
             phash: Value(image.phash),
+            sourceStore: Value(d.sourceStore),
+            sourceUrl: Value(d.sourceUrl),
+            price: Value(d.price),
+            currency: Value(d.currency),
             createdAt: now,
             updatedAt: now,
           ),
@@ -208,6 +220,10 @@ class WardrobeRepository {
         isFavorite: Value(d.isFavorite),
         purchaseDate: Value(d.purchaseDate),
         notes: Value(_blankToNull(d.notes)),
+        sourceStore: Value(d.sourceStore),
+        sourceUrl: Value(d.sourceUrl),
+        price: Value(d.price),
+        currency: Value(d.currency),
         updatedAt: Value(DateTime.now()),
         imagePath: newImage == null ? const Value.absent() : Value(newImage.imagePath),
         thumbPath: newImage == null ? const Value.absent() : Value(newImage.thumbPath),
