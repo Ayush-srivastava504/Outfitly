@@ -57,7 +57,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/auth',
         builder: (_, _) => const AuthScreen(),
         routes: [
-          GoRoute(path: 'email', builder: (_, s) => EmailAuthScreen(linkMode: s.uri.queryParameters['link'] == '1')),
           GoRoute(path: 'link', builder: (_, _) => const AuthScreen(linkMode: true)),
         ],
       ),

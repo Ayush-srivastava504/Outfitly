@@ -83,31 +83,6 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('email sign-in validates, shows wrong-password error, then succeeds', (tester) async {
-    final api = FakeCommunityApi();
-    await api.signUp('me@test.dev', 'supersecret');
-    await api.signOut();
-    await pump(tester, api);
-    await tapVisible(tester, find.text('Continue with email'));
-    await settle(tester);
-
-    await tapVisible(tester, find.widgetWithText(FilledButton, 'Sign in'));
-    await settle(tester);
-    expect(find.text('Enter a valid email'), findsOneWidget);
-
-    await tester.enterText(find.widgetWithText(TextFormField, 'Email'), 'me@test.dev');
-    await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'wrongpass1');
-    await tapVisible(tester, find.widgetWithText(FilledButton, 'Sign in'));
-    await settle(tester);
-    expect(find.text("That email and password don't match."), findsOneWidget);
-
-    await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'supersecret');
-    await tapVisible(tester, find.widgetWithText(FilledButton, 'Sign in'));
-    await settle(tester);
-    expect(find.byType(NavigationBar), findsOneWidget);
-    await unmount(tester);
-  });
-
   testWidgets('Account: analytics consent toggles and sign-out returns to sign-in', (tester) async {
     final api = FakeCommunityApi();
     await api.signUp('me@test.dev', 'supersecret');

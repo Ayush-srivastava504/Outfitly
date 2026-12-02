@@ -58,7 +58,7 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('signed-out user joins: email sign-up, profile with guidelines, then feed', (tester) async {
+  testWidgets('signed-out user joins: Google sign-in, profile with guidelines, then feed', (tester) async {
     final api = FakeCommunityApi();
     api.seedPost(uid: 'u-other', username: 'maya', title: 'Linen shirt');
     await pump(tester, api);
@@ -66,13 +66,8 @@ void main() {
 
     await tapVisible(tester, find.text('Create account'));
     await settle(tester);
-    await tapVisible(tester, find.text('Continue with email'));
-    await settle(tester);
-    await tester.tap(find.text('Sign up'));
-    await settle(tester);
-    await tester.enterText(find.widgetWithText(TextFormField, 'Email'), 'me@test.dev');
-    await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'supersecret');
-    await tapVisible(tester, find.widgetWithText(FilledButton, 'Create account'));
+    expect(find.text('Continue with email'), findsNothing, reason: 'email sign-in removed');
+    await tapVisible(tester, find.text('Continue with Google'));
     await settle(tester);
     expect(find.text('Create your profile'), findsOneWidget);
 
@@ -95,7 +90,7 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('guest sees the join prompt and keeps the same id after adding an email', (tester) async {
+  testWidgets('guest sees the join prompt and keeps the same id after adding Google', (tester) async {
     final api = FakeCommunityApi();
     await api.continueAsGuest();
     final guestId = api.currentUserId;
@@ -104,35 +99,13 @@ void main() {
     await tapVisible(tester, find.text('Create account'));
     await settle(tester);
     expect(find.text('Continue as guest'), findsNothing, reason: 'already a guest');
-    await tapVisible(tester, find.text('Continue with email'));
-    await settle(tester);
-    await tester.enterText(find.widgetWithText(TextFormField, 'Email'), 'me@test.dev');
-    await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'supersecret');
-    await tapVisible(tester, find.widgetWithText(FilledButton, 'Create account'));
+    await tapVisible(tester, find.text('Continue with Google'));
     await settle(tester);
     await tester.pump(const Duration(seconds: 2));
     await settle(tester);
     expect(api.currentUserId, guestId);
     expect(api.currentAuth!.isGuest, isFalse);
     expect(find.text('Create your profile'), findsOneWidget);
-    await unmount(tester);
-  });
-
-  testWidgets('email-confirmation flow tells the user to check their inbox', (tester) async {
-    final api = FakeCommunityApi(requireEmailConfirm: true);
-    await pump(tester, api);
-    await tapVisible(tester, find.text('Create account'));
-    await settle(tester);
-    await tapVisible(tester, find.text('Continue with email'));
-    await settle(tester);
-    await tester.tap(find.text('Sign up'));
-    await settle(tester);
-    await tester.enterText(find.widgetWithText(TextFormField, 'Email'), 'me@test.dev');
-    await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'supersecret');
-    await tapVisible(tester, find.widgetWithText(FilledButton, 'Create account'));
-    await settle(tester);
-    expect(find.textContaining('We sent a confirmation link'), findsOneWidget);
-    expect(find.widgetWithText(FilledButton, 'Sign in'), findsOneWidget);
     await unmount(tester);
   });
 
