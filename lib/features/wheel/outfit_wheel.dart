@@ -548,6 +548,22 @@ class _WheelPanelState extends ConsumerState<WheelPanel> {
     final width = MediaQuery.sizeOf(context).width;
     final wheelSize = widget.compact ? math.min(300.0, width - 72) : math.min(420.0, width * 0.88);
     final hintSeen = ref.watch(appPrefsProvider.select((p) => p.wheelHintSeen));
+    // A piece in the shown result (or a lock) was deleted: clear the stale result.
+    ref.listen(allItemsProvider, (_, next) {
+      final ids = next.value?.map((e) => e.id).toSet();
+      if (ids == null) return;
+      final stalePick = _pick?.any((i) => !ids.contains(i.id)) ?? false;
+      final staleLock = _locked.values.any((i) => !ids.contains(i.id));
+      if (!stalePick && !staleLock) return;
+      setState(() {
+        _locked.removeWhere((_, i) => !ids.contains(i.id));
+        if (stalePick) {
+          _pick = null;
+          _reasons = const [];
+          _tweak = false;
+        }
+      });
+    });
 
     return result.when(
       loading: () => Padding(
@@ -636,7 +652,11 @@ class _WheelPanelState extends ConsumerState<WheelPanel> {
                       pick: _pick!,
                       all: all,
                       locked: _locked,
-                      onChanged: (items) => setState(() => _pick = items),
+                      // A hand-picked swap: the engine's reasons described the old pieces.
+                      onChanged: (items) => setState(() {
+                        _pick = items;
+                        _reasons = const ['Your own mix'];
+                      }),
                       onLock: (it) => setState(() {
                         if (_locked[it.categoryEnum]?.id == it.id) {
                           _locked.remove(it.categoryEnum);
