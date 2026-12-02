@@ -92,10 +92,13 @@ void main() {
     // Only one layer (the dress) remains selected/removable.
     expect(find.byTooltip('Take off'), findsOneWidget);
 
-    // Take off the dress → empty again.
-    await tester.tap(find.byTooltip('Take off'));
+    // Deleting the worn dress from the wardrobe takes it off the avatar too.
+    final dress = await tester.runAsync(() => (db.select(db.clothingItems)..where((t) => t.name.equals('Green dress'))).getSingle());
+    await tester.runAsync(() => repo.softDelete(dress!.id));
     await settle(tester);
     expect(find.textContaining('Pick clothes below'), findsOneWidget);
+    await tester.runAsync(() => repo.restore(dress!.id));
+    await settle(tester);
 
     // Avatar settings persist.
     await tester.tap(find.byTooltip('Avatar settings'));

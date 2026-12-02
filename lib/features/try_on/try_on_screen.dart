@@ -224,6 +224,19 @@ class _TryOnViewState extends ConsumerState<TryOnView> with AutomaticKeepAliveCl
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    // This view is kept alive in the Create tab: drop pieces that were deleted from the wardrobe.
+    ref.listen(allItemsProvider, (_, next) {
+      final ids = next.value?.map((e) => e.id).toSet();
+      if (ids == null) return;
+      final gone = [for (final e in _layers.entries) if (!ids.contains(e.value.item.id)) e.key];
+      if (gone.isEmpty) return;
+      setState(() {
+        for (final k in gone) {
+          _layers.remove(k);
+        }
+        if (gone.contains(_selected)) _selected = null;
+      });
+    });
     final t = Theme.of(context);
     final landscape = MediaQuery.orientationOf(context) == Orientation.landscape;
     final canvas = _canvas(t);

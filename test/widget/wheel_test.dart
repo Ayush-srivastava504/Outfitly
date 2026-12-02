@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
@@ -104,6 +105,11 @@ void main() {
     await settle(tester);
     expect(find.byTooltip('Unlock Tops'), findsOneWidget);
 
+    // A swipe on a reel is a hand-picked mix: the engine's reasons no longer apply.
+    await tester.fling(find.byType(PageView).first, const Offset(-400, 0), 1500);
+    await settle(tester);
+    expect(find.text('Your own mix'), findsOneWidget);
+
     await tapVisible(tester, find.text('Wear this'));
     await settle(tester);
     final entries = await tester.runAsync(() => db.select(db.calendarEntries).get());
@@ -141,6 +147,24 @@ void main() {
     await tapVisible(tester, find.text('Pick for me'));
     await settle(tester);
     expect(find.text('Your outfit'), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('deleting a piece of the shown outfit clears the stale result', (tester) async {
+    await seed(tester);
+    await openWheel(tester);
+    await tapVisible(tester, find.text('Pick for me'));
+    await settle(tester);
+    expect(find.text('Your outfit'), findsOneWidget);
+    final repo = WardrobeRepository(db, ImageStore(dir.path));
+    final tops = await tester.runAsync(() => (db.select(db.clothingItems)..where((t) => t.category.equals(ClothingCategory.tops.name))).get());
+    // Delete every top (whichever top is in the result is now gone). Started in the test zone and
+    // pumped by settle(): awaiting drift writes inside runAsync deadlocks with live stream queries.
+    for (final r in tops!) {
+      unawaited(repo.softDelete(r.id));
+    }
+    await settle(tester);
+    expect(find.text('Your outfit'), findsNothing);
     await unmount(tester);
   });
 }
